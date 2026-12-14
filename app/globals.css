@@ -1,0 +1,264 @@
+/* Font import HAMESHA sabse upar (tailwindcss se bhi pehle), warna browser ignore karta hai */
+@import url("https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap");
+@import "tailwindcss";
+
+/* ==========================================================
+   Design tokens — poori site ke colors / fonts / breakpoints
+   Use: bg-brand, text-ink, border-line, max-md:, etc.
+   ========================================================== */
+@theme {
+  --font-sans: "Switzer", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Breakpoints (purani site ke 575 / 600 / 991 / 1200 jaise)
+     max-xs: <=575px   max-sm: <=600px   max-md: <=991px   max-lg: <=1200px */
+  --breakpoint-xs: 36rem;
+  --breakpoint-sm: 37.5625rem;
+  --breakpoint-md: 62rem;
+  --breakpoint-lg: 75.0625rem;
+
+  /* Brand */
+  --color-brand: #0295f4;
+  --color-brand-dark: #0077c8;
+  --color-accent: #3d8fea;
+  --color-accent-dark: #2b7cd6;
+  --color-sky: #6cc2ff;
+
+  /* Dark surfaces */
+  --color-navy: #0b192c;
+  --color-midnight: #0d1a2e;
+  --color-footer: #101318;
+  --color-menu: #1d2748;
+  --color-menu-active: #2b3560;
+
+  /* Text */
+  --color-ink: #0f1423;
+  --color-ink-soft: #0f1a2e;
+  --color-ink-deep: #050913;
+  --color-stat: #0f1b33;
+  --color-copy: #4a5568;
+  --color-copy-soft: #5b6678;
+  --color-muted: #64748b;
+  --color-subtle: #8a93a3;
+  --color-faint: #c5cdd8;
+
+  /* Lines + light surfaces */
+  --color-line: #e3e8ee;
+  --color-line-2: #e6ebf0;
+  --color-line-soft: #eef1f5;
+  --color-surface: #f8f9fb;
+  --color-mist: #dde4ec;
+
+  /* Text sizes apni line-height set nahi karte (purani CSS jaisa) — leading-* se do */
+  --text-xs--line-height: inherit;
+  --text-sm--line-height: inherit;
+  --text-base--line-height: inherit;
+  --text-lg--line-height: inherit;
+  --text-xl--line-height: inherit;
+  --text-2xl--line-height: inherit;
+  --text-3xl--line-height: inherit;
+  --text-4xl--line-height: inherit;
+  --text-5xl--line-height: inherit;
+  --text-6xl--line-height: inherit;
+  --text-7xl--line-height: inherit;
+  --text-8xl--line-height: inherit;
+  --text-9xl--line-height: inherit;
+
+  /* Animations */
+  --animate-fill-bar: fill-bar var(--slide-time) linear forwards;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-logo-marquee: marquee 22s linear infinite;
+  --animate-swing-sm: swing-sm 4s ease-in-out infinite;
+  --animate-swing: swing 4s ease-in-out infinite;
+
+  @keyframes fill-bar {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes swing-sm {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+  @keyframes swing {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+}
+
+ 
+
+/* Layout variables (header height + side padding) */
+:root {
+  --header-h: 80px;
+  /* Adeco jaisa: 1920px pe 30px, laptop (1536px) pe ~24px, mobile pe 15px */
+  --pad-x: clamp(15px, 1.5625vw, 30px);
+  --slide-time: 5000ms;
+}
+@media (width < 62rem) {
+  :root {
+    --header-h: 72px;
+    --pad-x: 15px;
+  }
+}
+
+@layer base {
+  html {
+    /* link / "back to top" click pe smooth scroll */
+    scroll-behavior: smooth;
+    /* #section pe jaate waqt header ke neeche ruko, chhupo nahi */
+    scroll-padding-top: calc(var(--header-h) + 24px);
+    /* purani site browser default line-height use karti thi (Tailwind ka 1.5 nahi) */
+    line-height: normal;
+  }
+  body {
+    @apply bg-white font-sans text-[#0f172a] antialiased;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* "reduce motion" wale users ke liye smooth scroll band */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Touch devices (hover nahi hota) */
+@custom-variant touch (@media (hover: none));
+
+/* ==========================================================
+   Custom utilities
+   ========================================================== */
+
+/* Kate hue corners wala tag/badge:  clip-corner-8, clip-corner-10 ... */
+@utility clip-corner-* {
+  --corner: calc(--value(integer) * 1px);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--corner)) 0,
+    100% var(--corner),
+    100% 100%,
+    var(--corner) 100%,
+    0 calc(100% - var(--corner))
+  );
+}
+
+/* Blueprint grid background (FAQ, Insights top) */
+@utility bg-blueprint {
+  background-color: var(--color-surface);
+  background-image:
+    linear-gradient(rgba(15, 20, 35, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 20, 35, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Neeche se fade hoti vertical streaks (footer, why-choose-us) */
+@utility streaks {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent 70px,
+      rgba(255, 255, 255, 0.03) 70px,
+      rgba(255, 255, 255, 0.03) 140px
+    );
+    mask-image: linear-gradient(to top, #000 0%, transparent 55%);
+  }
+}
+
+/* Logo strip ke dono side fade */
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+}
+
+/* Scroll reveal (Reveal component lagata hai) */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  &.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== Hero heading reveal (Adeco style) ===== */
+
+/* Har line left -> right khulti hai, right side kuch der faded rehti hai */
+.hero-line-reveal {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 40%, rgba(0, 0, 0, 0.25) 52%, transparent 62%);
+  mask-image: linear-gradient(to right, #000 0%, #000 40%, rgba(0, 0, 0, 0.25) 52%, transparent 62%);
+  -webkit-mask-size: 260% 100%;
+  mask-size: 260% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  opacity: 0;
+  transform: translateX(-24px);
+  animation: hero-line-reveal 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 220ms + 200ms); /* lines ek ke baad ek */
+}
+
+@keyframes hero-line-reveal {
+  0% {
+    opacity: 0;
+    transform: translateX(-24px);
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+  }
+}
+
+/* Button lines ke baad neeche se aata hai */
+.hero-fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: hero-fade-up 0.9s ease forwards;
+  animation-delay: calc(var(--i, 0) * 220ms + 500ms);
+}
+
+@keyframes hero-fade-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Jinhone "reduce motion" on rakha hai unke liye animation band */
+@media (prefers-reduced-motion: reduce) {
+  .hero-line-reveal,
+  .hero-fade-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+
+/* Stack ka last card — sirf mobile (≤600px) */
+@media (max-width: 600px) {
+  .stack-last {
+    top: -41px !important;
+    height: 400px !important;
+  }
+}
