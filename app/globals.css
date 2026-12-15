@@ -1,5 +1,5 @@
 /* Font import HAMESHA sabse upar (tailwindcss se bhi pehle), warna browser ignore karta hai */
-@import url("https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap");
+@import url("https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap");
 @import "tailwindcss";
 
 /* ==========================================================
@@ -9,12 +9,24 @@
 @theme {
   --font-sans: "Switzer", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
+  /* Poori site ke heavy weights = 700 (font-bold, font-extrabold, font-black) */
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 700;
+  --font-weight-black: 700;
+
   /* Breakpoints (purani site ke 575 / 600 / 991 / 1200 jaise)
      max-xs: <=575px   max-sm: <=600px   max-md: <=991px   max-lg: <=1200px */
   --breakpoint-xs: 36rem;
   --breakpoint-sm: 37.5625rem;
   --breakpoint-md: 62rem;
   --breakpoint-lg: 75.0625rem;
+
+  /* Sections ka main background: bg-primary */
+  --color-primary: #faf9f6;
+
+  /* Poori site par bg-white = #FAF9F6 (text-white / border-white white hi rahenge).
+     Kahin asli white chahiye to: bg-[#fff] */
+  --background-color-white: #faf9f6;
 
   /* Brand */
   --color-brand: #0295f4;
@@ -45,7 +57,7 @@
   --color-line: #e3e8ee;
   --color-line-2: #e6ebf0;
   --color-line-soft: #eef1f5;
-  --color-surface: #f8f9fb;
+  --color-surface: #faf9f6;
   --color-mist: #dde4ec;
 
   /* Text sizes apni line-height set nahi karte (purani CSS jaisa) — leading-* se do */
@@ -112,12 +124,18 @@
     scroll-padding-top: calc(var(--header-h) + 24px);
     /* purani site browser default line-height use karti thi (Tailwind ka 1.5 nahi) */
     line-height: normal;
+    /* Switzer 700 tak hi load hota hai; browser nakli bold na banaye (font-[900] bhi 700 dikhega) */
+    font-synthesis-weight: none;
   }
   body {
-    @apply bg-white font-sans text-[#0f172a] antialiased;
+    @apply bg-primary font-sans text-[#0f172a] antialiased;
   }
   button {
     cursor: pointer;
+  }
+  b,
+  strong {
+    font-weight: 700;
   }
 }
 

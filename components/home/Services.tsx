@@ -73,7 +73,7 @@ function Label({ children }: { children: string }) {
   return (
     <span
       ref={ref}
-      className="label-move-left mb-[30px] flex w-fit items-center self-start bg-[#027DCD] px-[20px] pt-[4px] pb-[5px] text-[14px] leading-[1.24] font-bold tracking-[-0.02em] text-white uppercase"
+      className="label-move-left mb-[30px] flex w-fit items-center self-start bg-[#027DCD] px-[20px] pt-[4px] pb-[5px] text-[14px] leading-[1.24] font-[600] tracking-[-0.02em] text-white uppercase"
       style={{
         clipPath: LABEL_CLIP,
         WebkitClipPath: LABEL_CLIP,

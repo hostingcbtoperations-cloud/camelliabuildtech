@@ -110,7 +110,7 @@ function StatCard({ s, idx }: { s: CardStat; idx: number }) {
         className={cn(
           // Count number: 120px / 700 / 0.9em / -0.04em (original jaisa)
           // Desktop (1024px+) pe hamesha fixed 120px. Andar ke saare span bhi 700.
-          "text-[56px] lg:text-[120px] leading-[0.9em] font-[700] tracking-[-0.04em] whitespace-nowrap text-black [&_span]:font-[700]",
+          "text-[56px] lg:text-[120px] leading-[0.9em] font-[600] tracking-[-0.04em] whitespace-nowrap text-black [&_span]:font-[600]",
           "max-md:text-[clamp(44px,8vw,70px)] max-sm:text-[clamp(52px,15vw,68px)]",
           textHover,
           first && textActiveMobile,
@@ -122,7 +122,7 @@ function StatCard({ s, idx }: { s: CardStat; idx: number }) {
             <CountUp target={s.count} start={inView} />
             {/* "+" grey (Adeco jaisa: #8d8d8d) */}
             {/* "+" bhi same: 120px (1em = number jitna) / 700 / 0.9em / -0.04em */}
-            <span className={cn("text-[1em] leading-[0.9em] font-[700] tracking-[-0.04em] text-[#8d8d8d] transition-colors duration-400 group-hover:text-white/70", first && "max-md:text-white/70")}>
+            <span className={cn("text-[1em] leading-[0.9em] font-[600] tracking-[-0.04em] text-[#8d8d8d] transition-colors duration-400 group-hover:text-white/70", first && "max-md:text-white/70")}>
               {s.suffix}
             </span>
           </>

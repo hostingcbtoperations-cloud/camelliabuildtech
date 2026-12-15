@@ -4,20 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { TAG_BOX, TAG_TEXT } from "@/components/ui/SectionTag";
 
-/* ---------------------------------------------------------------------------
-   SectionLabel — Adeco "OUR FOCUS" jaisa label (screen pe aate hi left se aata hai)
-   Styling SectionTag.tsx ke TAG_BOX / TAG_TEXT se — dono ka look same.
-   Koi inline style, <style> tag ya CSS file nahi.
 
-   Use:
-     <SectionLabel>Our Focus</SectionLabel>                        // 29px (default)
-     <SectionLabel className="mb-0">About Us</SectionLabel>        // margin hatana
-     <SectionLabel className="bg-[#d84346]">News</SectionLabel>    // dusra color
-     <SectionLabel animate={false}>News</SectionLabel>             // bina animation
-     <SectionLabel align="center">Find Your Answers</SectionLabel> // beech me
-     <SectionLabel large>How We Work</SectionLabel>                // 35px
-     <SectionLabel delay={0.2}>...</SectionLabel>                  // 0.2s baad
---------------------------------------------------------------------------- */
 
 type Props = {
   children: ReactNode;

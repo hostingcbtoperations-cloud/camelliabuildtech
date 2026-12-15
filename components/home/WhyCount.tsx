@@ -19,7 +19,7 @@ export default function WhyCount({ total }: { total: number }) {
         <>
           <div
             className={
-              "block m-0 p-0 text-[81.28px] leading-[81.28px] font-[700] tracking-[-3.2512px] text-brand " +
+              "block m-0 p-0 text-[81.28px] leading-[81.28px] font-[600] tracking-[-3.2512px] text-brand " +
               "max-md:text-[clamp(56px,16vw,81.28px)] max-md:leading-[1]"
             }
           >

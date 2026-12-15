@@ -42,7 +42,7 @@ export default function HowWeWork() {
           {/* Shared label: neeche 30px gap khud deta hai */}
           <SectionLabel>How We Work</SectionLabel>
           {/* Title: 80px / 700 / line-height 80px (1) / letter-spacing -3.2px (-0.04em) */}
-          <h2 className="m-0 text-[clamp(38px,5.6vw,80px)] leading-[1] font-[700] tracking-[-0.04em] text-black lg:text-[80px] lg:leading-[80px] max-md:text-[40px] max-xs:text-[34px]">
+          <h2 className="m-0 text-[clamp(38px,5.6vw,80px)] leading-[1] font-[600] tracking-[-0.04em] text-black lg:text-[80px] lg:leading-[80px] max-md:text-[40px] max-xs:text-[34px]">
             Check out how
             <br />
             our process
@@ -112,7 +112,7 @@ export default function HowWeWork() {
                     className={cn(
                       sectionFont,
                       "m-0 mt-0 mb-0 block shrink-0 border-0 text-center",
-                      "w-(--badge) h-(--badge) text-[20px] leading-(--badge) font-[700] tracking-[-0.8px]",
+                      "w-(--badge) h-(--badge) text-[20px] leading-(--badge) font-[600] tracking-[-0.8px]",
                       hl ? "bg-white text-brand" : "bg-accent text-[#ffffff]",
                     )}
                   >
@@ -122,7 +122,7 @@ export default function HowWeWork() {
                     className={cn(
                       "flex h-(--badge) min-w-0 flex-1 items-center border-b border-line-soft pl-(--tg)",
                       // Title (h4): 35.84px / line-height = badge height (80px @1280) / -1.4336px (-0.04em) / margin 0
-                      "m-0 text-[clamp(22px,2.5vw,35.84px)] leading-(--badge) font-[700] tracking-[-0.04em] whitespace-nowrap lg:text-[35.84px]",
+                      "m-0 text-[clamp(22px,2.5vw,35.84px)] leading-(--badge) font-[600] tracking-[-0.04em] whitespace-nowrap lg:text-[35.84px]",
                       hl ? "text-white" : "text-black",
                     )}
                   >

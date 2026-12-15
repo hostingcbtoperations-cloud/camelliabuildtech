@@ -101,7 +101,7 @@ export default function WhyChooseUs() {
           <SectionLabel compact>Why Choose Us</SectionLabel>
 
           {/* Title: fixed 80px / 700 / line-height 80px / -3.2px / white (desktop pe hamesha 80px) */}
-          <h2 className="relative z-1 m-0 mb-4 max-w-[720px] text-[80px] leading-[80px] font-[700] tracking-[-3.2px] text-white max-lg:text-[clamp(40px,7vw,80px)] max-lg:leading-[1] max-lg:tracking-[-0.04em] max-md:text-[clamp(40px,11vw,60px)]">
+          <h2 className="relative z-1 m-0 mb-4 max-w-[720px] text-[80px] leading-[80px] font-[600] tracking-[-3.2px] text-white max-lg:text-[clamp(40px,7vw,80px)] max-lg:leading-[1] max-lg:tracking-[-0.04em] max-md:text-[clamp(40px,11vw,60px)]">
             We Keep an Eye on Every Detail
           </h2>
 
