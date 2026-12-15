@@ -79,9 +79,9 @@ function setAt(root: Json, path: Path, value: Json): Json {
 
 /* ---------- styles ---------- */
 const input =
-  "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-600/20";
+  "w-full rounded-md border border-slate-300 bg-[#FAF9F6] px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-600/20";
 const smallBtn =
-  "rounded border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-40";
+  "rounded border border-slate-300 bg-[#FAF9F6] px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-40";
 
 /* ---------- field renderer ---------- */
 function Field({
@@ -271,7 +271,7 @@ export function ContentEditor<T>({
       {Object.entries(root).map(([key, section]) => {
         const isOpen = open === key;
         return (
-          <section key={key} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <section key={key} className="overflow-hidden rounded-xl border border-slate-200 bg-[#FAF9F6]">
             <button
               type="button"
               onClick={() => setOpen(isOpen ? null : key)}

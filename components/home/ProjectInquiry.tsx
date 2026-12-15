@@ -209,7 +209,7 @@ export default function ProjectInquiry({
 
           <div className="mt-[clamp(28px,3vw,56px)] grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             <a href={phone.href} className="group flex items-center gap-4">
-              <span className={cn(iconBox, "bg-white/10 shadow-none group-hover:bg-brand")}>
+              <span className={cn(iconBox, "bg-[#FAF9F6]/10 shadow-none group-hover:bg-brand")}>
                 <IconPhone />
               </span>
               <span className="min-w-0">
@@ -220,7 +220,7 @@ export default function ProjectInquiry({
               </span>
             </a>
             <a href={email.href} className="group flex min-w-0 items-center gap-4">
-              <span className={cn(iconBox, "bg-white/10 shadow-none group-hover:bg-brand")}>
+              <span className={cn(iconBox, "bg-[#FAF9F6]/10 shadow-none group-hover:bg-brand")}>
                 <IconMail />
               </span>
               <span className="min-w-0">
@@ -234,7 +234,7 @@ export default function ProjectInquiry({
         </div>
 
         {/* ================= Right: form ================= */}
-        <form onSubmit={handleSubmit} className="relative bg-white px-[clamp(24px,3.6vw,70px)] py-[clamp(36px,4.2vw,80px)]">
+        <form onSubmit={handleSubmit} className="relative bg-[#FAF9F6] px-[clamp(24px,3.6vw,70px)] py-[clamp(36px,4.2vw,80px)]">
           <h3 className="text-[clamp(24px,2.2vw,42px)] leading-[1.05] font-bold tracking-[-0.055em] text-[#0b0b0c]">Tell us about your project</h3>
           <p className="mt-2 text-[clamp(14px,1.05vw,18px)] text-[#7a7d84]">Fields marked * are required.</p>
 

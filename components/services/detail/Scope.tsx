@@ -42,7 +42,7 @@ export default function Scope({ data }: ScopeProps) {
   // HAMESHA: image LEFT side (sticky), list RIGHT side — rows kitni bhi hon
 
   return (
-    <section className="relative z-2 overflow-x-clip bg-white py-[clamp(72px,8.5vw,130px)]">
+    <section className="relative z-2 overflow-x-clip bg-[#FAF9F6] py-[clamp(72px,8.5vw,130px)]">
       {/* ================= BLUEPRINT BACKGROUND =================
           NOTE: section pe overflow-hidden NAHI — wo sticky ko tod deta hai.
           overflow-x-clip side se bahar ka hissa kaatta hai, sticky chalta rehta hai. */}

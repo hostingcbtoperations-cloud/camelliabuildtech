@@ -70,7 +70,7 @@ export default function HomeFaq({ data = FAQ }: { data?: HomeFaqData }) {
   const uid = useId();
 
   return (
-    <section id="faq" className="relative z-2 bg-white pt-[clamp(64px,6vw,115px)] pb-[clamp(64px,7.5vw,140px)]">
+    <section id="faq" className="relative z-2 bg-[#FAF9F6] pt-[clamp(64px,6vw,115px)] pb-[clamp(64px,7.5vw,140px)]">
       <div className={pageContainer}>
         {/* Tag + title: center (shared label, neeche 30px gap khud deta hai) */}
         <div className="flex flex-col items-center text-center">

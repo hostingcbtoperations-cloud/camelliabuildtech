@@ -121,11 +121,11 @@ export default function AdminLogin() {
           <div className="flex flex-col max-lg:items-center max-lg:text-center lg:h-full lg:justify-between">
             <div {...fx(0)} className={cn(fx(0).className, "flex items-center gap-3")}>
               {/* logo sits on a white chip so it stays readable on the dark background */}
-              <span className="inline-flex items-center rounded-2xl bg-white px-3.5 py-2 shadow-xl shadow-black/25">
+              <span className="inline-flex items-center rounded-2xl bg-[#FAF9F6] px-3.5 py-2 shadow-xl shadow-black/25">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={LOGO} alt="Camellia Buildtech" className="h-9 w-auto max-w-[180px] object-contain sm:h-10" />
               </span>
-              <span className="hidden rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white/80 ring-1 ring-white/15 backdrop-blur-md sm:inline-flex">
+              <span className="hidden rounded-full bg-[#FAF9F6]/10 px-3 py-1 text-xs font-medium text-white/80 ring-1 ring-white/15 backdrop-blur-md sm:inline-flex">
                 Admin Panel
               </span>
             </div>
@@ -166,7 +166,7 @@ export default function AdminLogin() {
                 {FEATURES.map((f) => (
                   <li
                     key={f}
-                    className="flex items-center gap-2 rounded-full bg-white/10 py-2 pr-4 pl-2 text-sm font-medium ring-1 ring-white/15 backdrop-blur-md"
+                    className="flex items-center gap-2 rounded-full bg-[#FAF9F6]/10 py-2 pr-4 pl-2 text-sm font-medium ring-1 ring-white/15 backdrop-blur-md"
                   >
                     <span className="grid size-6 place-items-center rounded-full bg-accent">
                       <IconCheck width={13} height={13} strokeWidth={3} />
@@ -187,7 +187,7 @@ export default function AdminLogin() {
             <form
               onSubmit={onSubmit}
               className={cn(
-                "rounded-3xl bg-white p-6 text-slate-900 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.7)] ring-1 ring-black/5 sm:p-9 lg:p-10",
+                "rounded-3xl bg-[#FAF9F6] p-6 text-slate-900 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.7)] ring-1 ring-black/5 sm:p-9 lg:p-10",
                 "[@media(min-width:1024px)_and_(max-height:900px)]:p-8",
               )}
             >
@@ -232,7 +232,7 @@ export default function AdminLogin() {
                       placeholder="admin@camellia.in"
                       className={cn(
                         field,
-                        "h-12 bg-slate-50 pl-11 text-[15px] focus:bg-white",
+                        "h-12 bg-slate-50 pl-11 text-[15px] focus:bg-[#FAF9F6]",
                         "[@media(min-width:1024px)_and_(max-height:900px)]:h-11",
                       )}
                     />
@@ -259,7 +259,7 @@ export default function AdminLogin() {
                       placeholder="Enter your password"
                       className={cn(
                         field,
-                        "h-12 bg-slate-50 pr-12 pl-11 text-[15px] focus:bg-white",
+                        "h-12 bg-slate-50 pr-12 pl-11 text-[15px] focus:bg-[#FAF9F6]",
                         "[@media(min-width:1024px)_and_(max-height:900px)]:h-11",
                       )}
                     />

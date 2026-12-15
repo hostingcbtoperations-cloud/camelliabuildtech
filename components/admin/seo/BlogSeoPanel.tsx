@@ -90,7 +90,7 @@ function Switch({
       >
         <span
           className={cn(
-            "absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow transition-transform",
+            "absolute top-0.5 left-0.5 size-5 rounded-full bg-[#FAF9F6] shadow transition-transform",
             on && "translate-x-5",
           )}
         />

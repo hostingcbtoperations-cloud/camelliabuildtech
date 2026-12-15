@@ -19,7 +19,7 @@ const bodyText = "m-0 text-[clamp(16px,1.2vw,18px)] leading-[1.5] tracking-[-0.1
 
 export default function DetailIntro({ intro }: { intro: DetailService["intro"] }) {
   return (
-    <section className={cn(sectionFont, "relative z-2 bg-white pt-[clamp(64px,8.2vw,125px)] pb-[clamp(64px,7.5vw,115px)]")}>
+    <section className={cn(sectionFont, "relative z-2 bg-[#FAF9F6] pt-[clamp(64px,8.2vw,125px)] pb-[clamp(64px,7.5vw,115px)]")}>
       <div
         className={cn(
           pageContainer,

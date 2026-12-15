@@ -77,7 +77,7 @@ export default function WhatSets({
                   style={{ clipPath: BADGE_CLIP }}
                   className={cn(
                     "grid size-[44px] shrink-0 place-items-center text-[16px] leading-none font-bold tracking-[-0.02em] tabular-nums",
-                    blue ? "bg-white text-brand" : "bg-brand text-white",
+                    blue ? "bg-[#FAF9F6] text-brand" : "bg-brand text-white",
                   )}
                 >
                   {pad2(i + 1)}
@@ -86,7 +86,7 @@ export default function WhatSets({
                   aria-hidden="true"
                   className={cn(
                     "h-px w-[100px] shrink-0 transition-all duration-500 group-hover:w-[160px]",
-                    blue ? "bg-white/40" : "bg-white/20",
+                    blue ? "bg-[#FAF9F6]/40" : "bg-[#FAF9F6]/20",
                   )}
                 />
               </div>

@@ -99,7 +99,7 @@ function Toggle({
       >
         <span
           className={cn(
-            "absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow transition-transform",
+            "absolute top-0.5 left-0.5 size-5 rounded-full bg-[#FAF9F6] shadow transition-transform",
             on && "translate-x-5",
           )}
         />
@@ -1061,7 +1061,7 @@ export default function SeoEditor({
                     {blocks.map((b, i) => (
                       <span
                         key={`${typeOf(b)}-${i}`}
-                        className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200"
+                        className="inline-flex items-center gap-1 rounded-full bg-[#FAF9F6] px-2.5 py-0.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200"
                       >
                         {typeOf(b)}
                         <button

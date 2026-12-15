@@ -62,7 +62,7 @@ export function Portfolio({ data }: { data: P["portfolio"] }) {
                   <small className="block text-[11px] font-extrabold uppercase text-[#3cb4ff]">{data.label}</small>
                   <strong className="mt-1 block truncate text-base">{item.title}</strong>
                 </span>
-                {item.href && <span className="absolute bottom-5 right-5 z-10 grid h-9 w-9 translate-y-2.5 place-items-center bg-white/20 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">↗</span>}
+                {item.href && <span className="absolute bottom-5 right-5 z-10 grid h-9 w-9 translate-y-2.5 place-items-center bg-[#FAF9F6]/20 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">↗</span>}
               </>
             );
             return (
@@ -97,7 +97,7 @@ export function Trusted({ data }: { data: P["trusted"] }) {
 
 export function About({ data }: { data: P["about"] }) {
   return (
-    <section className="py-16 text-[#10182b] lg:py-24 bg-white">
+    <section className="py-16 text-[#10182b] lg:py-24 bg-[#FAF9F6]">
       <div className="mx-auto w-[min(1200px,100%-48px)]">
         <Reveal><h2 className="m-0 font-extrabold leading-[1.15] tracking-tight text-[clamp(32px,4.2vw,52px)] max-w-[760px]">{data.title}</h2></Reveal>
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2">
@@ -129,7 +129,7 @@ export function Testimonials({ data }: { data: P["testimonials"] }) {
                 <strong className="block text-sm transition-colors group-hover:text-[#0096f5]">{person.name}</strong>
                 <span className="block text-[11px] text-[#64748b]">{person.role}</span>
                 {person.quote && (
-                  <q className="mt-2 block text-xs leading-relaxed sm:pointer-events-none sm:absolute sm:left-0 sm:top-full sm:w-[260px] sm:translate-y-2 sm:bg-white sm:p-3.5 sm:opacity-0 sm:shadow-[0_12px_32px_rgba(16,24,43,0.14)] sm:transition sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus:translate-y-0 sm:group-focus:opacity-100">
+                  <q className="mt-2 block text-xs leading-relaxed sm:pointer-events-none sm:absolute sm:left-0 sm:top-full sm:w-[260px] sm:translate-y-2 sm:bg-[#FAF9F6] sm:p-3.5 sm:opacity-0 sm:shadow-[0_12px_32px_rgba(16,24,43,0.14)] sm:transition sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus:translate-y-0 sm:group-focus:opacity-100">
                     {person.quote}
                   </q>
                 )}
@@ -172,7 +172,7 @@ export function RelatedServices({ data }: { data: P["related"] }) {
 
 export function Matters({ data }: { data: P["matters"] }) {
   return (
-    <section className="py-16 text-[#10182b] lg:py-24 bg-white">
+    <section className="py-16 text-[#10182b] lg:py-24 bg-[#FAF9F6]">
       <div className="mx-auto w-[min(1200px,100%-48px)]">
         <Reveal className="text-center">
           <h2 className="m-0 font-extrabold leading-[1.15] tracking-tight text-[clamp(28px,3.4vw,40px)] mx-auto max-w-[700px]">{data.title}</h2>
@@ -196,7 +196,7 @@ export function Matters({ data }: { data: P["matters"] }) {
 
 export function Latest({ data }: { data: P["latest"] }) {
   return (
-    <section className="py-16 text-[#10182b] lg:py-24 bg-white">
+    <section className="py-16 text-[#10182b] lg:py-24 bg-[#FAF9F6]">
       <div className="mx-auto w-[min(1200px,100%-48px)]">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -208,10 +208,10 @@ export function Latest({ data }: { data: P["latest"] }) {
         <div className="mt-14 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {data.items.map((item, i) => (
             <Reveal key={item.title} delay={i * 120} className="h-full">
-              <Link href={item.href} className="group flex h-full flex-col text-inherit no-underline transition duration-300 hover:-translate-y-2 hover:shadow-[0_18px_40px_rgba(0,0,0,0.18)] border border-[#e8ecf2] bg-white hover:border-[#8ed0ff]">
+              <Link href={item.href} className="group flex h-full flex-col text-inherit no-underline transition duration-300 hover:-translate-y-2 hover:shadow-[0_18px_40px_rgba(0,0,0,0.18)] border border-[#e8ecf2] bg-[#FAF9F6] hover:border-[#8ed0ff]">
                 <span className="relative block h-[220px] overflow-hidden">
                   <img src={item.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.07]" />
-                  <span className="absolute right-3 top-3 bg-white px-2.5 py-1 text-[10px] font-extrabold uppercase text-[#10182b]">{item.tag}</span>
+                  <span className="absolute right-3 top-3 bg-[#FAF9F6] px-2.5 py-1 text-[10px] font-extrabold uppercase text-[#10182b]">{item.tag}</span>
                 </span>
                 <span className="flex flex-1 flex-col p-6">
                   <time className="mb-3 text-[11px] text-[#8590a5]">{item.date}</time>

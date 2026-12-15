@@ -26,16 +26,16 @@ export const btn = {
   primary:
     "inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-accent px-4 text-sm font-semibold whitespace-nowrap text-white shadow-[0_8px_20px_-8px] shadow-accent/60 transition hover:brightness-110 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50",
   secondary:
-    "inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold whitespace-nowrap text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 active:scale-[0.98]",
+    "inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-[#FAF9F6] px-4 text-sm font-semibold whitespace-nowrap text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 active:scale-[0.98]",
   light:
-    "inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-white/12 px-4 text-sm font-semibold whitespace-nowrap text-white ring-1 ring-white/20 backdrop-blur-md transition hover:bg-white/20",
+    "inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#FAF9F6]/12 px-4 text-sm font-semibold whitespace-nowrap text-white ring-1 ring-white/20 backdrop-blur-md transition hover:bg-[#FAF9F6]/20",
   icon: "inline-grid size-9 shrink-0 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900",
   iconDanger:
     "inline-grid size-9 shrink-0 place-items-center rounded-lg text-slate-500 transition hover:bg-red-50 hover:text-red-600",
 };
 
 export const field =
-  "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-accent focus:ring-4 focus:ring-accent/15";
+  "h-10 w-full rounded-xl border border-slate-200 bg-[#FAF9F6] px-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-accent focus:ring-4 focus:ring-accent/15";
 
 export const labelCls = "mb-1.5 block text-sm font-medium text-slate-700";
 
@@ -58,7 +58,7 @@ export function Card({ className, children }: { className?: string; children: Re
   return (
     <div
       className={cn(
-        "rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]",
+        "rounded-2xl border border-slate-200/80 bg-[#FAF9F6] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]",
         className,
       )}
     >
@@ -274,7 +274,7 @@ export function Tabs<T extends string>({
           onClick={() => onChange(it.value)}
           className={cn(
             "flex h-8 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium whitespace-nowrap transition",
-            value === it.value ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-900",
+            value === it.value ? "bg-[#FAF9F6] text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-900",
           )}
         >
           {it.label}

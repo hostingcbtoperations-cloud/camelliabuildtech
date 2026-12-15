@@ -29,7 +29,7 @@ export default function FaqList({ items, size = "wide", id = "faq" }: FaqListPro
           <div
             key={f.q}
             className={cn(
-              "border bg-white transition-[border-color,box-shadow] duration-250",
+              "border bg-[#FAF9F6] transition-[border-color,box-shadow] duration-250",
               isOpen ? "border-slate-300 shadow-[0_8px_24px_rgba(15,20,35,0.05)]" : "border-slate-200",
             )}
           >
@@ -119,7 +119,7 @@ function AdecoFaq({
           <div
             key={f.q}
             className={cn(
-              "border bg-white transition-colors duration-300",
+              "border bg-[#FAF9F6] transition-colors duration-300",
               isOpen ? "border-[#dcdde0]" : "border-[#e5e5e5] hover:border-[#cfd3d8]",
             )}
           >

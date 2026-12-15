@@ -17,7 +17,7 @@ export default function InsightsHeader<C extends string>({ query, onQueryChange,
       <h1 className="mt-[22px] text-[clamp(34px,5vw,64px)] leading-[1.05] font-black tracking-[-0.05em] text-ink-soft">Architectural &amp; Engineering News</h1>
       <p className="mt-[18px] text-base font-medium text-copy">Stay updated with our latest turnkey projects, engineering innovations, and insights.</p>
 
-      <label className="mx-auto mt-8 flex h-11 w-[min(600px,100%)] items-center gap-2.5 border border-line bg-white px-4 text-subtle transition-[border-color,box-shadow] duration-250 focus-within:border-brand focus-within:shadow-[0_0_0_3px_rgba(2,149,244,0.12)]">
+      <label className="mx-auto mt-8 flex h-11 w-[min(600px,100%)] items-center gap-2.5 border border-line bg-[#FAF9F6] px-4 text-subtle transition-[border-color,box-shadow] duration-250 focus-within:border-brand focus-within:shadow-[0_0_0_3px_rgba(2,149,244,0.12)]">
         <SearchIcon />
         <span className="sr-only">Search articles</span>
         <input
@@ -45,7 +45,7 @@ export default function InsightsHeader<C extends string>({ query, onQueryChange,
               onClick={() => onCategoryChange(c)}
               className={cn(
                 "border px-3.5 py-2 text-xs font-semibold tracking-[-0.01em] transition-colors max-xs:shrink-0",
-                on ? "border-brand bg-brand text-white" : "border-line bg-white text-menu hover:border-brand hover:text-brand",
+                on ? "border-brand bg-brand text-white" : "border-line bg-[#FAF9F6] text-menu hover:border-brand hover:text-brand",
               )}
             >
               {c}

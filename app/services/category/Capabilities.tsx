@@ -58,7 +58,7 @@ export default function Capabilities({ data }: { data: CategoryService["capabili
           )}
         >
           {data.items.map((c) => (
-            <article key={c.title} className="group relative flex flex-col border border-slate-100 bg-white">
+            <article key={c.title} className="group relative flex flex-col border border-slate-100 bg-[#FAF9F6]">
               <span className="absolute -top-11 left-9 grid size-[82px] place-items-center bg-brand text-white clip-corner-14">
                 <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" {...stroke}>
                   {icons[c.icon]}

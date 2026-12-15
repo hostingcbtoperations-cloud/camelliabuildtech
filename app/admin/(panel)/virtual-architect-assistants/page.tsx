@@ -47,7 +47,7 @@ const Card = ({
   children: React.ReactNode;
   className?: string;
 }) => (
-  <div className={`rounded-lg border border-slate-200 bg-white p-4 shadow-sm ${className}`}>
+  <div className={`rounded-lg border border-slate-200 bg-[#FAF9F6] p-4 shadow-sm ${className}`}>
     {title && (
       <p className="mb-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">{title}</p>
     )}
@@ -314,7 +314,7 @@ export default function EditVaaPage() {
       {/* ================= Header bar =================
           Same width as the content below, sticks to the top while scrolling */}
       <header className=" z-30 -mx-4 bg-slate-50 px-4 pb-4 pt-3">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-[#FAF9F6] px-4 py-3 shadow-sm">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
@@ -354,7 +354,7 @@ export default function EditVaaPage() {
               href={VAA_PATH}
               target="_blank"
               rel="noreferrer"
-              className="flex h-9 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+              className="flex h-9 items-center gap-1.5 rounded-md border border-slate-200 bg-[#FAF9F6] px-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
             >
               <Svg d={IC.ext} className="h-3.5 w-3.5" /> View
             </a>
@@ -373,7 +373,7 @@ export default function EditVaaPage() {
       <div>
         {/* ================= Tabs + tip ================= */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex rounded-md border border-slate-200 bg-white p-0.5 text-[13px] font-medium">
+          <div className="inline-flex rounded-md border border-slate-200 bg-[#FAF9F6] p-0.5 text-[13px] font-medium">
             {(
               [
                 ["editor", "Content editor"],
@@ -393,8 +393,8 @@ export default function EditVaaPage() {
             ))}
           </div>
           <p className="text-xs text-slate-400">
-            Tip: <kbd className="rounded border border-slate-200 bg-white px-1 font-sans">Ctrl</kbd> +{" "}
-            <kbd className="rounded border border-slate-200 bg-white px-1 font-sans">S</kbd> saves
+            Tip: <kbd className="rounded border border-slate-200 bg-[#FAF9F6] px-1 font-sans">Ctrl</kbd> +{" "}
+            <kbd className="rounded border border-slate-200 bg-[#FAF9F6] px-1 font-sans">S</kbd> saves
           </p>
         </div>
 
@@ -406,7 +406,7 @@ export default function EditVaaPage() {
                 ? "border-emerald-200 bg-emerald-50 text-emerald-800"
                 : status.type === "error"
                   ? "border-red-200 bg-red-50 text-red-800"
-                  : "border-slate-200 bg-white text-slate-600"
+                  : "border-slate-200 bg-[#FAF9F6] text-slate-600"
             }`}
           >
             {status.text}
@@ -420,7 +420,7 @@ export default function EditVaaPage() {
               <>
                 <p className="mb-4 rounded-md border border-sky-100 bg-sky-50/60 px-4 py-2.5 text-xs leading-relaxed text-sky-900">
                   <b>Title</b> is the dark part of a heading and <b>Highlight</b> is the blue part. Images can be a full URL, a path like{" "}
-                  <code className="rounded bg-white px-1">/images/x.webp</code> or an Unsplash photo id.
+                  <code className="rounded bg-[#FAF9F6] px-1">/images/x.webp</code> or an Unsplash photo id.
                 </p>
                 <div
                   ref={editorRef}
@@ -436,7 +436,7 @@ export default function EditVaaPage() {
                   ) : (
                     <div className="space-y-4">
                       {[0, 1, 2].map((n) => (
-                        <div key={n} className="h-40 animate-pulse rounded-lg border border-slate-200 bg-white" />
+                        <div key={n} className="h-40 animate-pulse rounded-lg border border-slate-200 bg-[#FAF9F6]" />
                       ))}
                     </div>
                   )}

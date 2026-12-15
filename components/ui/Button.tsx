@@ -35,12 +35,12 @@ const fillEase = "before:duration-300 before:ease-[ease] motion-reduce:before:tr
 const styles: Record<Variant, { root: string; fill: string; box: string; boxFill: string }> = {
   "outline-light": {
     root: "border-white bg-transparent text-white hover:text-black focus-visible:text-black",
-    fill: "before:bg-white",
+    fill: "before:bg-[#FAF9F6]",
     box: "border-white text-white group-hover/btn:border-brand",
     boxFill: "before:bg-brand",
   },
   outline: {
-    root: "border-black bg-white text-black hover:text-white focus-visible:text-white",
+    root: "border-black bg-[#FAF9F6] text-black hover:text-white focus-visible:text-white",
     fill: "before:bg-black",
     box: "border-black text-black group-hover/btn:border-brand group-hover/btn:text-white group-focus-visible/btn:text-white",
     boxFill: "before:bg-brand",
@@ -57,7 +57,7 @@ const styles: Record<Variant, { root: string; fill: string; box: string; boxFill
     root: "border-black bg-black text-white",
     fill: "", // text side pe fill nahi
     box: "border-black bg-brand text-white group-hover/btn:text-black group-focus-visible/btn:text-black",
-    boxFill: "before:bg-white",
+    boxFill: "before:bg-[#FAF9F6]",
   },
   /* brand: brand color ka bhara button (CTA "Get In Touch" jaisa),
      hover pe arrow box me white fill left se, arrow black */
@@ -65,7 +65,7 @@ const styles: Record<Variant, { root: string; fill: string; box: string; boxFill
     root: "border-brand bg-brand text-white",
     fill: "", // text side pe fill nahi
     box: "border-white/40 text-white group-hover/btn:border-white group-hover/btn:text-black group-focus-visible/btn:text-black",
-    boxFill: "before:bg-white",
+    boxFill: "before:bg-[#FAF9F6]",
   },
 };
 

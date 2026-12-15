@@ -77,7 +77,7 @@ export default function WhyWork({ data }: { data: RenderingService["why"] }) {
       style={{ "--n": n, "--step": `${STEP}svh` } as CSSProperties}
       className="relative z-2 md:h-[calc(var(--n)*var(--step)+100svh)]"
     >
-      <section className="grid grid-cols-2 border-y border-slate-100 bg-white max-md:grid-cols-1 md:sticky md:top-0 md:h-svh">
+      <section className="grid grid-cols-2 border-y border-slate-100 bg-[#FAF9F6] max-md:grid-cols-1 md:sticky md:top-0 md:h-svh">
         {/* ---------------- Left: list ---------------- */}
         <div className="flex flex-col justify-center py-[82px] pr-16 pl-(--pad-x) max-md:py-16 max-md:pr-(--pad-x) lg:pl-16">
           <SplitReveal text={data.title} className="text-[52px] leading-[1.1] font-black tracking-[-0.05em] text-slate-900 max-md:text-[38px]" />

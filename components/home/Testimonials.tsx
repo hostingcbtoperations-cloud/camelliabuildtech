@@ -53,7 +53,7 @@ function LogoGroup({ hidden = false }: { hidden?: boolean }) {
       {logos.map((src, i) => (
         <span
           key={i}
-          className="grid h-[clamp(56px,4.4vw,76px)] w-[clamp(130px,10vw,180px)] shrink-0 place-items-center bg-white px-[clamp(14px,1.2vw,22px)] transition-transform duration-300 hover:-translate-y-1"
+          className="grid h-[clamp(56px,4.4vw,76px)] w-[clamp(130px,10vw,180px)] shrink-0 place-items-center bg-[#FAF9F6] px-[clamp(14px,1.2vw,22px)] transition-transform duration-300 hover:-translate-y-1"
           style={{ clipPath: "polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%)" }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -165,7 +165,7 @@ export default function Testimonials() {
         <div className="mt-[clamp(40px,4.5vw,80px)] grid grid-cols-1 gap-[clamp(16px,1.6vw,30px)] lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
           {/* ---------- big quote card ---------- */}
           <div
-            className="relative isolate overflow-hidden bg-white text-[#000] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]"
+            className="relative isolate overflow-hidden bg-[#FAF9F6] text-[#000] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]"
             style={{ clipPath: "polygon(0 0, calc(100% - 48px) 0, 100% 48px, 100% 100%, 0 100%)" }}
           >
             {/* kate kone me brand triangle */}
@@ -262,7 +262,7 @@ export default function Testimonials() {
                       EASE,
                       on
                         ? "border-brand bg-brand/15 backdrop-blur-sm lg:translate-x-0"
-                        : "border-white/15 bg-white/[0.04] hover:border-white/40 hover:bg-white/[0.08] lg:hover:-translate-x-1",
+                        : "border-white/15 bg-[#FAF9F6]/[0.04] hover:border-white/40 hover:bg-[#FAF9F6]/[0.08] lg:hover:-translate-x-1",
                     )}
                   >
                     {/* active: left me brand patti */}

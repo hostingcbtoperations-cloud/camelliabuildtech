@@ -17,7 +17,7 @@ export default function RenderingHero({ hero, crumbs }: { hero: RenderingService
         <p className="mt-[22px] max-w-[640px] text-lg leading-[1.63] text-white/90 max-xs:text-base">{hero.subtitle}</p>
 
         <nav aria-label="Breadcrumb" className="absolute bottom-0 left-0 max-md:static max-md:mt-10">
-          <ol className="flex h-11 items-center gap-3 bg-white px-6 text-sm font-medium text-slate-600 [clip-path:polygon(0_0,calc(100%-12px)_0,100%_12px,100%_100%,0_100%)] max-md:inline-flex">
+          <ol className="flex h-11 items-center gap-3 bg-[#FAF9F6] px-6 text-sm font-medium text-slate-600 [clip-path:polygon(0_0,calc(100%-12px)_0,100%_12px,100%_100%,0_100%)] max-md:inline-flex">
             {crumbs.map((c, i) => (
               <li key={c.href} className="flex items-center gap-3">
                 {i > 0 && <span aria-hidden="true" className="size-1 rounded-full bg-brand" />}

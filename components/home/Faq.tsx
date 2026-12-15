@@ -39,7 +39,7 @@ export default function Faq() {
                 <div
                   key={f.q}
                   className={cn(
-                    "border bg-white transition-[border-color,box-shadow] duration-250",
+                    "border bg-[#FAF9F6] transition-[border-color,box-shadow] duration-250",
                     isOpen ? "border-[#d5dce5] shadow-[0_8px_24px_rgba(15,20,35,0.05)]" : "border-line",
                   )}
                 >

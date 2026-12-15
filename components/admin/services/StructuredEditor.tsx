@@ -192,7 +192,7 @@ function ImageInput({ value, onChange }: { value: string; onChange: (v: string) 
           <IconImage className="text-slate-300" />
         )}
         {busy && (
-          <span className="absolute inset-0 grid place-items-center bg-white/70 text-[10px] font-semibold">
+          <span className="absolute inset-0 grid place-items-center bg-[#FAF9F6]/70 text-[10px] font-semibold">
             Uploading…
           </span>
         )}
@@ -209,7 +209,7 @@ function ImageInput({ value, onChange }: { value: string; onChange: (v: string) 
             type="button"
             onClick={() => ref.current?.click()}
             disabled={busy}
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-[#FAF9F6] px-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
           >
             <IconUpload width={15} height={15} /> <span className="hidden sm:inline">Upload</span>
           </button>
@@ -238,7 +238,7 @@ function Toggle({ value, onChange }: { value: boolean; onChange: (v: boolean) =>
     >
       <span
         className={cn(
-          "absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow transition-transform",
+          "absolute top-0.5 left-0.5 size-5 rounded-full bg-[#FAF9F6] shadow transition-transform",
           value && "translate-x-5",
         )}
       />
@@ -499,7 +499,7 @@ export default function StructuredEditor({ value, onChange }: { value: Obj; onCh
       {simple.length > 0 && (
         <section
           id="sec-general"
-          className="scroll-mt-6 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6"
+          className="scroll-mt-6 rounded-2xl border border-slate-200/80 bg-[#FAF9F6] p-5 shadow-sm sm:p-6"
         >
           <h3 className="mb-4 text-[15px] font-semibold">General</h3>
           <div className="space-y-4">
@@ -516,7 +516,7 @@ export default function StructuredEditor({ value, onChange }: { value: Obj; onCh
           <section
             key={k}
             id={`sec-${k}`}
-            className="scroll-mt-6 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm"
+            className="scroll-mt-6 overflow-hidden rounded-2xl border border-slate-200/80 bg-[#FAF9F6] shadow-sm"
           >
             <button
               type="button"

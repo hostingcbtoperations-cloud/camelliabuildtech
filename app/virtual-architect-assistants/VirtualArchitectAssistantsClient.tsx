@@ -980,7 +980,7 @@ const Hero = ({ c }: { c: HeroC }) => (
                 </p>
               </div>
               <div className="clip-label shrink-0 self-center bg-[#0295f4]/40 p-px">
-                <div className="clip-label bg-white px-4 py-2.5 text-center text-[#0295f4]">
+                <div className="clip-label bg-[#FAF9F6] px-4 py-2.5 text-center text-[#0295f4]">
                   <p className="text-2xl font-bold leading-none">
                     {c.featured.years}
                   </p>
@@ -1045,7 +1045,7 @@ const Hero = ({ c }: { c: HeroC }) => (
           {c.stats.map((s, i) => (
             <li
               key={`${s.label}-${i}`}
-              className={`group relative flex min-w-0 flex-col items-center gap-3 p-5 text-center sm:gap-4 transition duration-300 hover:bg-white/[0.04] sm:p-8 xl:p-10 ${
+              className={`group relative flex min-w-0 flex-col items-center gap-3 p-5 text-center sm:gap-4 transition duration-300 hover:bg-[#FAF9F6]/[0.04] sm:p-8 xl:p-10 ${
                 i % 2 ? "border-l border-white/10" : ""
               } ${i > 1 ? "border-t border-white/10 lg:border-t-0" : ""} ${
                 i === 2 ? "lg:border-l" : ""
@@ -1054,7 +1054,7 @@ const Hero = ({ c }: { c: HeroC }) => (
               {/* blue line grows on hover */}
               <span className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-[#0295f4] transition duration-500 group-hover:scale-x-100" />
 
-              <span className="clip-label flex h-12 w-12 shrink-0 items-center justify-center bg-white text-[#0295f4] transition duration-300 group-hover:bg-[#0295f4] group-hover:text-white xl:h-14 xl:w-14">
+              <span className="clip-label flex h-12 w-12 shrink-0 items-center justify-center bg-[#FAF9F6] text-[#0295f4] transition duration-300 group-hover:bg-[#0295f4] group-hover:text-white xl:h-14 xl:w-14">
                 <Icon
                   p={pick(STAT_ICONS, i)}
                   className="h-6 w-6 xl:h-7 xl:w-7"
@@ -1098,7 +1098,7 @@ const WhyUs = ({ c }: { c: Content["whyUs"] }) => (
             key={`${g.title}-${i}`}
             data-reveal
             style={delay(i * 100)}
-            className="group relative flex h-full flex-col border border-[#ECE7DD] bg-[#FEFDFB] p-6 transition duration-300 hover:-translate-y-1.5 sm:p-8 hover:border-[#0295f4]/40 hover:bg-white hover:shadow-[0_24px_48px_-28px_rgba(39,56,98,.18)]"
+            className="group relative flex h-full flex-col border border-[#ECE7DD] bg-[#FEFDFB] p-6 transition duration-300 hover:-translate-y-1.5 sm:p-8 hover:border-[#0295f4]/40 hover:bg-[#FAF9F6] hover:shadow-[0_24px_48px_-28px_rgba(39,56,98,.18)]"
           >
             <span className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-[#0295f4]/70 transition duration-500 group-hover:scale-x-100" />
             <div className="flex items-center justify-between">
@@ -1153,7 +1153,7 @@ const WhyUs = ({ c }: { c: Content["whyUs"] }) => (
         >
           {/* Copy */}
           <div className="text-center lg:text-left">
-            <span className="clip-label inline-flex items-center gap-2 bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-white">
+            <span className="clip-label inline-flex items-center gap-2 bg-[#FAF9F6]/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-white">
               <Icon p={I.shield} className="h-4 w-4 text-[#4DB8FF]" />
               Risk-free guarantee
             </span>
@@ -1186,11 +1186,11 @@ const WhyUs = ({ c }: { c: Content["whyUs"] }) => (
                   key={keyOf(p.label, i)}
                   data-reveal
                   style={delay(150 + i * 120)}
-                  className="group/pt relative flex min-w-0 items-center gap-4 overflow-hidden border border-white/10 bg-white/[0.06] p-4 sm:gap-5 sm:p-5 backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#0295f4]/60 hover:bg-white/[0.1] sm:flex-col sm:text-center lg:flex-row lg:text-left"
+                  className="group/pt relative flex min-w-0 items-center gap-4 overflow-hidden border border-white/10 bg-[#FAF9F6]/[0.06] p-4 sm:gap-5 sm:p-5 backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#0295f4]/60 hover:bg-[#FAF9F6]/[0.1] sm:flex-col sm:text-center lg:flex-row lg:text-left"
                 >
                   {/* blue edge grows on hover */}
                   <span className="absolute inset-y-0 left-0 w-[3px] origin-top scale-y-0 bg-[#0295f4] transition duration-500 group-hover/pt:scale-y-100" />
-                  <span className="clip-label flex h-12 w-12 shrink-0 items-center justify-center bg-white text-[#0295f4] transition duration-300 sm:h-14 sm:w-14 group-hover/pt:bg-[#0295f4] group-hover/pt:text-white">
+                  <span className="clip-label flex h-12 w-12 shrink-0 items-center justify-center bg-[#FAF9F6] text-[#0295f4] transition duration-300 sm:h-14 sm:w-14 group-hover/pt:bg-[#0295f4] group-hover/pt:text-white">
                     <Icon p={pick(BANNER_ICONS, i)} className="h-6 w-6 sm:h-7 sm:w-7" />
                   </span>
                   <div className="min-w-0">
@@ -1258,7 +1258,7 @@ const Candidates = ({ c: sec }: { c: Content["candidates"] }) => {
               onClick={() => go(-1)}
               disabled={index === 0}
               aria-label="Previous candidate"
-              className={`${navBtn} border-[#273862] bg-white text-[#273862] hover:bg-[#273862] hover:text-white disabled:hover:bg-white disabled:hover:text-[#273862]`}
+              className={`${navBtn} border-[#273862] bg-[#FAF9F6] text-[#273862] hover:bg-[#273862] hover:text-white disabled:hover:bg-[#FAF9F6] disabled:hover:text-[#273862]`}
             >
               <Icon p={I.left} className="h-7 w-7" />
             </button>
@@ -1305,7 +1305,7 @@ const Candidates = ({ c: sec }: { c: Content["candidates"] }) => {
                   </p>
                 </div>
                 <div className="clip-label shrink-0 self-start bg-[#0295f4]/40 p-px">
-                  <div className="clip-label bg-white px-3 py-2 text-center text-[#0295f4]">
+                  <div className="clip-label bg-[#FAF9F6] px-3 py-2 text-center text-[#0295f4]">
                     <p className="text-2xl font-bold leading-none">{c.years}</p>
                     <p className="mt-0.5 text-[10px] font-semibold uppercase">
                       Yrs exp.
@@ -1422,7 +1422,7 @@ const Process = ({ c }: { c: Content["process"] }) => (
             >
               <div className="clip-label relative z-10 mx-auto h-20 w-20 bg-[#0295f4] p-[2px] transition duration-300 group-hover:bg-[#273862]">
                 <div className="clip-label h-full w-full bg-[#FAF9F6] p-1">
-                  <div className="clip-label flex h-full w-full items-center justify-center bg-white text-[#0295f4] transition duration-300 group-hover:bg-[#0295f4] group-hover:text-white">
+                  <div className="clip-label flex h-full w-full items-center justify-center bg-[#FAF9F6] text-[#0295f4] transition duration-300 group-hover:bg-[#0295f4] group-hover:text-white">
                     <Icon p={pick(STEP_ICONS, i)} className="h-8 w-8" />
                   </div>
                 </div>
@@ -1593,9 +1593,9 @@ const Testimonial = ({ c }: { c: Content["testimonial"] }) => {
           aria-roledescription="carousel"
           aria-label="Client testimonials"
         >
-          <div className="relative border border-white/10 bg-white/[0.06] shadow-[0_40px_80px_-40px_rgba(0,0,0,.6)] backdrop-blur-sm">
+          <div className="relative border border-white/10 bg-[#FAF9F6]/[0.06] shadow-[0_40px_80px_-40px_rgba(0,0,0,.6)] backdrop-blur-sm">
             {/* top line = autoplay progress */}
-            <span className="absolute inset-x-0 top-0 z-10 h-[3px] bg-white/15" />
+            <span className="absolute inset-x-0 top-0 z-10 h-[3px] bg-[#FAF9F6]/15" />
             <span
               key={i}
               className="absolute left-0 top-0 z-10 h-[3px] w-full origin-left bg-[#0295f4]"
@@ -1692,7 +1692,7 @@ const Testimonial = ({ c }: { c: Content["testimonial"] }) => {
                     className={`h-1.5 transition-all duration-300 ${
                       n === i
                         ? "w-10 bg-[#0295f4]"
-                        : "w-4 bg-white/25 hover:bg-white/50"
+                        : "w-4 bg-[#FAF9F6]/25 hover:bg-[#FAF9F6]/50"
                     }`}
                   />
                 ))}
@@ -1721,7 +1721,7 @@ const Testimonial = ({ c }: { c: Content["testimonial"] }) => {
                   type="button"
                   onClick={() => go(1)}
                   aria-label="Next testimonial"
-                  className={`${arrow} border-[#0295f4] bg-[#0295f4] hover:border-white hover:bg-white hover:text-[#273862]`}
+                  className={`${arrow} border-[#0295f4] bg-[#0295f4] hover:border-white hover:bg-[#FAF9F6] hover:text-[#273862]`}
                 >
                   <Icon p={I.right} className="h-6 w-6" />
                 </button>

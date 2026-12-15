@@ -20,7 +20,7 @@ const TAG_CLIP = "polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 1
 /** Image cards: neeche navy -> brand fade, hover pe zoom + strips + arrow */
 export default function IndustriesGrid({ data }: { data: IndustriesData }) {
   return (
-    <section className={cn("relative z-2 bg-white", sectionY)}>
+    <section className={cn("relative z-2 bg-[#FAF9F6]", sectionY)}>
       <div className={pageContainer}>
         {/* Title + text: dono CENTER me, ek ke neeche ek */}
         <div className="mx-auto flex max-w-[960px] flex-col items-center gap-y-[clamp(16px,1.6vw,24px)] text-center">
@@ -74,7 +74,7 @@ export default function IndustriesGrid({ data }: { data: IndustriesData }) {
                     <h3 className="text-[clamp(24px,2.3vw,36px)] leading-[1.1] font-bold tracking-[-0.05em]">{it.title}</h3>
                     <span
                       style={{ clipPath: TAG_CLIP }}
-                      className="grid size-[clamp(46px,3.5vw,56px)] shrink-0 translate-y-2 place-items-center bg-white text-brand opacity-0 transition-all duration-400 group-hover:translate-y-0 group-hover:opacity-100 touch:translate-y-0 touch:opacity-100">
+                      className="grid size-[clamp(46px,3.5vw,56px)] shrink-0 translate-y-2 place-items-center bg-[#FAF9F6] text-brand opacity-0 transition-all duration-400 group-hover:translate-y-0 group-hover:opacity-100 touch:translate-y-0 touch:opacity-100">
                       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M7 17 17 7M8 7h9v9" />
                       </svg>

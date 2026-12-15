@@ -17,7 +17,7 @@ const field =
   "w-full rounded-lg border border-neutral-300 bg-transparent px-3 py-2 text-sm outline-none focus:border-neutral-500 dark:border-neutral-700 dark:focus:border-neutral-400";
 const btn =
   "inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition disabled:opacity-50";
-const btnPrimary = `${btn} bg-neutral-900 text-white hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200`;
+const btnPrimary = `${btn} bg-neutral-900 text-white hover:bg-neutral-700 dark:bg-[#FAF9F6] dark:text-neutral-900 dark:hover:bg-neutral-200`;
 const pill = "inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium";
 
 async function api<T = any>(url: string, init?: RequestInit): Promise<T> {
@@ -223,7 +223,7 @@ export default function KeywordManager() {
                 onClick={() => setType(t)}
                 className={`${btn} border ${
                   type === t
-                    ? "border-neutral-900 bg-neutral-900 text-white dark:border-white dark:bg-white dark:text-neutral-900"
+                    ? "border-neutral-900 bg-neutral-900 text-white dark:border-white dark:bg-[#FAF9F6] dark:text-neutral-900"
                     : "border-neutral-300 dark:border-neutral-700"
                 }`}
               >

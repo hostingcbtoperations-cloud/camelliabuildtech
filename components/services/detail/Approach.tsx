@@ -117,7 +117,7 @@ export default function Approach({
   } = data;
 
   return (
-    <section className="relative z-2 bg-white pb-[clamp(64px,7.5vw,115px)]">
+    <section className="relative z-2 bg-[#FAF9F6] pb-[clamp(64px,7.5vw,115px)]">
 
       <div
         className={cn(

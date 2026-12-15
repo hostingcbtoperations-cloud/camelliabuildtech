@@ -13,7 +13,7 @@ export default function Deliverables({ data }: { data: NonNullable<CategoryServi
 
         <div className="mt-14 grid grid-cols-3 gap-6 max-md:grid-cols-2 max-xs:grid-cols-1">
           {data.items.map((d:any) => (
-            <article key={d.title} className="group flex flex-col border border-slate-200 bg-white">
+            <article key={d.title} className="group flex flex-col border border-slate-200 bg-[#FAF9F6]">
               <a href={d.href} className="relative block h-[300px] overflow-hidden bg-[#1a1f2e] p-2 max-xs:h-[240px]">
                 <img src={d.image} alt={d.title} loading="lazy" className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                 <span className="absolute top-4 left-4 bg-[#1a1f2e]/90 px-2.5 py-1.5 text-[10px] font-bold tracking-[0.08em] text-sky uppercase">{d.tag}</span>

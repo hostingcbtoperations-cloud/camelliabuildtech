@@ -34,7 +34,7 @@ function Label({ children }: { children: string }) {
 
 export default function ContactSection() {
   return (
-    <section className={cn(sectionFont, "relative z-2 bg-white pt-[clamp(80px,11.5vw,220px)] pb-[clamp(80px,14.5vw,280px)]")}>
+    <section className={cn(sectionFont, "relative z-2 bg-[#FAF9F6] pt-[clamp(80px,11.5vw,220px)] pb-[clamp(80px,14.5vw,280px)]")}>
       <div
         className={cn(
           pageContainer,

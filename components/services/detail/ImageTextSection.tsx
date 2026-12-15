@@ -16,7 +16,7 @@ export interface ImageTextData {
 /** Text (left) + framed image (right), common Button (brand fill) */
 export default function ImageTextSection({ data }: { data: ImageTextData }) {
   return (
-    <section className={cn("relative z-2 bg-white pt-0", sectionY)}>
+    <section className={cn("relative z-2 bg-[#FAF9F6] pt-0", sectionY)}>
       <div className={cn(pageContainer, "grid grid-cols-1 items-center gap-y-12 lg:grid-cols-2 lg:gap-x-[clamp(40px,5.5vw,84px)]")}>
         <div>
           <SplitReveal text={data.title} className={sectionTitle} />
@@ -44,7 +44,7 @@ export default function ImageTextSection({ data }: { data: ImageTextData }) {
             }}
           />
           <div aria-hidden="true" className="absolute bottom-0 left-0 size-[clamp(48px,5vw,80px)] bg-brand" />
-          <div className="group/img relative overflow-hidden bg-white [clip-path:polygon(0_0,calc(100%-40px)_0,100%_40px,100%_100%,0_100%)]">
+          <div className="group/img relative overflow-hidden bg-[#FAF9F6] [clip-path:polygon(0_0,calc(100%-40px)_0,100%_40px,100%_100%,0_100%)]">
             <img
               src={data.image}
               alt=""

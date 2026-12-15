@@ -254,11 +254,11 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
         id="nav"
         className={cn(
           "md:min-w-0 md:shrink",
-          "max-md:absolute max-md:inset-x-0 max-md:top-full max-md:overflow-hidden max-md:bg-white max-md:shadow-[0_14px_24px_rgba(0,0,0,0.1)] max-md:transition-[max-height] max-md:duration-400",
+          "max-md:absolute max-md:inset-x-0 max-md:top-full max-md:overflow-hidden max-md:bg-[#FAF9F6] max-md:shadow-[0_14px_24px_rgba(0,0,0,0.1)] max-md:transition-[max-height] max-md:duration-400",
           menuOpen ? "max-md:max-h-[calc(100dvh-var(--header-h))] max-md:overflow-y-auto" : "max-md:max-h-0",
         )}
       >
-        <ul className="flex flex-nowrap items-center gap-10 max-xl:gap-7 max-lg:gap-5 max-md:flex-col max-md:items-stretch max-md:gap-0 max-md:bg-white max-md:px-6 max-md:pt-2 max-md:pb-6">
+        <ul className="flex flex-nowrap items-center gap-10 max-xl:gap-7 max-lg:gap-5 max-md:flex-col max-md:items-stretch max-md:gap-0 max-md:bg-[#FAF9F6] max-md:px-6 max-md:pt-2 max-md:pb-6">
           {/* Services + mega menu */}
           <li className="group/dd max-md:w-full max-md:border-b max-md:border-slate-100" onMouseLeave={() => setMegaClosed(false)}>
             <Link
@@ -298,7 +298,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
                 const grp = cat?.groups[l2 ?? 0] ?? cat?.groups[0];
                 if (!cat) return null;
                 return (
-                  <div className="grid max-h-[calc(100dvh-var(--header-h)-24px)] min-h-[420px] grid-cols-[minmax(230px,290px)_minmax(0,1fr)_minmax(0,1.2fr)] overflow-hidden rounded-b-2xl border-t-2 border-brand bg-white shadow-[0_24px_48px_rgba(0,10,30,0.14)]">
+                  <div className="grid max-h-[calc(100dvh-var(--header-h)-24px)] min-h-[420px] grid-cols-[minmax(230px,290px)_minmax(0,1fr)_minmax(0,1.2fr)] overflow-hidden rounded-b-2xl border-t-2 border-brand bg-[#FAF9F6] shadow-[0_24px_48px_rgba(0,10,30,0.14)]">
                     {/* ---- 1) categories ---- */}
                     <ul className="flex flex-col overflow-y-auto border-r border-slate-100 bg-slate-50/80 py-5">
                       {megaMenu.map((c, i) => {
@@ -320,7 +320,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
                                 "group/roll flex items-center justify-between gap-3 border-l-[3px] px-6 py-3.5 transition-colors",
                                 subText,
                                 on
-                                  ? "border-[#273862] bg-white text-[#273862]"
+                                  ? "border-[#273862] bg-[#FAF9F6] text-[#273862]"
                                   : "border-transparent text-slate-700 hover:text-[#273862]",
                               )}
                             >
@@ -564,7 +564,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
               "relative grid w-[60px] place-items-center overflow-hidden border-l border-white/30 bg-brand text-[16px] text-white transition-colors max-md:w-[46px] [&_svg]:text-current",
               // Arrow icon size: 24px (badhana/ghatana ho to sirf ye value badlo)
               "[&_svg]:!size-6 [&_svg]:shrink-0",
-              "before:absolute before:inset-0 before:-translate-x-full before:bg-white before:transition-transform before:content-['']",
+              "before:absolute before:inset-0 before:-translate-x-full before:bg-[#FAF9F6] before:transition-transform before:content-['']",
               "group-hover/roll:text-brand group-hover/roll:before:translate-x-0",
               rollEase,
               "before:duration-300 before:ease-[cubic-bezier(0.16,1,0.3,1)]",

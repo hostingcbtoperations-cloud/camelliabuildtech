@@ -117,7 +117,7 @@ console.log(post,"post")
 
         <div className={cn(pageContainer, "absolute inset-x-0 bottom-0")}>
           <nav aria-label="Breadcrumb" className="w-fit max-w-full">
-            <ol className="flex h-[clamp(38px,2.7vw,48px)] items-center gap-[clamp(8px,0.9vw,14px)] overflow-hidden bg-white px-[clamp(14px,1.6vw,26px)] text-[clamp(12px,0.95vw,15px)] font-medium tracking-[-0.02em] whitespace-nowrap text-[#7a7d84] [clip-path:polygon(0_0,calc(100%-12px)_0,100%_12px,100%_100%,0_100%)]">
+            <ol className="flex h-[clamp(38px,2.7vw,48px)] items-center gap-[clamp(8px,0.9vw,14px)] overflow-hidden bg-[#FAF9F6] px-[clamp(14px,1.6vw,26px)] text-[clamp(12px,0.95vw,15px)] font-medium tracking-[-0.02em] whitespace-nowrap text-[#7a7d84] [clip-path:polygon(0_0,calc(100%-12px)_0,100%_12px,100%_100%,0_100%)]">
               {crumbs.map((c) => (
                 <li key={c.href} className="flex items-center gap-[clamp(8px,0.9vw,14px)]">
                   <a href={c?.href} className="underline decoration-1 underline-offset-[3px] transition-colors hover:text-brand">

@@ -35,7 +35,7 @@ export default function WhyChooseUs() {
             {/* White card: panel ke beech me centered (width ~57%) */}
             <div
               className={
-                "relative flex w-[57%] min-h-[420px] flex-col justify-between bg-white " +
+                "relative flex w-[57%] min-h-[420px] flex-col justify-between bg-[#FAF9F6] " +
                 "px-[clamp(28px,3.2vw,60px)] pt-[clamp(56px,4.4vw,72px)] pb-[clamp(40px,3.4vw,60px)] " +
                 "max-lg:w-[76%] " +
                 "max-md:min-h-[400px] max-md:w-full max-md:px-6 max-md:pt-12 max-md:pb-8"

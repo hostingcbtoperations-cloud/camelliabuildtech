@@ -150,7 +150,7 @@ function Donut({ rows, center }: { rows: { name: string; visitors: number }[]; c
         className="grid size-36 shrink-0 place-items-center rounded-full"
         style={{ background: total ? `conic-gradient(${stops.join(",")})` : "#e2e8f0" }}
       >
-        <div className="grid size-24 place-items-center rounded-full bg-white text-center">
+        <div className="grid size-24 place-items-center rounded-full bg-[#FAF9F6] text-center">
           <div>
             <p className="text-2xl leading-none font-bold">{nf(total)}</p>
             <p className="mt-1 text-[11px] text-slate-500">{center}</p>
@@ -284,7 +284,7 @@ export default function AnalyticsView() {
               void loadVisits();
             }}
             aria-label="Refresh"
-            className="grid size-10 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:text-slate-900"
+            className="grid size-10 shrink-0 place-items-center rounded-xl border border-slate-200 bg-[#FAF9F6] text-slate-500 transition hover:text-slate-900"
           >
             <IconRefresh width={16} height={16} />
           </button>

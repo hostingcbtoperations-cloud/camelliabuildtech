@@ -260,7 +260,7 @@ export default async function ServiceInsights({ tag, title, text, articleSlugs, 
   if (articles.length === 0) return null;
 
   return (
-    <section className="relative z-2 bg-white py-24 max-md:py-20">
+    <section className="relative z-2 bg-[#FAF9F6] py-24 max-md:py-20">
       <div className={pageContainer}>
         {/* Header: common SectionLabel (Testimonials / How We Work jaisa) + bada title + text */}
         <div className={cn(cardFont, "text-center")}>

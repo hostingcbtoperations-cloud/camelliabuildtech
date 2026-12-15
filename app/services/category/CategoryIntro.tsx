@@ -29,7 +29,7 @@ const Emblem = () => (
 export default function CategoryIntro({ intro }: { intro: CategoryService["intro"] }) {
   const [s1, s2] = intro.stats;
   return (
-    <section className="relative z-2 bg-white pt-24 pb-[136px] max-md:pt-20 max-md:pb-20">
+    <section className="relative z-2 bg-[#FAF9F6] pt-24 pb-[136px] max-md:pt-20 max-md:pb-20">
       <div className={pageContainer}>
         <SectionTag>{intro.tag}</SectionTag>
         <h2 className="mt-7 text-[68px] leading-[0.94] font-black tracking-[-0.05em] text-slate-900 max-md:text-[48px] max-md:leading-[1.05] max-xs:text-[36px]">

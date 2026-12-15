@@ -130,7 +130,7 @@ export default function PageHero({ title, image, crumbs, mutedCurrent = false }:
         <nav aria-label="Breadcrumb" className="hero-fade-up w-fit" style={{ "--i": 1 } as CSSProperties}>
           <ol
             className={cn(
-              "flex h-[clamp(40px,2.7vw,52px)] items-center gap-[clamp(10px,1.05vw,16px)] bg-white px-[clamp(16px,1.6vw,30px)]",
+              "flex h-[clamp(40px,2.7vw,52px)] items-center gap-[clamp(10px,1.05vw,16px)] bg-[#FAF9F6] px-[clamp(16px,1.6vw,30px)]",
               // Breadcrumb: 14px / #8D8D8D (Adeco jaisa)
               "text-[14px] leading-[1.24] font-medium tracking-[-0.02em] whitespace-nowrap text-[#8D8D8D]",
               "[clip-path:polygon(0_0,calc(100%-12px)_0,100%_12px,100%_100%,0_100%)] max-md:[clip-path:polygon(0_0,calc(100%-9px)_0,100%_9px,100%_100%,0_100%)]",

@@ -21,7 +21,7 @@ export default function Benefits({ data }: { data: DetailService["benefits"] }) 
   const cols = [data.items.slice(0, half), data.items.slice(half)];
 
   return (
-    <section className="relative z-2 overflow-hidden bg-white pt-[117px] pb-[140px] max-md:py-20">
+    <section className="relative z-2 overflow-hidden bg-[#FAF9F6] pt-[117px] pb-[140px] max-md:py-20">
       {/* halka blueprint drawing (right) */}
       <div
         aria-hidden="true"

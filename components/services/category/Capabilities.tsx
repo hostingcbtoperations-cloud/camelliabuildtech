@@ -129,7 +129,7 @@ export default function Capabilities({ data }: Props) {
         {/* ---------- cards ---------- */}
         <ul className="mt-[clamp(64px,6vw,96px)] grid gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
           {data.items.map((item, i) => (
-            <li key={item.href} className="group relative flex flex-col bg-white">
+            <li key={item.href} className="group relative flex flex-col bg-[#FAF9F6]">
               {/* brand icon (Adeco svg CSS, DevTools se): SVG KHUD hi box hai —
                   80 x 80 / display block / padding 22px / bg primary / clip-path 19px
                   -> andar icon EXACT 36 x 36. Card se 20px upar bahar, left 40px (title ke saath line me).

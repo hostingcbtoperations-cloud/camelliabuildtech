@@ -144,7 +144,7 @@ export default async function DashboardInsights() {
             className="grid size-28 shrink-0 place-items-center rounded-full"
             style={{ background: `conic-gradient(${tone} ${(seo?.score ?? 0) * 3.6}deg, #e2e8f0 0deg)` }}
           >
-            <div className="grid size-[88px] place-items-center rounded-full bg-white text-center">
+            <div className="grid size-[88px] place-items-center rounded-full bg-[#FAF9F6] text-center">
               <div>
                 <p className="text-3xl leading-none font-bold" style={{ color: seo ? tone : undefined }}>
                   {seo?.score ?? "—"}

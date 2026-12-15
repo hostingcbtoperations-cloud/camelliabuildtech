@@ -100,7 +100,7 @@ export default function HowWeWork() {
                   last
       ? "stack-last relative mb-0"   // ← yahan "stack-last" add kiya
       : "sticky mb-[70px] h-[392px] max-lg:h-auto max-lg:min-h-[392px] max-md:mb-10",
-                  hl ? "bg-brand text-white" : "bg-white",
+                  hl ? "bg-brand text-white" : "bg-[#FAF9F6]",
                 )}
               >
                 <div className="flex items-center">
@@ -113,7 +113,7 @@ export default function HowWeWork() {
                       sectionFont,
                       "m-0 mt-0 mb-0 block shrink-0 border-0 text-center",
                       "w-(--badge) h-(--badge) text-[20px] leading-(--badge) font-[600] tracking-[-0.8px]",
-                      hl ? "bg-white text-brand" : "bg-accent text-[#ffffff]",
+                      hl ? "bg-[#FAF9F6] text-brand" : "bg-accent text-[#ffffff]",
                     )}
                   >
                     ({pad2(i + 1)})

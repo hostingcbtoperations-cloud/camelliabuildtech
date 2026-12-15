@@ -63,7 +63,7 @@ export default function AboutTestimonial() {
   };
 
   return (
-    <section style={vars} className={cn(sectionFont, "relative z-2 bg-white pb-[clamp(80px,7vw,136px)]")}>
+    <section style={vars} className={cn(sectionFont, "relative z-2 bg-[#FAF9F6] pb-[clamp(80px,7vw,136px)]")}>
       {/* bada photo: card ke top se ~539px neeche tak */}
       <div
         style={{ backgroundImage: `url('/976-1920x820.jpg')` }}
@@ -79,7 +79,7 @@ export default function AboutTestimonial() {
           {/* white card, top-right kona kata hua */}
           <div
             style={cardClip}
-            className="bg-white pt-[clamp(28px,3.9vw,75px)] pr-[calc(var(--nw)+var(--px))] pb-[clamp(40px,4.7vw,90px)] pl-(--px) max-md:pr-(--px)"
+            className="bg-[#FAF9F6] pt-[clamp(28px,3.9vw,75px)] pr-[calc(var(--nw)+var(--px))] pb-[clamp(40px,4.7vw,90px)] pl-(--px) max-md:pr-(--px)"
           >
             {/* Rating + logo */}
             <div className="flex items-center justify-between gap-6 max-md:pr-[calc(var(--nw)-var(--px)+12px)]">

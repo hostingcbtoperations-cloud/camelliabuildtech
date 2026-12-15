@@ -21,7 +21,7 @@ function Group({ hidden = false }: { hidden?: boolean }) {
 
 export default function Marquee() {
   return (
-    <section id="marquee" className={`${marqueeFont} relative z-2 overflow-hidden border-y border-[#f1f5f9] bg-white py-8`}>
+    <section id="marquee" className={`${marqueeFont} relative z-2 overflow-hidden border-y border-[#f1f5f9] bg-[#FAF9F6] py-8`}>
       <div className="flex w-max animate-marquee">
         <Group />
         {/* same group dobara — seamless loop */}

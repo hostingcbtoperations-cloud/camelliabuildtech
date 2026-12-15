@@ -259,7 +259,7 @@ export default function AdminShell({
           href="/admin"
           aria-label="Dashboard"
           className={cn(
-            "inline-flex items-center overflow-hidden rounded-xl bg-white shadow-lg shadow-black/20 transition-all",
+            "inline-flex items-center overflow-hidden rounded-xl bg-[#FAF9F6] shadow-lg shadow-black/20 transition-all",
             mini ? "size-11 justify-start px-1.5" : "px-3 py-1.5",
           )}
         >
@@ -274,7 +274,7 @@ export default function AdminShell({
           type="button"
           onClick={() => setMobileOpen(false)}
           aria-label="Close menu"
-          className="grid size-9 place-items-center rounded-lg text-white/70 hover:bg-white/10 lg:hidden"
+          className="grid size-9 place-items-center rounded-lg text-white/70 hover:bg-[#FAF9F6]/10 lg:hidden"
         >
           <IconX />
         </button>
@@ -287,7 +287,7 @@ export default function AdminShell({
           onClick={() => setPaletteOpen(true)}
           title={mini ? "Search (Ctrl K)" : undefined}
           className={cn(
-            "group relative flex h-10 items-center gap-2.5 rounded-xl bg-white/8 text-sm text-white/55 ring-1 ring-white/10 transition hover:bg-white/12 hover:text-white",
+            "group relative flex h-10 items-center gap-2.5 rounded-xl bg-[#FAF9F6]/8 text-sm text-white/55 ring-1 ring-white/10 transition hover:bg-[#FAF9F6]/12 hover:text-white",
             mini ? "w-10 justify-center" : "w-full px-3",
           )}
         >
@@ -295,7 +295,7 @@ export default function AdminShell({
           {!mini && (
             <>
               <span className="flex-1 text-left">Search…</span>
-              <kbd className="rounded-md bg-white/10 px-1.5 text-[10px] font-medium">Ctrl K</kbd>
+              <kbd className="rounded-md bg-[#FAF9F6]/10 px-1.5 text-[10px] font-medium">Ctrl K</kbd>
             </>
           )}
         </button>
@@ -306,7 +306,7 @@ export default function AdminShell({
         {NAV.map((g) => (
           <div key={g.group}>
             {mini ? (
-              <div className="mx-auto mb-2 h-px w-6 bg-white/10" />
+              <div className="mx-auto mb-2 h-px w-6 bg-[#FAF9F6]/10" />
             ) : (
               <p className="px-3 pb-2 text-[11px] font-semibold tracking-[0.12em] text-white/35 uppercase">{g.group}</p>
             )}
@@ -324,7 +324,7 @@ export default function AdminShell({
                       mini ? "justify-center" : "gap-3 px-3",
                       on
                         ? "bg-gradient-to-r from-white/16 to-white/6 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.09)]"
-                        : "text-white/60 hover:bg-white/6 hover:text-white",
+                        : "text-white/60 hover:bg-[#FAF9F6]/6 hover:text-white",
                     )}
                   >
                     {on && (
@@ -360,7 +360,7 @@ export default function AdminShell({
       {/* user card */}
       <div
         className={cn(
-          "relative m-3 rounded-2xl bg-white/8 ring-1 ring-white/10 backdrop-blur-md",
+          "relative m-3 rounded-2xl bg-[#FAF9F6]/8 ring-1 ring-white/10 backdrop-blur-md",
           mini ? "p-2" : "p-3",
         )}
       >
@@ -412,7 +412,7 @@ export default function AdminShell({
           type="button"
           onClick={toggleCollapsed}
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className="absolute top-[26px] -right-3.5 z-40 grid size-7 place-items-center rounded-full border border-slate-200 bg-white text-slate-500 shadow-md transition hover:scale-110 hover:text-slate-900"
+          className="absolute top-[26px] -right-3.5 z-40 grid size-7 place-items-center rounded-full border border-slate-200 bg-[#FAF9F6] text-slate-500 shadow-md transition hover:scale-110 hover:text-slate-900"
         >
           <IconChevronRight width={14} height={14} className={cn("transition-transform", !collapsed && "rotate-180")} />
         </button>
@@ -437,7 +437,7 @@ export default function AdminShell({
 
       {/* ================= Main ================= */}
       <div className="relative flex min-w-0 flex-1 flex-col">
-        <header className="relative z-20 flex h-16 shrink-0 items-center gap-2 border-b border-slate-200/70 bg-white/75 px-3 backdrop-blur-xl sm:h-[72px] sm:gap-3 sm:px-6 lg:px-8">
+        <header className="relative z-20 flex h-16 shrink-0 items-center gap-2 border-b border-slate-200/70 bg-[#FAF9F6]/75 px-3 backdrop-blur-xl sm:h-[72px] sm:gap-3 sm:px-6 lg:px-8">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
@@ -460,11 +460,11 @@ export default function AdminShell({
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
-            className="hidden h-10 w-56 items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-400 transition hover:border-slate-300 hover:bg-white md:flex xl:w-72"
+            className="hidden h-10 w-56 items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-400 transition hover:border-slate-300 hover:bg-[#FAF9F6] md:flex xl:w-72"
           >
             <IconSearch width={16} height={16} />
             <span className="flex-1 text-left">Search pages…</span>
-            <kbd className="rounded-md border border-slate-200 bg-white px-1.5 text-[10px] font-medium text-slate-400">
+            <kbd className="rounded-md border border-slate-200 bg-[#FAF9F6] px-1.5 text-[10px] font-medium text-slate-400">
               Ctrl K
             </kbd>
           </button>
@@ -513,7 +513,7 @@ export default function AdminShell({
             </button>
             <div
               className={cn(
-                "absolute top-full right-0 mt-2 w-64 origin-top-right overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl transition-all duration-200",
+                "absolute top-full right-0 mt-2 w-64 origin-top-right overflow-hidden rounded-2xl border border-slate-200 bg-[#FAF9F6] shadow-2xl transition-all duration-200",
                 menuOpen ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0",
               )}
             >
@@ -580,7 +580,7 @@ export default function AdminShell({
                   <span
                     className={cn(
                       "relative grid h-7 w-12 place-items-center rounded-full transition",
-                      on && "bg-white/12",
+                      on && "bg-[#FAF9F6]/12",
                     )}
                   >
                     <Ico width={19} height={19} className={on ? "text-accent" : ""} />
@@ -647,7 +647,7 @@ function CommandPalette({
   return (
     <div className="fixed inset-0 z-[1200] flex items-start justify-center px-3 pt-[12vh] sm:pt-[15vh]">
       <div className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+      <div className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-[#FAF9F6] shadow-2xl">
         <div className="flex items-center gap-3 border-b border-slate-100 px-4">
           <IconSearch className="shrink-0 text-slate-400" />
           <input

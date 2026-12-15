@@ -56,7 +56,7 @@ const GlobePin = () => (
 /* Icon badge: SIRF WHITE — white ring + white icon. Hover pe gol white bhar jata hai, icon dark */
 function IconRing({ children }: { children: React.ReactNode }) {
   return (
-    <span className="mt-0.5 grid size-11 place-items-center rounded-full border-[1.5px] border-white/70 p-[10px] text-white transition-[transform,background-color,color] duration-300 group-hover:-translate-y-0.5 group-hover:bg-white group-hover:text-[#1A1A1A]">
+    <span className="mt-0.5 grid size-11 place-items-center rounded-full border-[1.5px] border-white/70 p-[10px] text-white transition-[transform,background-color,color] duration-300 group-hover:-translate-y-0.5 group-hover:bg-[#FAF9F6] group-hover:text-[#1A1A1A]">
       <span className="block size-full">
         {children}
       </span>
@@ -159,7 +159,7 @@ export default function Footer() {
             <div className="mt-14 max-md:mt-7">
               {/* Heading: chhoti brand patti + text */}
               <h4 className="mb-5 flex items-center gap-3 text-[20px] leading-[1] font-bold tracking-[-0.04em] text-white">
-                <span aria-hidden="true" className="h-[2px] w-7 bg-white" />
+                <span aria-hidden="true" className="h-[2px] w-7 bg-[#FAF9F6]" />
                 Our Global Offices
               </h4>
 
@@ -187,7 +187,7 @@ export default function Footer() {
                         />
                         {o.country} Office
                         {o.tag && (
-                          <span className="bg-white px-1.5 py-[3px] text-[10px] leading-none font-bold tracking-[0.06em] text-[#1A1A1A]">
+                          <span className="bg-[#FAF9F6] px-1.5 py-[3px] text-[10px] leading-none font-bold tracking-[0.06em] text-[#1A1A1A]">
                             {o.tag}
                           </span>
                         )}

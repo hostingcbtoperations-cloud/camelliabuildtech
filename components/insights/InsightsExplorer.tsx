@@ -281,7 +281,7 @@ export default function InsightsExplorer({
     <section
       className={cn(
         sectionFont,
-        "relative z-2 bg-white pt-[clamp(64px,7vw,135px)] pb-[clamp(80px,10vw,200px)]",
+        "relative z-2 bg-[#FAF9F6] pt-[clamp(64px,7vw,135px)] pb-[clamp(80px,10vw,200px)]",
       )}
     >
       <div

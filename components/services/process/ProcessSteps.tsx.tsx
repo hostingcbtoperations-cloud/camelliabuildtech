@@ -220,7 +220,7 @@ export default function ProcessSteps({ data }: { data: ProcessService["process"]
   }, [geo.d, geo.W]);
 
   return (
-    <section className="relative z-2 overflow-hidden bg-white py-28 max-md:py-16">
+    <section className="relative z-2 overflow-hidden bg-[#FAF9F6] py-28 max-md:py-16">
       <div className={pageContainer}>
         <div className="mx-auto max-w-[760px] text-center">
           <h2 className={h2}>{data.title}</h2>

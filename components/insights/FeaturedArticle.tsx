@@ -4,7 +4,7 @@ import { ReadLink } from "./ReadLink";
 
 export default function FeaturedArticle({ article: a }: { article: Featured }) {
   return (
-    <article className="group mb-[72px] grid grid-cols-[1.15fr_1fr] border border-line bg-white shadow-[0_10px_30px_rgba(15,20,35,0.05)] max-md:mb-14 max-md:grid-cols-1">
+    <article className="group mb-[72px] grid grid-cols-[1.15fr_1fr] border border-line bg-[#FAF9F6] shadow-[0_10px_30px_rgba(15,20,35,0.05)] max-md:mb-14 max-md:grid-cols-1">
       <a href={a.href} className="block min-h-[360px] overflow-hidden bg-[#eef2f6] max-md:aspect-video max-md:min-h-0">
         <img src={a.img} alt={a.title} className="size-full object-cover transition-transform duration-600 group-hover:scale-[1.04]" />
       </a>

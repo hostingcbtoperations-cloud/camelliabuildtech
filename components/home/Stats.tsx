@@ -10,7 +10,7 @@ import { CountUp } from "@/components/ui/Reveal";
 const card = cn(
   // Original card CSS: display flex / min-height 460px / justify-content space-between /
   // box-shadow 0 0 0 1px #DEDEDE / padding 40px (sab side) / z-index 2
-  "group relative z-2 isolate flex h-full min-h-[460px] flex-col justify-between overflow-hidden bg-white p-[40px] shadow-[0px_0px_0px_1px_#DEDEDE]",
+  "group relative z-2 isolate flex h-full min-h-[460px] flex-col justify-between overflow-hidden bg-[#FAF9F6] p-[40px] shadow-[0px_0px_0px_1px_#DEDEDE]",
   "max-md:min-h-[260px] max-md:px-[18px] max-md:pt-5 max-md:pb-[22px]",
   "max-sm:min-h-[clamp(190px,52vw,240px)] max-sm:px-[clamp(16px,4.5vw,22px)] max-sm:pt-[clamp(18px,5vw,24px)] max-sm:pb-[clamp(18px,5vw,24px)]",
   // image layer

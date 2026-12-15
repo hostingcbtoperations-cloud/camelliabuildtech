@@ -102,7 +102,7 @@ function Switch({
       >
         <span
           className={cn(
-            "absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow transition-transform",
+            "absolute top-0.5 left-0.5 size-5 rounded-full bg-[#FAF9F6] shadow transition-transform",
             checked && "translate-x-5",
           )}
         />
@@ -499,20 +499,20 @@ export default function PostEditor({
                     <button
                       type="button"
                       onClick={() => fileRef.current?.click()}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-white/95 px-2.5 text-xs font-semibold text-slate-700 shadow"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#FAF9F6]/95 px-2.5 text-xs font-semibold text-slate-700 shadow"
                     >
                       <IconUpload width={14} height={14} /> Replace
                     </button>
                     <button
                       type="button"
                       onClick={() => touch(setCover)("")}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-white/95 px-2.5 text-xs font-semibold text-red-600 shadow"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#FAF9F6]/95 px-2.5 text-xs font-semibold text-red-600 shadow"
                     >
                       <IconTrash width={14} height={14} /> Remove
                     </button>
                   </div>
                   {uploading && (
-                    <div className="absolute inset-0 grid place-items-center bg-white/70 text-sm font-semibold">
+                    <div className="absolute inset-0 grid place-items-center bg-[#FAF9F6]/70 text-sm font-semibold">
                       Uploading…
                     </div>
                   )}
@@ -536,7 +536,7 @@ export default function PostEditor({
                     </>
                   ) : (
                     <>
-                      <span className="grid size-11 place-items-center rounded-full bg-white text-slate-500 shadow-sm">
+                      <span className="grid size-11 place-items-center rounded-full bg-[#FAF9F6] text-slate-500 shadow-sm">
                         <IconUpload />
                       </span>
                       <span className="text-sm font-semibold text-slate-700">Click or drag & drop</span>
@@ -649,7 +649,7 @@ export default function PostEditor({
                   "mt-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl border text-sm font-semibold transition",
                   confirmDelete
                     ? "border-red-600 bg-red-600 text-white"
-                    : "border-red-200 bg-white text-red-600 hover:bg-red-50",
+                    : "border-red-200 bg-[#FAF9F6] text-red-600 hover:bg-red-50",
                 )}
               >
                 <IconTrash /> {confirmDelete ? "Click again to delete permanently" : "Delete post"}

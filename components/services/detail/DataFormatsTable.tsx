@@ -27,7 +27,7 @@ const sectionFont = "font-['Switzer',HelveticaNeue-Light,'Helvetica_Neue_Light',
 export default function DataFormatsTable({ data }: { data: DataFormatsData }) {
   const [cFormat, cSource, cTools, cAccepted] = data.columns;
   return (
-    <section className={cn(sectionFont, "relative z-2 bg-white", sectionY)}>
+    <section className={cn(sectionFont, "relative z-2 bg-[#FAF9F6]", sectionY)}>
       <div className={pageContainer}>
         {/* Heading + text: dono CENTER me, ek ke neeche ek */}
         <div className="mx-auto flex max-w-[960px] flex-col items-center gap-y-[clamp(16px,1.6vw,24px)] text-center">
@@ -80,7 +80,7 @@ export default function DataFormatsTable({ data }: { data: DataFormatsData }) {
         {/* Mobile cards */}
         <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 md:hidden">
           {data.rows.map((r) => (
-            <li key={r.format} className="border border-[#e6e9ee] border-t-[3px] border-t-brand bg-white p-5">
+            <li key={r.format} className="border border-[#e6e9ee] border-t-[3px] border-t-brand bg-[#FAF9F6] p-5">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-lg font-bold tracking-[-0.03em] text-brand">{r.format}</span>
                 {r.accepted === true && <Yes />}

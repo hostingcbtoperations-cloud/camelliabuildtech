@@ -64,12 +64,12 @@ export default function Cta() {
         className="absolute inset-x-0 -top-[18%] -bottom-[18%] bg-cover bg-center will-change-transform [transform:translate3d(0,calc((var(--p)-0.5)*-24%),0)]"
       />
       {/* Adeco jaisi patli vertical lines (left · center · right) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-(--pad-x) w-px bg-white/25" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-white/25 max-md:hidden" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-(--pad-x) w-px bg-white/25" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-(--pad-x) w-px bg-[#FAF9F6]/25" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-[#FAF9F6]/25 max-md:hidden" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-(--pad-x) w-px bg-[#FAF9F6]/25" />
 
       {/* White card */}
-      <Reveal className="relative mx-auto min-h-[clamp(440px,40.2vw,771px)] w-[min(73.5vw,1410px)] bg-white px-[clamp(24px,5.47vw,105px)] pt-[clamp(32px,5.2vw,100px)] pb-[clamp(110px,8vw,150px)] max-lg:w-full">
+      <Reveal className="relative mx-auto min-h-[clamp(440px,40.2vw,771px)] w-[min(73.5vw,1410px)] bg-[#FAF9F6] px-[clamp(24px,5.47vw,105px)] pt-[clamp(32px,5.2vw,100px)] pb-[clamp(110px,8vw,150px)] max-lg:w-full">
         {/* Title: 80px / line-height 1 / #000 (contrast 21) */}
         <h2 className="relative z-1 text-[clamp(42px,6.2vw,80px)] leading-[1] font-bold tracking-[-0.055em] text-[#000000] lg:text-[80px]">
           Make your

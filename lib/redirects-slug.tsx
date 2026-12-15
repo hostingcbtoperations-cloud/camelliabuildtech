@@ -73,9 +73,9 @@ export default async function LocationPage({ params }: Props) {
   return (
     <>
       <Header />
-      <main className={`overflow-x-hidden bg-white text-[#273862] ${FONT}`}>
+      <main className={`overflow-x-hidden bg-[#FAF9F6] text-[#273862] ${FONT}`}>
         {/* ---------------- Hero ---------------- */}
-        <section className="relative isolate overflow-hidden bg-white pb-24 pt-36 md:pt-44">
+        <section className="relative isolate overflow-hidden bg-[#FAF9F6] pb-24 pt-36 md:pt-44">
           <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-[0.06] [background-image:linear-gradient(#027DCD_1px,transparent_1px),linear-gradient(90deg,#027DCD_1px,transparent_1px)] [background-size:44px_44px] [mask-image:radial-gradient(ellipse_70%_60%_at_30%_40%,black,transparent)]" />
           <div className="mx-auto grid w-full max-w-[1240px] items-center gap-14 px-5 md:px-8 lg:grid-cols-2">
             <div>
@@ -106,7 +106,7 @@ export default async function LocationPage({ params }: Props) {
               <div className="relative aspect-[4/3] overflow-hidden bg-[#E6F2FB]">
                 <img src={locationImage(loc.image, 1200)} alt={loc.city} className="h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#273862]/70 to-transparent" />
-                <span className={`absolute bottom-5 left-5 flex items-center gap-2 bg-white px-3 py-1.5 text-sm font-bold text-emerald-700 ${CUT}`}>
+                <span className={`absolute bottom-5 left-5 flex items-center gap-2 bg-[#FAF9F6] px-3 py-1.5 text-sm font-bold text-emerald-700 ${CUT}`}>
                   <span className="relative flex h-2.5 w-2.5">
                     <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-75" />
                     <span className="relative h-2.5 w-2.5 rounded-full bg-emerald-500" />
@@ -122,7 +122,7 @@ export default async function LocationPage({ params }: Props) {
         <section className="bg-[#F4F8FC] py-20">
           <div className="mx-auto grid w-full max-w-[1240px] gap-6 px-5 sm:grid-cols-2 md:px-8 lg:grid-cols-4">
             {facts.map((f) => (
-              <div key={f.label} className={`bg-white p-7 text-center ${SH}`}>
+              <div key={f.label} className={`bg-[#FAF9F6] p-7 text-center ${SH}`}>
                 <p className="text-base text-[#4B5878]">{f.label}</p>
                 <p className="mt-2 text-xl font-bold text-[#273862]">{f.value}</p>
               </div>
@@ -131,7 +131,7 @@ export default async function LocationPage({ params }: Props) {
         </section>
 
         {/* ---------------- Services ---------------- */}
-        <section className="bg-white py-24 md:py-28">
+        <section className="bg-[#FAF9F6] py-24 md:py-28">
           <div className="mx-auto w-full max-w-[1240px] px-5 md:px-8">
             <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
               <SectionLabel align="center">What They Do</SectionLabel>
@@ -151,7 +151,7 @@ export default async function LocationPage({ params }: Props) {
         </section>
 
         {/* ---------------- CTA ---------------- */}
-        <section className="bg-white pb-24">
+        <section className="bg-[#FAF9F6] pb-24">
           <div className="mx-auto w-full max-w-[1240px] px-5 md:px-8">
             <div className={`relative overflow-hidden px-7 py-14 text-center md:px-16 ${GRAD}`}>
               <div aria-hidden="true" className="absolute inset-0 opacity-[0.08] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:56px_56px]" />

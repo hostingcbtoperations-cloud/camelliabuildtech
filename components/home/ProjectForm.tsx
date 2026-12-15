@@ -8,7 +8,7 @@ import Button from "@/components/ui/Button";
 
 const control = cn(
   "w-full border border-line-2 bg-surface px-3.5 text-sm text-ink outline-0 transition-colors duration-250",
-  "placeholder:text-subtle focus:border-accent focus:bg-white",
+  "placeholder:text-subtle focus:border-accent focus:bg-[#FAF9F6]",
 );
 
 interface ProjectFormProps {
@@ -74,7 +74,7 @@ export default function ProjectForm({
   };
 
   return (
-    <div className="border border-line bg-white px-7 pt-9 pb-[30px] max-xs:px-[18px] max-xs:py-[26px]">
+    <div className="border border-line bg-[#FAF9F6] px-7 pt-9 pb-[30px] max-xs:px-[18px] max-xs:py-[26px]">
       <h3 className="text-[26px] font-extrabold tracking-[-0.045em] text-ink">
         Let&apos;s Discuss Your Project
       </h3>
@@ -174,7 +174,7 @@ export default function ProjectForm({
             defaultValue={selectedService}
             className={cn(
               control,
-              "h-[38px] cursor-pointer bg-white"
+              "h-[38px] cursor-pointer bg-[#FAF9F6]"
             )}
           >
             {services.length === 0 && (

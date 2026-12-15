@@ -100,7 +100,7 @@ export default function AboutHero() {
         <nav aria-label="Breadcrumb" className="absolute bottom-0 left-0">
           <ol
             className={cn(
-              "flex h-[clamp(44px,2.8vw,54px)] items-center gap-[clamp(10px,0.8vw,14px)] bg-white px-[clamp(20px,1.6vw,30px)]",
+              "flex h-[clamp(44px,2.8vw,54px)] items-center gap-[clamp(10px,0.8vw,14px)] bg-[#FAF9F6] px-[clamp(20px,1.6vw,30px)]",
               "text-[clamp(14px,0.9vw,17px)] font-medium tracking-[-0.01em] text-slate-500",
               "[clip-path:polygon(0_0,calc(100%-14px)_0,100%_14px,100%_100%,0_100%)]",
             )}

@@ -25,7 +25,7 @@ export default function LodLevels({ data }: { data: NonNullable<CategoryService[
           {data.items.map((l, i) => (
             <div key={l.level} className="contents">
               {/* Card */}
-              <article className="group relative flex min-w-0 flex-1 basis-0 flex-col items-center bg-white p-5 text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-24px_rgba(15,23,42,0.35)] max-lg:w-[230px] max-lg:flex-none max-lg:snap-center max-xs:w-[72vw]">
+              <article className="group relative flex min-w-0 flex-1 basis-0 flex-col items-center bg-[#FAF9F6] p-5 text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-24px_rgba(15,23,42,0.35)] max-lg:w-[230px] max-lg:flex-none max-lg:snap-center max-xs:w-[72vw]">
                 {/* Upar brand line: hover pe left se bharti hai */}
                 <span className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-brand transition-transform duration-500 group-hover:scale-x-100" />
 

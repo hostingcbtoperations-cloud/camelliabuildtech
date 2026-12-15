@@ -345,7 +345,7 @@ export default function RedirectsManager({ initial }: { initial: RedirectRow[] }
                   >
                     <span
                       className={cn(
-                        "absolute top-0.5 size-5 rounded-full bg-white shadow transition-all",
+                        "absolute top-0.5 size-5 rounded-full bg-[#FAF9F6] shadow transition-all",
                         r.enabled ? "left-[22px]" : "left-0.5",
                       )}
                     />

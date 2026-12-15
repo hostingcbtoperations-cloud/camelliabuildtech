@@ -53,7 +53,7 @@ export default function CoreValues() {
           </h2>
 
           {/* patli divider line */}
-          <div className="mt-[clamp(48px,5.6vw,108px)] h-px w-full bg-white/20" />
+          <div className="mt-[clamp(48px,5.6vw,108px)] h-px w-full bg-[#FAF9F6]/20" />
 
           {/* "Core values": 80px / line-height 1 / white */}
           <h3 className="mt-[clamp(56px,8vw,153px)] text-center text-[clamp(44px,6.2vw,80px)] leading-[1] font-bold tracking-[-0.055em] text-[#ffffff] lg:text-[80px]">
@@ -87,7 +87,7 @@ export default function CoreValues() {
                 {/* number badge: top-right kona kata, border pe aadha bahar */}
                 <span
                   className={cn(
-                    "absolute top-0 left-[clamp(24px,3.15vw,60px)] grid -translate-y-1/2 place-items-center bg-white",
+                    "absolute top-0 left-[clamp(24px,3.15vw,60px)] grid -translate-y-1/2 place-items-center bg-[#FAF9F6]",
                     "h-[clamp(34px,2.4vw,46px)] w-[clamp(40px,2.75vw,53px)]",
                     "text-[14px] leading-[1.24] font-bold tracking-[-0.02em] text-[#000000]", // number: 14px / black (contrast 21)
                     "[clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,0_100%)]",

@@ -8,7 +8,7 @@ export default function WhyMatters({ data }: { data: Data }) {
   if (!data) return null;
 
   return (
-    <section className="bg-white py-[clamp(64px,7.5vw,130px)]">
+    <section className="bg-[#FAF9F6] py-[clamp(64px,7.5vw,130px)]">
       <div className={pageContainer}>
         {/* Head */}
         <div className="mx-auto max-w-[1120px] text-center">

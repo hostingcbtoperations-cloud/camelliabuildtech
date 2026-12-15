@@ -289,7 +289,7 @@ export default async function BlogPostPage({
         fallback={autoSchema}
       />
 
-      <div className="relative z-2 bg-white">
+      <div className="relative z-2 bg-[#FAF9F6]">
         <BlogDetail {...data} />
 
         <InsightsCta />

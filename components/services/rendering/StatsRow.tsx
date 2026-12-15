@@ -3,7 +3,7 @@ import { pageContainer } from "@/components/ui/container";
 
 export default function StatsRow({ stats }: { stats: Stat[] }) {
   return (
-    <section className="relative z-2 bg-white pt-16 pb-[108px] max-md:pb-16">
+    <section className="relative z-2 bg-[#FAF9F6] pt-16 pb-[108px] max-md:pb-16">
       <div className={pageContainer}>
         <div className="grid grid-cols-4 border-t border-slate-100 pt-10 max-md:grid-cols-2 max-md:gap-y-10">
           {stats.map((s, i) => (

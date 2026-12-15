@@ -271,7 +271,7 @@ export default function LeadsTable() {
       <aside
         aria-hidden={!open}
         className={cn(
-          "fixed inset-y-0 right-0 z-[1001] flex w-full flex-col overscroll-contain bg-white shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          "fixed inset-y-0 right-0 z-[1001] flex w-full flex-col overscroll-contain bg-[#FAF9F6] shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
           "sm:inset-y-3 sm:right-3 sm:max-w-[460px] sm:rounded-2xl",
           open ? "translate-x-0" : "translate-x-[110%]",
         )}

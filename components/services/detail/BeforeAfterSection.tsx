@@ -26,7 +26,7 @@ export default function BeforeAfterSection({ data }: { data: BeforeAfterData }) 
   const [pos, setPos] = useState(50);
 
   return (
-    <section className={cn("relative z-2 bg-white", sectionY)}>
+    <section className={cn("relative z-2 bg-[#FAF9F6]", sectionY)}>
       <div className={cn(pageContainer, "grid grid-cols-1 items-center gap-y-12 lg:grid-cols-2 lg:gap-x-[clamp(40px,5.5vw,84px)]")}>
         <div>
           <SplitReveal text={data.title} className={sectionTitle} />
@@ -73,8 +73,8 @@ export default function BeforeAfterSection({ data }: { data: BeforeAfterData }) 
           </span>
 
           {/* divider + handle */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white" style={{ left: `${pos}%` }}>
-            <span className="absolute top-1/2 left-1/2 grid size-12 -translate-1/2 place-items-center bg-white text-brand shadow-[0_10px_30px_rgba(0,0,0,0.25)]">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-[#FAF9F6]" style={{ left: `${pos}%` }}>
+            <span className="absolute top-1/2 left-1/2 grid size-12 -translate-1/2 place-items-center bg-[#FAF9F6] text-brand shadow-[0_10px_30px_rgba(0,0,0,0.25)]">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m9 6-6 6 6 6M15 6l6 6-6 6" />
               </svg>

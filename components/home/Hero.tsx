@@ -417,8 +417,8 @@ export default function Hero() {
                 aria-current={active}
                 className={cn(
                   "relative max-w-[330px] min-w-0 flex-1 basis-0 pt-[clamp(14px,3.5vh,30px)] text-left transition-colors duration-300 hover:text-white max-md:w-[180px] max-md:flex-none max-md:shrink-0",
-                  "before:absolute before:top-0 before:left-0 before:h-0.5 before:w-full before:bg-white/45 before:content-['']",
-                  "after:absolute after:top-0 after:left-0 after:h-0.5 after:w-0 after:bg-white after:content-['']",
+                  "before:absolute before:top-0 before:left-0 before:h-0.5 before:w-full before:bg-[#FAF9F6]/45 before:content-['']",
+                  "after:absolute after:top-0 after:left-0 after:h-0.5 after:w-0 after:bg-[#FAF9F6] after:content-['']",
                   active
                     ? "text-white after:animate-fill-bar"
                     : "text-white/45",
@@ -493,7 +493,7 @@ export default function Hero() {
                   className="pointer-events-none object-cover object-bottom select-none"
                 />
                 <span className="absolute inset-x-0 bottom-0 px-[clamp(12px,3.6vw,18px)] pb-[clamp(14px,4vw,20px)]">
-                  <span aria-hidden="true" className="mb-[clamp(12px,3.6vw,18px)] block h-px w-full bg-white/45" />
+                  <span aria-hidden="true" className="mb-[clamp(12px,3.6vw,18px)] block h-px w-full bg-[#FAF9F6]/45" />
                   <span className="block text-[13px] font-semibold tracking-[-0.01em]">{pad2(i + 1)}.</span>
                   <span className="mt-1 block text-[clamp(17px,5vw,22px)] leading-[1.15] font-bold tracking-[-0.045em]">{s.tab}</span>
                 </span>

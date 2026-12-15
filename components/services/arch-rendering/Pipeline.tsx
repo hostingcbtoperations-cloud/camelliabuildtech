@@ -49,7 +49,7 @@ export default function Pipeline({ data }: { data: ArchRenderingService["pipelin
   const step = data.steps[active] as any;
 
   return (
-    <section ref={ref} className="relative bg-white text-[#10182b]" style={{ height: `${count * 80}vh` }}>
+    <section ref={ref} className="relative bg-[#FAF9F6] text-[#10182b]" style={{ height: `${count * 80}vh` }}>
       <div className="sticky top-0 grid h-screen grid-cols-1 grid-rows-[auto_1fr] lg:grid-cols-2 lg:grid-rows-1">
         <div className="flex min-h-0 flex-col justify-center px-6 pb-3 pt-[88px] lg:px-14 lg:pb-6 lg:pt-20">
           <h2 className="m-0 font-extrabold leading-[1.15] tracking-tight text-[clamp(28px,3.4vw,40px)] mb-[18px] max-w-[440px]">{data.title}</h2>

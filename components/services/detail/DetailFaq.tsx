@@ -14,7 +14,7 @@ const TAG_CLIP = "polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 1
  *  LEFT: bada title + accordion  |  RIGHT: sticky "Do you have any question?" card */
 export default function DetailFaq({ faq }: { faq: ServicePage["faq"] }) {
   return (
-    <section id="faq" className={cn(sectionFont, "relative z-2 bg-white py-[clamp(72px,8vw,130px)]")}>
+    <section id="faq" className={cn(sectionFont, "relative z-2 bg-[#FAF9F6] py-[clamp(72px,8vw,130px)]")}>
       <div
         className={cn(
           pageContainer,

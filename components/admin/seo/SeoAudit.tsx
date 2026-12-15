@@ -222,7 +222,7 @@ function ScoreRing({ score }: { score: number | null }) {
         background: `conic-gradient(${color} ${s * 3.6}deg, #e2e8f0 0deg)`,
       }}
     >
-      <div className="grid size-[100px] place-items-center rounded-full bg-white text-center sm:size-[124px]">
+      <div className="grid size-[100px] place-items-center rounded-full bg-[#FAF9F6] text-center sm:size-[124px]">
         <div>
           <p
             className={cn(
@@ -536,7 +536,7 @@ function ExportDialog({
         aria-modal="true"
         aria-labelledby="export-title"
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl bg-white shadow-xl sm:max-w-2xl sm:rounded-2xl"
+        className="flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl bg-[#FAF9F6] shadow-xl sm:max-w-2xl sm:rounded-2xl"
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-4 py-4 sm:px-6">
           <div>
@@ -1521,7 +1521,7 @@ export default function SeoAudit() {
                             ].map(([k, v]) => (
                               <div
                                 key={String(k)}
-                                className="min-w-0 rounded-lg bg-white px-3 py-2 ring-1 ring-slate-200/70"
+                                className="min-w-0 rounded-lg bg-[#FAF9F6] px-3 py-2 ring-1 ring-slate-200/70"
                               >
                                 <p className="truncate text-slate-400">{k}</p>
                                 <p className="mt-0.5 truncate font-semibold text-slate-800">
@@ -1532,7 +1532,7 @@ export default function SeoAudit() {
                           </div>
 
                           {/* google preview */}
-                          <div className="mt-4 rounded-xl bg-white p-3 ring-1 ring-slate-200/70 sm:p-4">
+                          <div className="mt-4 rounded-xl bg-[#FAF9F6] p-3 ring-1 ring-slate-200/70 sm:p-4">
                             <p className="text-xs break-all text-slate-500">
                               {r.url}
                             </p>
@@ -1559,7 +1559,7 @@ export default function SeoAudit() {
                               {r.issues.map((i, idx) => (
                                 <li
                                   key={idx}
-                                  className="flex gap-3 rounded-xl bg-white p-3 ring-1 ring-slate-200/70"
+                                  className="flex gap-3 rounded-xl bg-[#FAF9F6] p-3 ring-1 ring-slate-200/70"
                                 >
                                   <span
                                     className={cn(

@@ -19,7 +19,7 @@ function Track({ items, hidden }: { items: RenderingService["showcase"]["items"]
 /** "We create 3D renders..." + cards ki chalti hui patti (hover pe rukti hai) */
 export default function Showcase({ data }: { data: RenderingService["showcase"] }) {
   return (
-    <section className="relative z-2 overflow-hidden border-t border-slate-100 bg-white pt-[97px] pb-[49px] max-md:pt-16">
+    <section className="relative z-2 overflow-hidden border-t border-slate-100 bg-[#FAF9F6] pt-[97px] pb-[49px] max-md:pt-16">
       <div className={pageContainer}>
         <SplitReveal
           text={data.title}

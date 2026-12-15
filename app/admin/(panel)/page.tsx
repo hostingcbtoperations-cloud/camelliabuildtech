@@ -154,7 +154,7 @@ export default async function AdminDashboard() {
                   : "#e2e8f0",
               }}
             >
-              <div className="grid size-28 place-items-center rounded-full bg-white text-center">
+              <div className="grid size-28 place-items-center rounded-full bg-[#FAF9F6] text-center">
                 <div>
                   <p className="text-[28px] leading-none font-bold tracking-[-0.04em]">{d.leads.total}</p>
                   <p className="mt-1 text-xs text-slate-500">total leads</p>

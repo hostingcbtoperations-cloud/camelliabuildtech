@@ -24,9 +24,9 @@
   /* Sections ka main background: bg-primary */
   --color-primary: #faf9f6;
 
-  /* Poori site par bg-white = #FAF9F6 (text-white / border-white white hi rahenge).
-     Kahin asli white chahiye to: bg-[#fff] */
-  --background-color-white: #faf9f6;
+  /* Poori site ka white = #FAF9F6 (bg-white, text-white, border-white, from-white, white/50 sab).
+     Kahin asli white chahiye to: bg-[#fff] / text-[#fff] */
+  --color-white: #faf9f6;
 
   /* Brand */
   --color-brand: #0295f4;
@@ -186,8 +186,8 @@
       to right,
       transparent 0,
       transparent 70px,
-      rgba(255, 255, 255, 0.03) 70px,
-      rgba(255, 255, 255, 0.03) 140px
+      rgba(250, 249, 246, 0.03) 70px,
+      rgba(250, 249, 246, 0.03) 140px
     );
     mask-image: linear-gradient(to top, #000 0%, transparent 55%);
   }

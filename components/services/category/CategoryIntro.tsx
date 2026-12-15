@@ -74,7 +74,7 @@ const SWITZER = "font-[family-name:'Switzer',Helvetica,Arial,sans-serif]";
 export default function CategoryIntro({ intro }: { intro: CategoryService["intro"] }) {
   const [s1, s2] = intro.stats;
   return (
-    <section className={cn(sectionFont, "relative z-2 bg-white pt-[clamp(64px,9vw,140px)] pb-[clamp(64px,8vw,125px)]")}>
+    <section className={cn(sectionFont, "relative z-2 bg-[#FAF9F6] pt-[clamp(64px,9vw,140px)] pb-[clamp(64px,8vw,125px)]")}>
       <div className={pageContainer}>
         {/* Tag: SectionLabel / SectionTag wala same component (14px / 700, 29px box, kate corners) */}
         <SectionTag>{intro.tag}</SectionTag>

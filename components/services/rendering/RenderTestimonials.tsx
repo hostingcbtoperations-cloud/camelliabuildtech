@@ -33,7 +33,7 @@ export default function RenderTestimonials({ data }: { data: RenderingService["t
   const filter = MODES.find((m) => m.id === mode)!.filter;
 
   return (
-    <section className="relative z-2 bg-white pt-[100px] pb-[120px] max-md:py-16">
+    <section className="relative z-2 bg-[#FAF9F6] pt-[100px] pb-[120px] max-md:py-16">
       <div className="mx-auto w-[min(1216px,calc(100%-2*var(--pad-x)))]">
         {total > 1 && (
           <div className="mb-6 flex items-center justify-end gap-4">
@@ -49,7 +49,7 @@ export default function RenderTestimonials({ data }: { data: RenderingService["t
           </div>
         )}
 
-        <div className="grid grid-cols-[1fr_632px] items-center gap-x-12 bg-white px-12 py-12 shadow-[0_20px_60px_rgba(15,23,42,0.08)] max-lg:grid-cols-[1fr_1fr] max-md:grid-cols-1 max-md:gap-y-8 max-xs:px-5">
+        <div className="grid grid-cols-[1fr_632px] items-center gap-x-12 bg-[#FAF9F6] px-12 py-12 shadow-[0_20px_60px_rgba(15,23,42,0.08)] max-lg:grid-cols-[1fr_1fr] max-md:grid-cols-1 max-md:gap-y-8 max-xs:px-5">
           <div>
             <span className="grid size-[52px] place-items-center bg-sky-50">
               <QuoteMark />
@@ -72,7 +72,7 @@ export default function RenderTestimonials({ data }: { data: RenderingService["t
 
           <div className="relative h-[432px] overflow-hidden bg-slate-800 max-xs:h-[320px]">
             <img src={t.image} alt={t.project} style={{ filter }} className="size-full object-cover transition-[filter] duration-500" />
-            <div className="absolute top-4 right-4 flex bg-white p-1 shadow-sm">
+            <div className="absolute top-4 right-4 flex bg-[#FAF9F6] p-1 shadow-sm">
               {MODES.map((m) => (
                 <button
                   key={m.id}

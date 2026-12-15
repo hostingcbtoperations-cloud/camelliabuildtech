@@ -143,7 +143,7 @@ function ImageMarquee({ images }: { images: string[] }) {
 /* ---------- Intro + collage + banner ---------- */
 export function ProcessIntro({ intro, banner }: { intro: ProcessService["intro"]; banner: ProcessService["banner"] }) {
   return (
-    <section className={`${sectionFont} relative z-2 bg-white pt-24 max-md:pt-14`}>
+    <section className={`${sectionFont} relative z-2 bg-[#FAF9F6] pt-24 max-md:pt-14`}>
       <div className={pageContainer}>
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <div>
@@ -188,12 +188,12 @@ export function ProcessWhy({ data }: { data: ProcessService["why"] }) {
             <div
               key={it.title}
               style={{ clipPath: CARD_CLIP }}
-              className="group bg-white p-[clamp(24px,2vw,32px)] transition-colors duration-300 hover:bg-brand hover:text-white"
+              className="group bg-[#FAF9F6] p-[clamp(24px,2vw,32px)] transition-colors duration-300 hover:bg-brand hover:text-white"
             >
               {/* icon box: same cut, bada */}
               <span
                 style={{ clipPath: TAG_CLIP }}
-                className="flex size-[clamp(48px,3.6vw,56px)] items-center justify-center bg-[#027DCD] text-white transition-colors duration-300 group-hover:bg-white group-hover:text-brand [&_svg]:size-[clamp(24px,1.8vw,28px)]"
+                className="flex size-[clamp(48px,3.6vw,56px)] items-center justify-center bg-[#027DCD] text-white transition-colors duration-300 group-hover:bg-[#FAF9F6] group-hover:text-brand [&_svg]:size-[clamp(24px,1.8vw,28px)]"
               >
                 <Icon name={it.icon} />
               </span>
@@ -210,7 +210,7 @@ export function ProcessWhy({ data }: { data: ProcessService["why"] }) {
 /* ---------- Benefits (2-column accordion) ---------- */
 export function ProcessBenefits({ data }: { data: ProcessService["benefits"] }) {
   return (
-    <section className={`${sectionFont} relative z-2 bg-white py-28 max-md:py-16`}>
+    <section className={`${sectionFont} relative z-2 bg-[#FAF9F6] py-28 max-md:py-16`}>
       <div className={pageContainer}>
         <div className="mx-auto max-w-[900px] text-center">
           <h2 className={h2}>{data.title}</h2>

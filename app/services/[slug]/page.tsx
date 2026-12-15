@@ -108,7 +108,7 @@ export default async function ServicePage({ params }: Props) {
         /* content abhi nahi bana — simple placeholder */
         <>
           <PageHero title={svc.label} image={HERO} crumbs={crumbs} mutedCurrent />
-          <section className="relative z-2 bg-white py-28">
+          <section className="relative z-2 bg-[#FAF9F6] py-28">
             <div className={pageContainer}>
               <SectionTag>Our Services</SectionTag>
               <h2 className="mt-6 max-w-[900px] text-5xl leading-[1.1] font-black tracking-[-0.05em] text-slate-900">

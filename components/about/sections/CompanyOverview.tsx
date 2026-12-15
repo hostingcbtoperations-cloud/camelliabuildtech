@@ -34,7 +34,7 @@ function Label({ children }: { children: string }) {
 
 export default function CompanyOverview() {
   return (
-    <section className={cn(sectionFont, "relative z-2 bg-white pt-[clamp(80px,11.5vw,220px)] pb-[clamp(80px,10vw,190px)]")}>
+    <section className={cn(sectionFont, "relative z-2 bg-[#FAF9F6] pt-[clamp(80px,11.5vw,220px)] pb-[clamp(80px,10vw,190px)]")}>
       <div className={aboutContainer}>
         <Label>{overview.tag}</Label>
 

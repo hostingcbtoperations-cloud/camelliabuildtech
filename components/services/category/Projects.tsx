@@ -5,7 +5,7 @@ import SectionHead from "../shared/SectionHead";
 
 export default function Projects({ data }: { data: CategoryService["projects"] }) {
   return (
-    <section className="relative z-2 bg-white pt-[120px] pb-28 max-md:py-20">
+    <section className="relative z-2 bg-[#FAF9F6] pt-[120px] pb-28 max-md:py-20">
       <div className={pageContainer}>
         <SectionHead title={data.title} align="center" />
         <div className="mt-10 grid grid-cols-3 gap-6 max-md:grid-cols-2 max-xs:grid-cols-1">
