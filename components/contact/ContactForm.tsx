@@ -2,7 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { cn } from "@/lib/utils";
-
+import CountryCodeSelect from "../shared/CountryCodeSelect";
+ 
 /* -------------------------------------------------------------------------- */
 /*  Contact form → POST /api/leads (source: "contact")                         */
 /*  Entries appear in Admin → Leads.                                           */
@@ -145,6 +146,7 @@ function SubmitButton({ sending }: { sending: boolean }) {
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const [subject, setSubject] = useState("");
+  const [country, setCountry] = useState("US"); // ISO code: US aur Canada dono +1 hain
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -161,7 +163,7 @@ export default function ContactForm() {
           source: "contact",
           name: get("name"),
           email: get("email"),
-          phone: get("phone"),
+          phone: `${get("countryCode")} ${get("phone")}`.trim(),
           subject: get("subject"),
           message: get("message"),
           website: get("website"), // honeypot (hidden)
@@ -171,6 +173,7 @@ export default function ContactForm() {
       if (!res.ok) throw new Error(json.error || "Something went wrong. Please try again.");
       form.reset();
       setSubject("");
+      setCountry("US");
       setStatus({ state: "sent" });
     } catch (err) {
       setStatus({ state: "error", message: err instanceof Error ? err.message : "Something went wrong." });
@@ -223,7 +226,30 @@ export default function ContactForm() {
           <div className="mt-[60px] max-md:mt-10">
             <input name="name" type="text" required autoComplete="name" placeholder="Name *" aria-label="Name" className={field} />
             <input name="email" type="email" required autoComplete="email" placeholder="Email *" aria-label="Email" className={field} />
-            <input name="phone" type="tel" required autoComplete="tel" placeholder="Phone Number *" aria-label="Phone Number" className={field} />
+
+            {/* Phone: flag + country code dropdown, same line style */}
+            <div className="relative mb-[30px] flex items-center border-b border-[#000000] transition-colors focus-within:border-brand">
+              <CountryCodeSelect
+                name="countryCode"
+                value={country}
+                onChange={setCountry}
+                buttonClassName="py-[10px] text-[20px] leading-[1.5] font-semibold tracking-[-0.02em]"
+              />
+              <span aria-hidden="true" className="h-6 w-px shrink-0 bg-[#000000]/30" />
+              <input
+                name="phone"
+                type="tel"
+                required
+                autoComplete="tel-national"
+                placeholder="Phone Number *"
+                aria-label="Phone Number"
+                className={cn(
+                  formFont,
+                  "min-w-0 flex-1 rounded-none border-0 bg-transparent py-[10px] pl-3 text-[20px] leading-[1.5] font-semibold tracking-[-0.02em] text-[#000000] outline-none",
+                  "placeholder:font-semibold placeholder:tracking-[-0.02em] placeholder:text-[#000000] placeholder:opacity-100",
+                )}
+              />
+            </div>
 
             {/* Service select: same line style */}
             <label className="relative block">

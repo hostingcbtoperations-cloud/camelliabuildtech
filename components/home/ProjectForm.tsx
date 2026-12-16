@@ -1,10 +1,10 @@
 "use client";
 
-import type { FormEvent, ReactNode } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { serviceOptions } from "@/lib/content/home";
 import { cn } from "@/lib/utils";
-import { ChevronDown } from "@/components/ui/Icons";
 import Button from "@/components/ui/Button";
+import CountryCodeSelect from "@/components/shared/CountryCodeSelect";
 
 const control = cn(
   "w-full border border-line-2 bg-surface px-3.5 text-sm text-ink outline-0 transition-colors duration-250",
@@ -59,6 +59,8 @@ export default function ProjectForm({
   services = serviceOptions,
   defaultService,
 }: ProjectFormProps) {
+  const [country, setCountry] = useState("US"); // ISO code: US aur Canada dono +1 hain
+
   const selectedService =
     defaultService && services.includes(defaultService)
       ? defaultService
@@ -71,6 +73,7 @@ export default function ProjectForm({
     alert("Thank you! We will get back to you within 24 hours.");
 
     e.currentTarget.reset();
+    setCountry("US");
   };
 
   return (
@@ -117,17 +120,14 @@ export default function ProjectForm({
 
         {/* Phone Number */}
         <Field id="f-phone" label="Phone Number" required>
-          <div className="flex">
-            <div className="flex shrink-0 items-center gap-[7px] border border-r-0 border-line-2 bg-[#eef2f6] px-3 text-[13px]">
-              <img
-                src="https://flagcdn.com/w40/us.png"
-                alt="US"
-                className="h-auto w-[18px]"
+          <div className="relative flex">
+            <div className="flex shrink-0 border border-r-0 border-line-2 bg-[#eef2f6]">
+              <CountryCodeSelect
+                name="countryCode"
+                value={country}
+                onChange={setCountry}
+                buttonClassName="h-full pl-3 text-[13px] font-bold [&>img]:h-[14px] [&>img]:w-[18px]"
               />
-
-              <strong>+1</strong>
-
-              <ChevronDown size={12} />
             </div>
 
             <input
@@ -136,7 +136,7 @@ export default function ProjectForm({
               type="tel"
               placeholder="(555) 000-0000"
               required
-              autoComplete="tel"
+              autoComplete="tel-national"
               className={cn(
                 control,
                 "h-[34px] min-w-0 flex-1"

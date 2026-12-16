@@ -4,7 +4,8 @@ import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { pageContainer } from "@/components/ui/container";
 import { Button } from "@/components/ui/Button";
-
+import CountryCodeSelect from "../shared/CountryCodeSelect";
+ 
 /* -------------------------------------------------------------------------- */
 /*  "Let's Discuss Your Project" — Adeco style section                        */
 /*  Left: dark navy panel (brand fade + glass strips) — heading, 3 promises,  */
@@ -24,17 +25,6 @@ const SERVICES = [
   "PDF / Sketch to CAD Conversion",
   "3D Rendering Services",
   "Other / Not sure yet",
-];
-
-const CODES = [
-  { flag: "🇺🇸", code: "+1", name: "USA / Canada" },
-  { flag: "🇬🇧", code: "+44", name: "United Kingdom" },
-  { flag: "🇦🇺", code: "+61", name: "Australia" },
-  { flag: "🇦🇪", code: "+971", name: "UAE" },
-  { flag: "🇸🇦", code: "+966", name: "Saudi Arabia" },
-  { flag: "🇮🇳", code: "+91", name: "India" },
-  { flag: "🇩🇪", code: "+49", name: "Germany" },
-  { flag: "🇳🇿", code: "+64", name: "New Zealand" },
 ];
 
 const PROMISES = [
@@ -115,7 +105,7 @@ export default function ProjectInquiry({
   defaultService?: string;
 }) {
   const uid = useId();
-  const [code, setCode] = useState("+1");
+  const [country, setCountry] = useState("US"); // ISO code: US aur Canada dono +1 hain
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -151,7 +141,7 @@ export default function ProjectInquiry({
       const json = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(json.error || "Something went wrong. Please try again.");
       form.reset();
-      setCode("+1");
+      setCountry("US");
       setStatus("done");
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Something went wrong. Please try again.");
@@ -252,20 +242,8 @@ export default function ProjectInquiry({
               <label htmlFor={`${uid}-phone`} className={label}>
                 Phone Number{req}
               </label>
-              <div className="mt-2 flex items-end border-b border-[#0b0b0c]/25 transition-colors focus-within:border-brand">
-                <select
-                  name="countryCode"
-                  aria-label="Country code"
-                  value={code}
-                  onChange={(e) => setCode(e.target.value)}
-                  className="shrink-0 cursor-pointer border-0 bg-transparent py-0 pr-2 pb-3 pl-0 text-[16px] font-semibold text-[#0b0b0c] outline-none"
-                >
-                  {CODES.map((c) => (
-                    <option key={c.code + c.name} value={c.code}>
-                      {c.flag} {c.code}
-                    </option>
-                  ))}
-                </select>
+              <div className="relative mt-2 flex items-end border-b border-[#0b0b0c]/25 transition-colors focus-within:border-brand">
+                <CountryCodeSelect name="countryCode" value={country} onChange={setCountry} />
                 <span aria-hidden="true" className="mb-3 h-5 w-px shrink-0 bg-[#0b0b0c]/20" />
                 <input
                   id={`${uid}-phone`}
