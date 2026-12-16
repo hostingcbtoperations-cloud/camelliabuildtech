@@ -27,7 +27,7 @@ export default function ImageTextSection({ data }: { data: ImageTextData }) {
           </div>
           {data.button && (
             /* common Button — "brand" = bhara hua (fill) variant, hover pe arrow box white fill + animation */
-            <Button href={data.button.href} variant="brand" className="mt-[clamp(24px,2.6vw,40px)]">
+            <Button href={data.button.href} variant="outline" className="mt-[clamp(24px,2.6vw,40px)]">
               {data.button.label}
             </Button>
           )}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type PointerEvent } from "react";
 import { cn, pad2 } from "@/lib/utils";
 import { pageContainer } from "@/components/ui/container";
 import SplitReveal from "@/components/ui/SplitReveal";
@@ -21,9 +21,17 @@ const tag = "absolute px-[clamp(16px,1.4vw,22px)] py-[clamp(9px,0.8vw,12px)] tex
 
 const cut = "[clip-path:polygon(0_0,calc(100%-40px)_0,100%_40px,100%_100%,0_100%)] max-sm:[clip-path:polygon(0_0,calc(100%-24px)_0,100%_24px,100%_100%,0_100%)]";
 
-/** Text (left) + before/after drag slider (right) */
+/** Text (left) + before/after hover slider (right) */
 export default function BeforeAfterSection({ data }: { data: BeforeAfterData }) {
   const [pos, setPos] = useState(50);
+
+  /* Mouse hover par slider cursor ke saath chale (touch par drag hi rahega) */
+  const handleHover = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const next = ((e.clientX - rect.left) / rect.width) * 100;
+    setPos(Math.min(100, Math.max(0, next)));
+  };
 
   return (
     <section className={cn("relative z-2 bg-[#FAF9F6]", sectionY)}>
@@ -52,12 +60,15 @@ export default function BeforeAfterSection({ data }: { data: BeforeAfterData }) 
         </div>
 
         {/* Before / After slider */}
-        <div className={cn("relative h-[clamp(300px,36vw,560px)] select-none overflow-hidden bg-slate-100", cut)}>
+        <div
+          onPointerMove={handleHover}
+          className={cn("relative h-[clamp(300px,36vw,560px)] select-none overflow-hidden bg-slate-100", cut)}
+        >
           <img src={data.after.image} alt={data.after.label} className="absolute inset-0 size-full object-cover" />
           <img
             src={data.before.image}
             alt={data.before.label}
-            className="absolute inset-0 size-full object-cover"
+            className="absolute inset-0 size-full object-cover transition-[clip-path] duration-150 ease-out"
             style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
           />
 
@@ -73,7 +84,11 @@ export default function BeforeAfterSection({ data }: { data: BeforeAfterData }) 
           </span>
 
           {/* divider + handle */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-[#FAF9F6]" style={{ left: `${pos}%` }}>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-[#FAF9F6] transition-[left] duration-150 ease-out"
+            style={{ left: `${pos}%` }}
+          >
             <span className="absolute top-1/2 left-1/2 grid size-12 -translate-1/2 place-items-center bg-[#FAF9F6] text-brand shadow-[0_10px_30px_rgba(0,0,0,0.25)]">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m9 6-6 6 6 6M15 6l6 6-6 6" />
@@ -81,11 +96,12 @@ export default function BeforeAfterSection({ data }: { data: BeforeAfterData }) 
             </span>
           </div>
 
+          {/* touch drag + keyboard arrows */}
           <input
             type="range"
             min={0}
             max={100}
-            value={pos}
+            value={Math.round(pos)}
             onChange={(e) => setPos(Number(e.target.value))}
             aria-label="Before / after compare"
             className="absolute inset-0 size-full cursor-ew-resize opacity-0"
