@@ -273,6 +273,7 @@
 }
 
 
+
 /* Stack ka last card — sirf mobile (≤600px) */
 @media (max-width: 600px) {
   .stack-last {
