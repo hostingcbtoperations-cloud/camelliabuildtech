@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export type Country = { iso: string; code: string; name: string };
 
 /* Ye list me sabse upar dikhte hain (main markets) */
-const TOP = ["US", "CA", "GB", "AU", "AE", "SA", "IN", "DE", "NZ"];
+const TOP = ["US", "CA", "GB", "AU", "AE", "SA", "DE", "NZ"];
 
 /* Search ke liye chhote naam */
 const ALIASES: Record<string, string> = {
@@ -123,7 +123,6 @@ const COUNTRIES: any[] = [
   { iso: "HK", code: "+852", name: "Hong Kong" },
   { iso: "HU", code: "+36", name: "Hungary" },
   { iso: "IS", code: "+354", name: "Iceland" },
-  { iso: "IN", code: "+91", name: "India" },
   { iso: "ID", code: "+62", name: "Indonesia" },
   { iso: "IR", code: "+98", name: "Iran" },
   { iso: "IQ", code: "+964", name: "Iraq" },
@@ -323,9 +322,9 @@ export default function CountryCodeSelect({
   onChange,
   buttonClassName = "pb-3 text-[16px] font-semibold",
 }: {
-  /** FormData me is naam se code jata hai, e.g. "+91" */
+  /** FormData me is naam se code jata hai, e.g. "+44" */
   name: string;
-  /** ISO code, e.g. "IN" (US aur Canada dono +1 hain, isliye code kaafi nahi) */
+  /** ISO code, e.g. "GB" (US aur Canada dono +1 hain, isliye code kaafi nahi) */
   value: string;
   onChange: (iso: string) => void;
   /** Button ka text size / padding — form ke inputs se match karne ke liye */
@@ -428,7 +427,7 @@ export default function CountryCodeSelect({
       </button>
 
       {open && (
-        <div className="absolute top-full left-0 z-20 mt-2 w-full max-w-[380px] border border-[#0b0b0c]/15 bg-white shadow-[0_18px_50px_-12px_rgba(11,11,12,0.35)]">
+        <div className="absolute top-full left-0 z-20 mt-2 w-full max-w-[380px] min-w-[280px] border border-[#0b0b0c]/15 bg-white shadow-[0_18px_50px_-12px_rgba(11,11,12,0.35)]">
           <input
             autoFocus
             type="text"
