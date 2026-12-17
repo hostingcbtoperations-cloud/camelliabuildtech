@@ -55,18 +55,19 @@ export function ideasFor(p: IndexPage): Idea[] {
 export function rankIdeas(pages: IndexPage[]): PageIdeas[] {
   return pages
     .map((page) => ({ page, ideas: ideasFor(page) }))
-    .filter((x) => x.ideas.length)
-    .map((x) => ({ ...x, priority: x.ideas[0].priority }))
+    .flatMap((x) => { const top = x.ideas[0]; return top ? [{ ...x, priority: top.priority }] : []; })
     .sort((a, b) => ORDER[a.priority] - ORDER[b.priority] || b.page.impressions - a.page.impressions);
 }
 
 /* ---------- Page ka HTML check ---------- */
 
 const STOP = new Set(["a", "an", "the", "to", "in", "of", "for", "and", "or", "is", "are", "on", "with", "what", "how", "why", "vs", "by", "from", "near", "me"]);
-const compact = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, "");
+/* har bhasha ke akshar/ank ke alawa sab kuch */
+const NON_WORD = new RegExp("[^\\p{L}\\p{M}\\p{N}]+", "gu");
+const compact = (s: string) => s.toLowerCase().replace(NON_WORD, "");
 /** keyword ke zaroori shabd; "services" aur "service" ek maane jate hain */
 function words(keyword: string) {
-  const all = keyword.toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+  const all = keyword.toLowerCase().split(NON_WORD).filter(Boolean);
   const main = all.filter((w) => !STOP.has(w));
   return (main.length ? main : all).map((w) => (w.length > 4 ? w.replace(/s$/, "") : w));
 }
@@ -82,11 +83,12 @@ export function checkHtml(html: string, keyword: string, path: string): Check[] 
   root.querySelectorAll("script,style,noscript,template,nav,header#header,footer").forEach((e) => e.remove());
   root.querySelectorAll("p,h1,h2,h3,h4,li,td,th,div,section,br").forEach((e) => e.append(" "));
   const textOf = (e: Element) => `${e.getAttribute("aria-label") ?? ""} ${e.textContent ?? ""}`.trim();
-  const h1 = [...root.querySelectorAll("h1")].map(textOf).filter(Boolean);
-  const subs = [...root.querySelectorAll("h2,h3")].map(textOf);
+  const h1 = Array.from(root.querySelectorAll("h1")).map(textOf).filter(Boolean);
+  const mainH1 = h1[0] ?? "";
+  const subs = Array.from(root.querySelectorAll("h2,h3")).map(textOf);
   const body = (root.textContent ?? "").split(/\s+/).filter(Boolean);
-  const noAlt = [...root.querySelectorAll("img")].filter((i) => !i.hasAttribute("alt")).length;
-  const links = new Set([...root.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")!.replace(/^https?:\/\/(www\.)?camelliabuildtech\.com/, "").split(/[?#]/)[0]).filter((h) => h.startsWith("/") && h !== "/" && h !== path));
+  const noAlt = Array.from(root.querySelectorAll("img")).filter((i) => !i.hasAttribute("alt")).length;
+  const links = new Set(Array.from(root.querySelectorAll("a[href]")).map((a) => (a.getAttribute("href") ?? "").replace(/^https?:\/\/(www\.)?camelliabuildtech\.com/, "").replace(/[?#].*$/, "")).filter((h) => h.startsWith("/") && h !== "/" && h !== path));
   const robots = doc.querySelector('meta[name="robots"]')?.getAttribute("content")?.toLowerCase() ?? "";
 
   const need = words(keyword);
@@ -98,7 +100,7 @@ export function checkHtml(html: string, keyword: string, path: string): Check[] 
   if (robots.includes("noindex")) add(false, "Allowed in Google", "This page has a noindex tag. Remove it, or it can never rank.");
   if (keyword) {
     add(has(title), "Keyword in title", title ? `Title now: “${title}”. Missing: ${missing(title).join(", ")}.` : "The page has no title.");
-    add(h1.some(has), "Keyword in main heading (H1)", h1.length ? `H1 now: “${h1[0].trim()}”. Missing: ${missing(h1[0]).join(", ")}.` : "The page has no H1 heading.");
+    add(h1.some(has), "Keyword in main heading (H1)", mainH1 ? `H1 now: “${mainH1}”. Missing: ${missing(mainH1).join(", ")}.` : "The page has no H1 heading.");
     add(has(body.slice(0, 150).join(" ")), "Keyword in the opening text", "Mention it naturally in the first two or three sentences.");
     add(subs.some(has), "Keyword in a sub-heading (H2/H3)", "Add a section that covers this topic directly.");
     add(has(desc), "Keyword in meta description", desc ? `Missing: ${missing(desc).join(", ")}.` : "The page has no meta description.");
@@ -112,7 +114,7 @@ export function checkHtml(html: string, keyword: string, path: string): Check[] 
   add(schema, "Structured data (schema)", "Add Article, Service or FAQ schema that matches the page.");
   if (canonical) {
     const c = new URL(canonical, "https://x.invalid").pathname.replace(/\/$/, "");
-    add(c === path.split("?")[0].replace(/\/$/, ""), "Canonical points to this page", `It points to ${c || "/"}, so Google may rank that page instead.`);
+    add(c === path.replace(/\?.*$/, "").replace(/\/$/, ""), "Canonical points to this page", `It points to ${c || "/"}, so Google may rank that page instead.`);
   } else add(false, "Canonical URL", "The page has no canonical tag.");
   return out.sort((a, b) => Number(a.ok) - Number(b.ok));
 }
