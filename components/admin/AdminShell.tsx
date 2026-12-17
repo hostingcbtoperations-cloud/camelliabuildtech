@@ -60,6 +60,7 @@ const TITLES: Record<string, string> = {
   "/admin/seo/settings": "Tracking & Sitemap",
   "/admin/seo/audit": "SEO Audit",
   "/admin/seo/keywords": "SEO Keywords",
+  "/admin/google-index": "Google Index & Rank",
   "/admin/redirects": "Redirects",
   "/admin/analytics": "Website Analytics",
   "/admin/virtual-architect-assistants": "Virtual Architect Assistants",
@@ -150,6 +151,12 @@ export default function AdminShell({
             label: "Keywords",
             icon: IconSearch,
             keywords: "seo keyword target primary ranking page blog post",
+          },
+          {
+            href: "/admin/google-index",
+            label: "Google Index & Rank",
+            icon: IconChart,
+            keywords: "index noindex indexed google position rank number search console live",
           },
           {
             href: "/admin/redirects",
