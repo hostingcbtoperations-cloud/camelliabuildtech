@@ -63,10 +63,9 @@ const Emblem = () => (
 /* Adeco jaisa same font: Switzer */
 const sectionFont = "font-[family-name:'Switzer',Helvetica,Arial,sans-serif]";
 
-/* sizes (Adeco 1536px pe): image 604px, stats image-top se 358px neeche, 540px uche */
+/* sizes (Adeco 1536px pe): image 604px, stats image-top se kam se kam 358px neeche */
 const IMG_H = "clamp(360px,39.3vw,604px)";
 const STATS_TOP = "clamp(220px,23.3vw,358px)";
-const STATS_H = "clamp(380px,35.2vw,540px)";
 
 /* Adeco font stack — title + description dono me same */
 const SWITZER = "font-[family-name:'Switzer',Helvetica,Arial,sans-serif]";
@@ -96,23 +95,24 @@ export default function CategoryIntro({ intro }: { intro: CategoryService["intro
         <div
           className={cn(
             "relative mt-[clamp(36px,5vw,76px)] grid grid-cols-1 gap-y-8",
-            "lg:grid-cols-[minmax(0,66fr)_minmax(0,28fr)] lg:gap-x-[6.5%]",
+            "lg:grid-cols-[minmax(0,66fr)_minmax(0,28fr)] lg:grid-rows-[auto_1fr] lg:gap-x-[6.5%] lg:gap-y-0",
           )}
-          style={{ ["--stats-end" as string]: `calc(${STATS_TOP} + ${STATS_H})` }}
+          style={{ ["--stats-top" as string]: STATS_TOP }}
         >
           {/* Left: image + note */}
-          <div className="lg:min-h-(--stats-end)">
+          <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
             <img src={intro.image} alt="" className="block w-full object-cover" style={{ height: IMG_H }} />
             {/* note (Adeco h6 CSS): 20px / line-height 20px (1) / letter-spacing -0.8px (-0.04em) / #000 / bold */}
             <div className="mt-[clamp(32px,7.5vw,115px)] max-lg:mt-8">
-              <h6 className="m-0 max-w-[408px] text-[clamp(18px,1.3vw,20px)] leading-[1] font-bold tracking-[-0.04em] text-[#000000] lg:text-[20px] lg:leading-[20px] lg:tracking-[-0.8px]">
+              <h6 className="m-0 max-w-[408px] lg:max-w-[clamp(200px,100vw-810px,408px)] text-[clamp(18px,1.3vw,20px)] leading-[1] font-bold tracking-[-0.04em] text-[#000000] lg:text-[20px] lg:leading-[20px] lg:tracking-[-0.8px]">
                 {intro.note}
               </h6>
             </div>
           </div>
 
-          {/* Right: text + outline button */}
-          <div className="max-lg:order-first">
+          {/* Right: text + outline button. Row 1 ki height = text + button + gap (kam se kam STATS_TOP),
+              isliye text kitna bhi lamba ho, stats hamesha button ke neeche se shuru honge */}
+          <div className="max-lg:order-first lg:col-start-2 lg:row-start-1 lg:min-h-(--stats-top) lg:pb-12">
             {/* Description (Adeco CSS): Switzer / 18px / line-height 27px / letter-spacing -0.18px / #454545 / margin 0 */}
             <p
               className={cn(
@@ -127,11 +127,9 @@ export default function CategoryIntro({ intro }: { intro: CategoryService["intro
             </Button>
           </div>
 
-          {/* Stats: desktop pe image ke neeche-right overlap, chhoti screen pe neeche */}
-          <div
-            className="grid grid-cols-2 max-sm:grid-cols-1 lg:absolute lg:right-0 lg:w-[52.8%]"
-            style={{ top: STATS_TOP }}
-          >
+          {/* Stats: desktop pe row 2 me, image ke neeche-right overlap (absolute nahi), chhoti screen pe neeche.
+              Width kam se kam 52.8%; number lamba ho to box khud chauda hota hai (min-content), font nahi badalta */}
+          <div className="grid grid-cols-[repeat(2,minmax(min-content,1fr))] max-sm:grid-cols-1 lg:relative lg:z-1 lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:w-min lg:min-w-[52.8%] lg:self-start lg:justify-self-end">
             <StatBox icon={<HardHat />} stat={s1} className="bg-[#d2deea] text-[#273862]" />
             <StatBox icon={<Building />} stat={s2} className="bg-brand text-white" extra={<Emblem />} />
           </div>
@@ -145,7 +143,7 @@ function StatBox({ icon, stat, className, extra }: { icon: ReactNode; stat: { va
   return (
     <div
       className={cn(
-        "relative flex flex-col justify-between overflow-hidden px-[clamp(24px,3.9vw,61px)] pt-[clamp(32px,4.8vw,74px)] pb-[clamp(32px,4.2vw,65px)]",
+        "relative flex flex-col justify-between gap-y-8 overflow-hidden px-[clamp(24px,3.9vw,61px)] pt-[clamp(32px,4.8vw,74px)] pb-[clamp(32px,4.2vw,65px)]",
         "min-h-[clamp(300px,35.2vw,540px)] max-sm:min-h-[280px]",
         className,
       )}
