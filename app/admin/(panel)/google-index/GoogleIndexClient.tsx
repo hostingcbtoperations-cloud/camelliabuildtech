@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import type { Filter, IndexPage, PerfRow, RankCheck, Summary } from "@/lib/google-index/types";
+import { exportPages, type ExportFormat } from "./exportPages";
+import { PageCheck, SuggestionList } from "./Suggestions";
+import { rankIdeas, type PageIdeas } from "./suggest";
 
 const API = "/api/admin/google-index";
 const LIMIT = 25;
@@ -57,8 +60,9 @@ export default function GoogleIndexClient() {
   const [search, setSearch] = useState("");
   const [q, setQ] = useState("");
   const [page, setPage] = useState(1);
-  const [busy, setBusy] = useState<"sync" | "inspect" | null>(null);
+  const [busy, setBusy] = useState<"sync" | "inspect" | "export" | "suggest" | null>(null);
   const [note, setNote] = useState("");
+  const [ideas, setIdeas] = useState<PageIdeas[] | null>(null);
   const [error, setError] = useState("");
   const [open, setOpen] = useState<string | null>(null);
   const request = useRef(0);
@@ -87,7 +91,7 @@ export default function GoogleIndexClient() {
   useEffect(() => { latestLoad.current = load; }, [load]);
 
   async function sync() {
-    setBusy("sync"); setError(""); setNote("Reading sitemap and Search Console…");
+    setBusy("sync"); setIdeas(null); setError(""); setNote("Reading sitemap and Search Console…");
     try {
       const r = await api<{ pages: number; withRank: number }>("/sync", {});
       setNote(`${r.pages} pages synced, ${r.withRank} have a Google position.`);
@@ -97,7 +101,7 @@ export default function GoogleIndexClient() {
   }
 
   async function inspectAll() {
-    setBusy("inspect"); setError(""); setNote("Asking Google…");
+    setBusy("inspect"); setIdeas(null); setError(""); setNote("Asking Google…");
     stop.current = false;
     const before = new Date().toISOString();
     let checked = 0, failed = 0;
@@ -112,6 +116,47 @@ export default function GoogleIndexClient() {
       }
     } catch (e) { setError(msg(e)); }
     await latestLoad.current();
+    setBusy(null);
+  }
+
+  // Table me sirf 25 rows hoti hain; ye filter ki SAARI pages laata hai (export aur suggestions ke liye)
+  async function fetchAll(f: Filter, term: string, label: string) {
+    const found = new Map<string, IndexPage>();
+    let summary: Summary | null = null;
+    for (let n = 1, total = 1; (n - 1) * LIMIT < total; n++) {
+      // URL order me laate hain taaki pages ke beech koi row chhoote ya dohraye nahi
+      const params = new URLSearchParams({ filter: f, sort: "url", q: term, page: String(n), limit: String(LIMIT) });
+      const d = await api<ListResponse>(`?${params}`);
+      if (!d.configured) throw new Error("Google Search Console is not connected.");
+      if (!d.rows.length) break;
+      d.rows.forEach((p) => found.set(p.url, p));
+      total = d.total; summary = d.summary;
+      setNote(`${label} ${found.size} of ${total} pages`);
+    }
+    if (!summary) throw new Error("No pages match this filter.");
+    return { rows: [...found.values()], summary: summary as Summary };
+  }
+
+  async function runExport(format: ExportFormat, filterLabel: string) {
+    const term = search.trim();
+    setBusy("export"); setError(""); setNote("Preparing file…");
+    try {
+      const { rows, summary } = await fetchAll(filter, term, "Preparing file…");
+      if (sort === "impressions") rows.sort((a, b) => b.impressions - a.impressions);
+      else if (sort === "clicks") rows.sort((a, b) => b.clicks - a.clicks);
+      else if (sort === "position") rows.sort((a, b) => (a.position ?? 1e9) - (b.position ?? 1e9));
+      await exportPages(format, { rows, summary, filterLabel, search: term });
+      setNote(`${rows.length} pages exported to ${format === "pdf" ? "PDF" : "Excel"}.`);
+    } catch (e) { setError(msg(e)); setNote(""); }
+    setBusy(null);
+  }
+
+  async function suggest() {
+    setBusy("suggest"); setError(""); setNote("Finding what to fix…");
+    try {
+      const { rows } = await fetchAll("all", "", "Finding what to fix…");
+      setIdeas(rankIdeas(rows)); setNote("");
+    } catch (e) { setError(msg(e)); setNote(""); }
     setBusy(null);
   }
 
@@ -146,6 +191,9 @@ export default function GoogleIndexClient() {
           <p className="mt-1 text-sm text-slate-600">Last sync: {when(s?.lastSync ?? null)}</p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <ExportMenu busy={busy === "export"} disabled={!data?.total || busy !== null}
+            onPick={(format) => runExport(format, tiles.find(([key]) => key === filter)?.[1] ?? "All pages")} />
+          <button className={SECONDARY} onClick={suggest} disabled={!s?.total || busy !== null}>{busy === "suggest" ? "Finding…" : "Suggestions"}</button>
           <button className={SECONDARY} onClick={sync} disabled={!data || busy !== null}>{busy === "sync" ? "Syncing…" : "Sync pages & rank"}</button>
           {busy === "inspect"
             ? <button className={PRIMARY} onClick={() => { stop.current = true; setNote("Stopping after this batch…"); }}>Stop check</button>
@@ -157,6 +205,8 @@ export default function GoogleIndexClient() {
         {note && <p className="rounded-xl bg-blue-50 px-4 py-3 text-sm text-blue-800">{note}</p>}
         {error && <p role="alert" className="mt-2 break-words rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">{error}</p>}
       </div>
+
+      {ideas && <SuggestionList items={ideas} onOpen={setOpen} onClose={() => setIdeas(null)} />}
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         {tiles.map(([key, label, value, hint]) => (
@@ -230,6 +280,45 @@ export default function GoogleIndexClient() {
       </section>
 
       {open && <Detail key={open} url={open} onClose={() => setOpen(null)} onChecked={load} />}
+    </div>
+  );
+}
+
+/* ---------- Export: Excel / PDF ---------- */
+
+function ExportMenu({ busy, disabled, onPick }: { busy: boolean; disabled: boolean; onPick: (format: ExportFormat) => void }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+
+  // bahar click ya Escape par menu band
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("pointerdown", onDown); document.removeEventListener("keydown", onKey); };
+  }, [open]);
+
+  const options: [ExportFormat, string, string][] = [["xlsx", "Excel", ".xlsx"], ["pdf", "PDF", ".pdf"]];
+  return (
+    <div ref={box} className="relative">
+      <button type="button" className={SECONDARY} aria-expanded={open} disabled={disabled} onClick={() => setOpen((v) => !v)}>
+        {busy ? "Exporting…" : "Export"}
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`ml-2 transition-transform ${open ? "rotate-180" : ""}`}>
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      {open && (
+        <div className="absolute left-0 top-full z-20 mt-2 w-44 rounded-xl border border-slate-200 bg-white p-1 shadow-lg">
+          {options.map(([format, label, ext]) => (
+            <button key={format} type="button" onClick={() => { setOpen(false); onPick(format); }}
+              className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-800 hover:bg-slate-50">
+              {label}<span className="text-xs text-slate-500">{ext}</span>
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -359,6 +448,7 @@ function Detail({ url, onClose, onChecked }: { url: string; onClose: () => void;
             <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
               {facts.map(([k, v]) => <div key={k} className="min-w-0"><dt className="text-slate-500">{k}</dt><dd className="break-words font-medium">{v}</dd></div>)}
             </dl>
+            <PageCheck page={p} queries={d.queries} />
             <Perf title="Keywords, last 28 days" first="Keyword" rows={d.queries} />
             <Perf title="Daily position, last 14 days" first="Date" rows={d.days} />
           </>
