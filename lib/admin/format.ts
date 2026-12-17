@@ -5,6 +5,7 @@ const TZ = "Asia/Kolkata";
 export const formatDate = (d: string) =>
   new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: TZ });
 
+
 export const formatDateTime = (d: string) =>
   new Date(d).toLocaleString("en-IN", {
     day: "2-digit",
