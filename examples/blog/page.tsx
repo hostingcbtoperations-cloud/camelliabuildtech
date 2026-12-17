@@ -9,7 +9,6 @@ import { formatDate } from "@/lib/admin/format";
 
 export const revalidate = 60; // refresh the list every 60 seconds
 
-
 export default async function BlogPage() {
   const posts = await getPublishedBlogs({ limit: 50 });
 
