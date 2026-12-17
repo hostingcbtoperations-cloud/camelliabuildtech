@@ -8,6 +8,7 @@ const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 export function useCountUp(target: number, start: boolean, duration = 1600) {
   const [value, setValue] = useState(target);
 
+  
   useEffect(() => {
     if (!start) return;
     let raf = 0;
