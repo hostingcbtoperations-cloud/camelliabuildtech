@@ -8,8 +8,8 @@ const get = (url: string, redirect: RequestRedirect) =>
   fetch(url, { cache: "no-store", redirect, headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15_000) });
 
 const locs = (xml: string) =>
-  [...xml.matchAll(/<loc>\s*(?:<!\[CDATA\[)?\s*([^<\]]+?)\s*(?:\]\]>)?\s*<\/loc>/gi)].map((m) =>
-    m[1].replace(/&amp;/g, "&"),
+  Array.from(xml.matchAll(/<loc>\s*(?:<!\[CDATA\[)?\s*([^<\]]+?)\s*(?:\]\]>)?\s*<\/loc>/gi)).map((m) =>
+    (m[1] ?? "").replace(/&amp;/g, "&"),
   );
 
 /** All page URLs from sitemap.xml (a sitemap index is followed one level). */
@@ -26,7 +26,7 @@ export async function sitemapUrls(): Promise<string[]> {
     urls = [];
     for (const child of children) urls.push(...locs(await read(child)));
   }
-  const own = [...new Set(urls.filter(isOwnUrl))].slice(0, MAX_URLS);
+  const own = Array.from(new Set(urls.filter(isOwnUrl))).slice(0, MAX_URLS);
   if (!own.length) throw new Error("Sitemap has no URLs on your domain. Check GSC_SITEMAP_URL and the domain used inside sitemap.xml.");
   return own;
 }
@@ -39,9 +39,10 @@ export function headerNoindex(header: string | null): boolean {
   for (const part of (header ?? "").toLowerCase().split(",")) {
     let rule = part.trim();
     const m = rule.match(/^([\w-]+)\s*:\s*(.*)$/);
-    if (m && !VALUE_RULES.test(m[1])) {
-      applies = m[1] === "googlebot";
-      rule = m[2].trim();
+    const [, agent = "", rest = ""] = m ?? [];
+    if (agent && !VALUE_RULES.test(agent)) {
+      applies = agent === "googlebot";
+      rule = rest.trim();
     }
     if (applies && (rule === "noindex" || rule === "none")) return true;
   }

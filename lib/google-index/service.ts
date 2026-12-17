@@ -56,6 +56,9 @@ export async function getSummary(): Promise<Summary> {
 
 /* ---------- Sync: sitemap + Search Console rank ---------- */
 
+/** First dimension value of a Search Console row (page, query or date). */
+const first = (keys: string[]) => keys[0] ?? "";
+
 /** Adds up URL variants. Position is averaged by impressions, as Google does. */
 function merge(rows: { keys: string[]; clicks: number; impressions: number; position: number }[], keyOf: (k: string[]) => string) {
   const m = new Map<string, PerfRow>();
@@ -90,12 +93,13 @@ export async function syncAll() {
     if (data.length < 1000) break;
   }
 
-  const own = <T extends { keys: string[] }>(rows: T[]) => rows.filter((r) => isOwnUrl(r.keys[0]));
-  const now = merge(own(current), (k) => urlKey(k[0]));
-  const before = merge(own(previous), (k) => urlKey(k[0]));
+  const own = <T extends { keys: string[] }>(rows: T[]) => rows.filter((r) => isOwnUrl(first(r.keys)));
+  const now = merge(own(current), (k) => urlKey(first(k)));
+  const before = merge(own(previous), (k) => urlKey(first(k)));
 
   const top = new Map<string, { query: string; impressions: number; position: number }>();
-  for (const r of merge(own(byQuery), (k) => JSON.stringify([urlKey(k[0]), k[1]])).values()) {
+  const perQuery = merge(own(byQuery), (k) => JSON.stringify([urlKey(first(k)), k[1]]));
+  for (const r of Array.from(perQuery.values())) {
     const [page, query] = JSON.parse(r.key) as [string, string];
     const best = top.get(page);
     if (!best || r.impressions > best.impressions) top.set(page, { query, impressions: r.impressions, position: r.position });
@@ -104,12 +108,12 @@ export async function syncAll() {
   // One row per real page. The sitemap's spelling of a URL wins over variants.
   const pages = new Map<string, { url: string; in_sitemap: boolean }>();
   for (const url of sitemap) if (!pages.has(urlKey(url))) pages.set(urlKey(url), { url, in_sitemap: true });
-  for (const url of [...existing, ...own(current).map((r) => r.keys[0].split("#")[0])]) {
+  for (const url of [...existing, ...own(current).map((r) => first(r.keys).replace(/#.*$/, ""))]) {
     if (!pages.has(urlKey(url))) pages.set(urlKey(url), { url, in_sitemap: false });
   }
 
   const synced_at = new Date().toISOString();
-  const rows = [...pages].map(([key, p]) => ({
+  const rows = Array.from(pages).map(([key, p]) => ({
     ...p,
     clicks: now.get(key)?.clicks ?? 0,
     impressions: now.get(key)?.impressions ?? 0,
@@ -219,7 +223,7 @@ export async function pageDetail(url: string) {
     performance({ from: 14, to: 0, dimensions: ["date"], pageUrls, limit: 50 }),
   ]);
   const flat = (r: (typeof queries)[number]): PerfRow => ({
-    key: r.keys[0], clicks: r.clicks, impressions: r.impressions, position: r.position,
+    key: first(r.keys), clicks: r.clicks, impressions: r.impressions, position: r.position,
   });
   return { page: data as IndexPage, queries: queries.map(flat), days: days.map(flat).reverse() };
 }
@@ -250,7 +254,8 @@ export async function liveRank(keyword: string, country: string, maxPages: numbe
     if (!r.ok) throw new Error(`Serper: ${j.message ?? `HTTP ${r.status}`}`);
     const organic: { link?: string }[] = j.organic ?? [];
     const i = organic.findIndex((o) => o.link && isOwnUrl(o.link));
-    if (i >= 0) found = { position: seen + i + 1, url: organic[i].link! };
+    const url = organic[i]?.link;
+    if (url) found = { position: seen + i + 1, url };
     seen += organic.length;
     if (!organic.length) break;
   }
