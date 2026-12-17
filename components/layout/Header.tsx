@@ -85,6 +85,9 @@ function Collapse({ open, children }: { open: boolean; children: ReactNode }) {
   );
 }
 
+/* Desktop mega menu ke right arrow ka size: 20px (badhana/ghatana ho to sirf ye value badlo) */
+const menuArrow = "[&_svg]:!size-5 [&_svg]:shrink-0";
+
 /* Mobile accordion ke link styles */
 const megaLink =
   cn("group/roll flex items-center justify-between gap-3 px-2.5 py-3 text-slate-700 transition-colors", subText);
@@ -298,7 +301,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
                 const grp = cat?.groups[l2 ?? 0] ?? cat?.groups[0];
                 if (!cat) return null;
                 return (
-                  <div className="grid max-h-[calc(100dvh-var(--header-h)-24px)] min-h-[420px] grid-cols-[minmax(230px,290px)_minmax(0,1fr)_minmax(0,1.2fr)] overflow-hidden rounded-b-2xl border-t-2 border-brand bg-[#FAF9F6] shadow-[0_24px_48px_rgba(0,10,30,0.14)]">
+                  <div className="grid max-h-[calc(100dvh-var(--header-h)-24px)] min-h-[420px] grid-cols-[minmax(230px,290px)_minmax(0,1fr)_minmax(0,1.2fr)] overflow-hidden border-t-2 border-brand bg-[#FAF9F6] shadow-[0_24px_48px_rgba(0,10,30,0.14)]">
                     {/* ---- 1) categories ---- */}
                     <ul className="flex flex-col overflow-y-auto border-r border-slate-100 bg-slate-50/80 py-5">
                       {megaMenu.map((c, i) => {
@@ -328,7 +331,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
                               <span
                                 aria-hidden="true"
                                 className={cn(
-                                  "size-[7px] shrink-0 rotate-45 border-t-[1.5px] border-r-[1.5px] transition-transform",
+                                  "size-2.5 shrink-0 rotate-45 border-t-2 border-r-2 transition-transform",
                                   on ? "translate-x-0.5 border-[#273862]" : "border-slate-400",
                                 )}
                               />
@@ -344,11 +347,12 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
                           className={cn(
                             "group/roll inline-flex items-center gap-2 transition-colors hover:text-[#273862]",
                             subText,
+                            menuArrow,
                             pathname === "/services" ? "text-brand" : "text-black",
                           )}
                         >
                           <RollText className="leading-[1.5]">All Services</RollText>
-                          <ArrowUpRight size={12} />
+                          <ArrowUpRight size={20} />
                         </Link>
                       </li>
                     </ul>
@@ -358,10 +362,13 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
                       <Link
                         href={fix(cat.href)}
                         onClick={closeMega}
-                        className="mb-5 flex items-center gap-2 border-b border-slate-100 pb-5 text-[22px] leading-[1.2] font-semibold tracking-[-0.03em] text-brand transition-opacity hover:opacity-80"
+                        className={cn(
+                          "mb-5 flex items-center gap-2 border-b border-slate-100 pb-5 text-[22px] leading-[1.2] font-semibold tracking-[-0.03em] text-brand transition-opacity hover:opacity-80",
+                          menuArrow,
+                        )}
                       >
                         {cat.title}
-                        <ArrowUpRight size={14} />
+                        <ArrowUpRight size={20} />
                       </Link>
                       <ul className="flex flex-col gap-1">
                         {cat.groups.map((g, j) => {
@@ -374,15 +381,16 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
                                 onFocus={() => setL2(j)}
                                 onClick={closeMega}
                                 className={cn(
-                                  "group/roll flex items-center justify-between gap-3 rounded-lg border-l-[3px] px-5 py-3 transition-colors",
+                                  "group/roll flex items-center justify-between gap-3 border-l-[3px] px-5 py-3 transition-colors",
                                   subText,
+                                  menuArrow,
                                   on
                                     ? "border-[#273862] bg-[#273862]/[0.06] text-[#273862]"
                                     : "border-transparent text-slate-700 hover:text-[#273862]",
                                 )}
                               >
                                 <RollText className="leading-[1.5]">{g.title}</RollText>
-                                {on && <ArrowUpRight size={12} />}
+                                {on && <ArrowUpRight size={20} />}
                               </Link>
                             </li>
                           );
@@ -412,13 +420,14 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
                                     onClick={closeMega}
                                     aria-current={current ? "page" : undefined}
                                     className={cn(
-                                      "group/roll flex items-center justify-between gap-3 rounded-lg border-l-[3px] px-5 py-2.5 transition-colors hover:bg-[#273862]/[0.06] hover:text-[#273862]",
+                                      "group/roll flex items-center justify-between gap-3 border-l-[3px] px-5 py-2.5 transition-colors hover:bg-[#273862]/[0.06] hover:text-[#273862]",
                                       subText,
+                                      menuArrow,
                                       current ? "border-[#273862] bg-[#273862]/[0.06] text-[#273862]" : "border-transparent text-slate-700",
                                     )}
                                   >
                                     <RollText className="leading-[1.5]">{link.label}</RollText>
-                                    <ArrowUpRight size={12} />
+                                    <ArrowUpRight size={20} />
                                   </Link>
                                 </li>
                               );

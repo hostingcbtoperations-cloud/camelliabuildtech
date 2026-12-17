@@ -99,7 +99,17 @@ const ICON_CUT = "[clip-path:polygon(0_0,calc(100%_-_19px)_0,100%_19px,100%_100%
 /* Adeco font stack */
 const SWITZER = "font-['Switzer',HelveticaNeue-Light,'Helvetica_Neue_Light','Helvetica_Neue',Helvetica,Arial,'Lucida_Grande',sans-serif]";
 
+/* Auto grid: card ke count ke hisaab se column (max 3)
+   1 card -> 1 column (center) · 2 card -> 2 column · 3 ya zyada -> 3 column */
+const gridFor = (count: number) => {
+  if (count === 1) return { cols: "mx-auto max-w-[620px] grid-cols-1", sizes: "(min-width:640px) 620px, 100vw" };
+  if (count === 2) return { cols: "sm:grid-cols-2", sizes: "(min-width:640px) 50vw, 100vw" };
+  return { cols: "sm:grid-cols-2 lg:grid-cols-3", sizes: "(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" };
+};
+
 export default function Capabilities({ data }: Props) {
+  const grid = gridFor(data.items.length);
+
   return (
     <section
       className={cn(
@@ -127,7 +137,7 @@ export default function Capabilities({ data }: Props) {
         </div>
 
         {/* ---------- cards ---------- */}
-        <ul className="mt-[clamp(64px,6vw,96px)] grid gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className={cn("mt-[clamp(64px,6vw,96px)] grid gap-x-6 gap-y-16", grid.cols)}>
           {data.items.map((item, i) => (
             <li key={item.href} className="group relative flex flex-col bg-[#FAF9F6]">
               {/* brand icon (Adeco svg CSS, DevTools se): SVG KHUD hi box hai —
@@ -182,7 +192,7 @@ export default function Capabilities({ data }: Props) {
                   src={item.image}
                   alt=""
                   fill
-                  sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
+                  sizes={grid.sizes}
                   quality={70}
                   loading={i < 3 ? "eager" : "lazy"}
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
