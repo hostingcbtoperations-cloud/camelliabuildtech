@@ -27,6 +27,26 @@ const SOCIAL_LINKS: Record<string, string> = {
 };
 const socialHref = (name: string, fallback: string) => SOCIAL_LINKS[name.toLowerCase()] ?? fallback;
 
+/* Legal pages ke naye links. Label me "privacy" / "terms" ho to yahi href lagega,
+   warna site.ts wala href chalega */
+const LEGAL_HREFS: { match: string; href: string }[] = [
+  { match: "privacy", href: "/privacy-policy" },
+  { match: "terms", href: "/terms-of-service" },
+];
+const legalHref = (label: string, fallback: string) =>
+  LEGAL_HREFS.find((l) => label.toLowerCase().includes(l.match))?.href ?? fallback;
+
+/* site.ts me Privacy / Terms link na ho to yahin se add ho jata hai */
+const ALL_LEGAL_LINKS = [
+  ...legalLinks.map((l) => ({ label: l.label, href: legalHref(l.label, l.href) })),
+  ...(legalLinks.some((l) => l.label.toLowerCase().includes("privacy"))
+    ? []
+    : [{ label: "Privacy Policy", href: "/privacy-policy" }]),
+  ...(legalLinks.some((l) => l.label.toLowerCase().includes("terms"))
+    ? []
+    : [{ label: "Terms of Service", href: "/terms-of-service" }]),
+];
+
 /* YouTube: site.ts ke socials me na ho to yahin se add ho jata hai (aakhri icon) */
 const ALL_SOCIALS: any[] = [
   ...socials.map((s) => ({ name: String(s.name), href: s.href, label: s.label })),
@@ -254,7 +274,7 @@ export default function Footer() {
             . All Rights Reserved.
           </p>
           <ul className="flex gap-5 max-xs:flex-wrap max-xs:gap-x-5 max-xs:gap-y-3.5">
-            {legalLinks.map((link) => (
+            {ALL_LEGAL_LINKS.map((link) => (
               <li key={link.label}>
                 <a href={link.href} className="text-[16px] leading-[1.5] font-normal tracking-[-0.02em] text-[#8D8D8D] transition-colors hover:text-white">
                   {link.label}
