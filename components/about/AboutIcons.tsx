@@ -6,7 +6,6 @@ const Stroke = ({ size, children }: { size: number; children: ReactNode }) => (
     {children}
   </svg>
 );
-
 const valuePaths: Record<ValueIcon, ReactNode> = {
   rocket: (
     <>
