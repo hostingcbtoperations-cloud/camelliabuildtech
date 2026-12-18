@@ -66,7 +66,7 @@ export default function AboutTestimonial() {
     <section style={vars} className={cn(sectionFont, "relative z-2 bg-[#FAF9F6] pb-[clamp(80px,7vw,136px)]")}>
       {/* bada photo: card ke top se ~539px neeche tak */}
       <div
-        style={{ backgroundImage: `url('/976-1920x820.jpg')` }}
+        style={{ backgroundImage: `url('/testimonials.webp')` }}
         className="absolute inset-x-0 top-0 h-[calc(clamp(300px,46.9vw,900px)+clamp(120px,28vw,539px))] bg-[#5d86b5] bg-cover bg-center"
       />
 

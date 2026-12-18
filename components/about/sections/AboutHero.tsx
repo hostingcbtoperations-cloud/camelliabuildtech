@@ -10,26 +10,44 @@ import { cn } from "@/lib/utils";
 /*  vertical glass strips (Contact page ke hero jaisa hi)                      */
 /* -------------------------------------------------------------------------- */
 const BRAND = "0,140,235";
-const mask = (v: string): CSSProperties => ({ maskImage: v, WebkitMaskImage: v });
+const mask = (v: string): CSSProperties => ({
+  maskImage: v,
+  WebkitMaskImage: v,
+});
 
 const shadeLayer: CSSProperties = {
-  background: "linear-gradient(to bottom, rgba(3,10,20,0.18) 0%, rgba(3,10,20,0.08) 40%, transparent 60%)",
+  background:
+    "linear-gradient(to bottom, rgba(3,10,20,0.18) 0%, rgba(3,10,20,0.08) 40%, transparent 60%)",
 };
 /* Adeco fade (screenshot se naap): neeche-right kone se tirchha (164deg) brand color,
    left-neeche photo saaf rehti hai (left mask) */
 const brandLayer: CSSProperties = {
   background: `linear-gradient(164deg, transparent 52%, rgba(${BRAND},0.12) 58%, rgba(${BRAND},0.25) 64%, rgba(${BRAND},0.45) 69%, rgba(${BRAND},0.58) 73%, rgba(${BRAND},0.9) 81%, rgba(${BRAND},1) 87%)`,
-  ...mask("linear-gradient(to right, transparent 4%, rgba(0,0,0,0.25) 16%, rgba(0,0,0,0.65) 24%, black 36%)"),
+  ...mask(
+    "linear-gradient(to right, transparent 4%, rgba(0,0,0,0.25) 16%, rgba(0,0,0,0.65) 24%, black 36%)",
+  ),
 };
 /* glass strips: har 125px pe, sirf fade wale hisse me dikhti hain */
 const stripLayer: CSSProperties = {
   background:
     "repeating-linear-gradient(to right, rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.02) 40px, rgba(0,0,0,0) 80px, rgba(0,0,0,0.06) 124px, rgba(255,255,255,0.10) 125px)",
-  ...mask("linear-gradient(164deg, transparent 50%, rgba(0,0,0,0.6) 65%, black 75%)"),
+  ...mask(
+    "linear-gradient(164deg, transparent 50%, rgba(0,0,0,0.6) 65%, black 75%)",
+  ),
 };
 
+/* ===== NAYI BG LAYERS (Home Hero jaisi) =====
+   1) dark filter: left/upar zyada dark, right/neeche halka -> white title saaf padhe
+   2) shape overlay: sirf neeche ke 656px me (Home hero wali /shape_2.webp) */
+const darkLayer: CSSProperties = {
+  background:
+    "linear-gradient(90deg, rgba(3,10,20,0.62) 0%, rgba(3,10,20,0.4) 40%, rgba(3, 10, 20, 0.06) 75%, transparent 100%), linear-gradient(180deg, rgba(3,10,20,0.35) 0%, rgba(3,10,20,0.1) 45%, transparent 60%)",
+};
+const SHAPE = "/shape_2.webp";
+
 /* Header/Hero jaisa font: Switzer */
-const heroFont = "font-['Switzer',HelveticaNeue-Light,'Helvetica_Neue_Light','Helvetica_Neue',Helvetica,Arial,sans-serif]";
+const heroFont =
+  "font-['Switzer',HelveticaNeue-Light,'Helvetica_Neue_Light','Helvetica_Neue',Helvetica,Arial,sans-serif]";
 
 /* Parallax speed: 0 = page ke saath, 0.4 = image 40% dheere chalti hai */
 const PARALLAX = 0.4;
@@ -79,18 +97,25 @@ export default function AboutHero() {
       {/* bg image: upar extra jagah, kyunki scroll pe ye niche khisakti hai */}
       <div
         ref={bgRef}
-        style={{ backgroundImage: `url('/766-1920x750.jpg')` }}
-        className="absolute inset-x-0 -top-[45%] bottom-0 bg-cover bg-center will-change-transform"
+        style={{ backgroundImage: `url('/about.webp')` }}
+        className="absolute inset-x-0 -top-[0%] bottom-0 bg-cover bg-top will-change-transform"
       />
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0" style={shadeLayer} />
-        <div className="absolute inset-0" style={brandLayer} />
-        <div className="absolute inset-0" style={stripLayer} />
+        
+        <div
+          className="absolute bottom-0 left-0 h-full max-h-[656px] w-full bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url('${SHAPE}')` }}
+        />
       </div>
 
       {/* title header aur breadcrumb ke beech vertically center */}
-      <div className={cn(aboutContainer, "relative flex h-full items-center pb-[clamp(40px,4vw,80px)]")}>
+      <div
+        className={cn(
+          aboutContainer,
+          "relative flex h-full items-center pb-[clamp(40px,4vw,80px)]",
+        )}
+      >
         {/* Title: 120px / white / Switzer (Adeco jaisa) */}
         <h1 className="max-w-[1200px] text-[clamp(52px,8.6vw,120px)] leading-[1] font-bold tracking-[-0.055em] text-[#ffffff] lg:text-[120px]">
           About Us
@@ -108,14 +133,25 @@ export default function AboutHero() {
             {breadcrumb.map((item, i) => {
               const last = i === breadcrumb.length - 1;
               return (
-                <li key={item.href} className="flex items-center gap-[clamp(10px,0.8vw,14px)]">
-                  {i > 0 && <span aria-hidden="true" className="size-[3px] rounded-full bg-slate-400" />}
+                <li
+                  key={item.href}
+                  className="flex items-center gap-[clamp(10px,0.8vw,14px)]"
+                >
+                  {i > 0 && (
+                    <span
+                      aria-hidden="true"
+                      className="size-[3px] rounded-full bg-slate-400"
+                    />
+                  )}
                   {last ? (
                     <span aria-current="page" className="text-slate-900">
                       {item.label}
                     </span>
                   ) : (
-                    <a href={item.href} className="underline decoration-1 underline-offset-[3px] transition-colors hover:text-brand">
+                    <a
+                      href={item.href}
+                      className="underline decoration-1 underline-offset-[3px] transition-colors hover:text-brand"
+                    >
                       {item.label}
                     </a>
                   )}

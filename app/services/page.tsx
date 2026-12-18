@@ -8,6 +8,8 @@ import { pageContainer } from "@/components/ui/container";
 import { MultiLine } from "@/components/ui/MultiLine";
 import { cn } from "@/lib/utils";
 import type { CategoryService } from "@/lib/content/services/types";
+import { buildMetadata } from "@/lib/seo"; // ★ SEO
+import SeoJsonLd from "@/components/seo/SeoJsonLd"; // ★ SEO
 
 /* ==========================================================================
    /services — Adeco "Services" page jaisa:
@@ -16,11 +18,17 @@ import type { CategoryService } from "@/lib/content/services/types";
    Content neeche hai (intro, focus, cta) — text / slug / images yahin badlo.
    ========================================================================== */
 
-export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "BIM, Scan to BIM, CAD drafting & conversion and 3D rendering services for architects, engineers and builders — all in one place.",
-};
+const PATH = "/services"; // ★ SEO
+
+// ★ SEO — admin se edit hoga; admin me khaali ho to ye default use hoga
+export async function generateMetadata(): Promise<Metadata> {
+  return buildMetadata(PATH, {
+    title: "Services | CAD Drafting Services (CDS)",
+    description:
+      "BIM, Scan to BIM, CAD drafting & conversion and 3D rendering services for architects, engineers and builders — all in one place.",
+    label: "Services",
+  });
+}
 
 const href = (slug: string) => `/services/${slug}`;
 /* picsum "?grayscale" = image pehle se black-white aati hai,
@@ -95,7 +103,7 @@ const focus: CategoryService["capabilities"] = {
 const cta = {
   title: "Ready to bring\nyour vision to life?",
   button: { label: "Request A Quote", href: "/contact" },
-  image: dummy("services-cta", 1920, 700),
+  image: "/cta-images.webp",
 };
 
 /** Adeco CTA (screenshot se naap, 1536px): 550px uncha, black-white image (halka shade),
@@ -120,23 +128,29 @@ function ServicesCta() {
         decoding="async"
         className="absolute inset-0 size-full object-cover"
       />
-      {/* bahut halka shade (Adeco me photo saaf dikhti hai), right side thoda dark */}
+
+      {/* Background Overlay */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.28)_0%,rgba(0,0,0,0.12)_45%,rgba(0,0,0,0.45)_100%)]"
+        className="absolute inset-0 bg-black/45"
       />
+
+      {/* Centered Content */}
       <div
         className={cn(
           pageContainer,
-          "relative flex min-h-[clamp(340px,35.8vw,550px)] items-center justify-between gap-8 py-[clamp(56px,6vw,96px)]",
-          "max-md:flex-col max-md:items-start max-md:justify-center max-md:gap-7",
+          "relative flex min-h-[clamp(340px,35.8vw,550px)] flex-col items-center justify-center gap-[clamp(24px,2.6vw,40px)] py-[clamp(56px,6vw,96px)] text-center",
         )}
       >
         <h2 className="text-[clamp(40px,6.1vw,94px)] leading-[1] font-bold tracking-[-0.065em] text-white">
           <MultiLine lines={cta.title.split("\n")} />
         </h2>
 
-        <Button href={cta.button.href} variant="outline-light" className="shrink-0">
+        <Button
+          href={cta.button.href}
+          variant="outline-light"
+          className="shrink-0"
+        >
           {cta.button.label}
         </Button>
       </div>
@@ -147,6 +161,7 @@ function ServicesCta() {
 export default function ServicesPage() {
   return (
     <SiteShell>
+      <SeoJsonLd path={PATH} /> {/* ★ SEO — admin ka Schema (khaali ho to kuch nahi) */}
       <PageHero
         title="Services"
         image={"/33964.webp"}

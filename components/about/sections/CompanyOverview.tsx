@@ -69,7 +69,7 @@ export default function CompanyOverview() {
 
           {/* Middle: image 590 x 900 */}
           <img
-            src={"/634-704x1240.jpg"}
+            src={"/about-2.webp"}
             alt="Glass facade panel being installed on a high-rise"
             className="h-[clamp(420px,46.9vw,900px)] w-full object-cover max-md:h-auto max-md:aspect-[590/900] max-md:max-h-[640px]"
           />

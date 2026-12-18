@@ -40,7 +40,7 @@ export default function CoreValues() {
     <section className={cn(sectionFont, "relative z-2 overflow-hidden bg-[#0a1625] pb-[clamp(80px,8vw,150px)] text-white")}>
       {/* ===== Upar wala hissa: photo + navy fade (cards se thoda pehle poora solid) ===== */}
       <div className="relative pt-[clamp(80px,10vw,190px)] pb-[clamp(64px,6.5vw,125px)]">
-        <div style={{ backgroundImage: `url('/492-1920x1600.jpg')` }} className="absolute inset-0 bg-cover bg-center" />
+        <div style={{ backgroundImage: `url('/about-3.webp')` }} className="absolute inset-0 bg-cover bg-center" />
         {/* Adeco se naap: photo pe shuru se ~65% navy, neeche badhte-badhte cards se ~40px pehle 100% */}
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(10,22,37,0.62)_0%,rgba(10,22,37,0.7)_30%,rgba(10,22,37,0.84)_60%,rgba(10,22,37,0.95)_80%,#0a1625_92%)]" />
 

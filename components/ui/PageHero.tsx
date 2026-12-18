@@ -22,7 +22,10 @@ interface PageHeroProps {
 /*  vertical glass strips. (Adeco ka red -> aapka brand blue)                 */
 /* -------------------------------------------------------------------------- */
 const BRAND = "0,140,235";
-const mask = (v: string): CSSProperties => ({ maskImage: v, WebkitMaskImage: v });
+const mask = (v: string): CSSProperties => ({
+  maskImage: v,
+  WebkitMaskImage: v,
+});
 
 const shadeLayer: CSSProperties = {
   background:
@@ -30,21 +33,31 @@ const shadeLayer: CSSProperties = {
 };
 const brandLayer: CSSProperties = {
   background: `linear-gradient(164deg, transparent 52%, rgba(${BRAND},0.12) 58%, rgba(${BRAND},0.25) 64%, rgba(${BRAND},0.45) 69%, rgba(${BRAND},0.58) 73%, rgba(${BRAND},0.9) 81%, rgba(${BRAND},1) 87%)`,
-  ...mask("linear-gradient(to right, transparent 4%, rgba(0,0,0,0.25) 16%, rgba(0,0,0,0.65) 24%, black 36%)"),
+  ...mask(
+    "linear-gradient(to right, transparent 4%, rgba(0,0,0,0.25) 16%, rgba(0,0,0,0.65) 24%, black 36%)",
+  ),
 };
 const stripLayer: CSSProperties = {
   background:
     "repeating-linear-gradient(to right, rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.02) 40px, rgba(0,0,0,0) 80px, rgba(0,0,0,0.06) 124px, rgba(255,255,255,0.10) 125px)",
-  ...mask("linear-gradient(164deg, transparent 50%, rgba(0,0,0,0.6) 65%, black 75%)"),
+  ...mask(
+    "linear-gradient(164deg, transparent 50%, rgba(0,0,0,0.6) 65%, black 75%)",
+  ),
 };
 
 /* Parallax speed: 0 = fixed with page, 0.4 = image page se 40% dheere chalti hai */
 const PARALLAX = 0.4;
 /* Header/Hero jaisa font: Switzer */
-const heroFont = "font-['Switzer',HelveticaNeue-Light,'Helvetica_Neue_Light','Helvetica_Neue',Helvetica,Arial,sans-serif]";
+const heroFont =
+  "font-['Switzer',HelveticaNeue-Light,'Helvetica_Neue_Light','Helvetica_Neue',Helvetica,Arial,sans-serif]";
 
 /** Inner pages ka banner (About, Contact, Services ...): bada title + neeche-left breadcrumb */
-export default function PageHero({ title, image, crumbs, mutedCurrent = false }: PageHeroProps) {
+export default function PageHero({
+  title,
+  image,
+  crumbs,
+  mutedCurrent = false,
+}: PageHeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
 
@@ -91,7 +104,7 @@ export default function PageHero({ title, image, crumbs, mutedCurrent = false }:
       <div
         ref={bgRef}
         style={{ backgroundImage: `url('${image}')` }}
-        className="absolute inset-x-0 -top-[45%] bottom-0 bg-cover bg-center will-change-transform"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat will-change-transform"
       />
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -119,7 +132,7 @@ export default function PageHero({ title, image, crumbs, mutedCurrent = false }:
             "md:text-[clamp(56px,8.6vw,120px)] md:leading-[1] md:tracking-[-0.055em] lg:text-[120px]",
           )}
         >
-                   <span className="hero-line-reveal block w-fit px-[0.1em] -mx-[0.1em] pt-[0.06em] pb-[0.2em] -mt-[0.06em] -mb-[0.2em]">
+          <span className="hero-line-reveal block w-fit px-[0.1em] -mx-[0.1em] pt-[0.06em] pb-[0.2em] -mt-[0.06em] -mb-[0.2em]">
             {title}
           </span>
         </h1>
@@ -127,7 +140,11 @@ export default function PageHero({ title, image, crumbs, mutedCurrent = false }:
 
       {/* Breadcrumb: neeche-left white tab, title ke saath align, top-right kona kata hua */}
       <div className={cn(pageContainer, "absolute inset-x-0 bottom-0")}>
-        <nav aria-label="Breadcrumb" className="hero-fade-up w-fit" style={{ "--i": 1 } as CSSProperties}>
+        <nav
+          aria-label="Breadcrumb"
+          className="hero-fade-up w-fit"
+          style={{ "--i": 1 } as CSSProperties}
+        >
           <ol
             className={cn(
               "flex h-[clamp(40px,2.7vw,52px)] items-center gap-[clamp(10px,1.05vw,16px)] bg-[#FAF9F6] px-[clamp(16px,1.6vw,30px)]",
@@ -139,8 +156,16 @@ export default function PageHero({ title, image, crumbs, mutedCurrent = false }:
             {crumbs.map((item, i) => {
               const last = i === crumbs.length - 1;
               return (
-                <li key={item.href} className="flex items-center gap-[clamp(10px,1.05vw,16px)]">
-                  {i > 0 && <span aria-hidden="true" className="size-[3px] rounded-full bg-[#8D8D8D]" />}
+                <li
+                  key={item.href}
+                  className="flex items-center gap-[clamp(10px,1.05vw,16px)]"
+                >
+                  {i > 0 && (
+                    <span
+                      aria-hidden="true"
+                      className="size-[3px] rounded-full bg-[#8D8D8D]"
+                    />
+                  )}
                   {last ? (
                     <span aria-current="page" className="text-[#8D8D8D]">
                       {item.label}
