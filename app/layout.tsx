@@ -3,8 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import TrackingCodes from "@/components/seo/TrackingCodes"; // ★ Admin → Tracking codes (GA, GTM, Pixel…)
-import Analytics from "@/components/admin/analytics/Analytics";
- 
+  
 export const metadata: Metadata = {
   // ★ OG images / canonical ke relative URLs ko full URL banata hai
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://camelliabuildtech.com"),
@@ -35,7 +34,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <TrackingCodes />
         <SmoothScroll />
         {children}
-        <Analytics />
+    
       </body>
     </html>
   );

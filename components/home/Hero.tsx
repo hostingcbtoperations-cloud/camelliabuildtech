@@ -12,7 +12,7 @@ import { getImageProps, type ImageProps } from "next/image";
 import { heroSlides } from "@/lib/content/home";
 import { cn, pad2, wrap } from "@/lib/utils";
 import Button from "../ui/Button";
- 
+
 
 /* title string ("a\nb") ho ya array (["a","b"]) — dono ko lines me badlo */
 const toLines = (t: string | readonly string[]) =>
@@ -306,6 +306,12 @@ export default function Hero() {
         @media (prefers-reduced-motion: reduce) { #hero [style*="hero-char"], #hero [style*="hero-move-left"] { animation: none !important; } }
       `}</style>
 
+      {/* ===== SIRF EK h1 (SEO + screen reader) =====
+          Desktop/mobile dono ke liye same. Visible titles niche <div> hain (aria-hidden). */}
+      {firstSlide && (
+        <h1 className="sr-only">{titleLines(firstSlide.title, 0).join(" ")}</h1>
+      )}
+
       {/* Background slides — Adeco "expands" jaisa: har slide me photo + shape overlay.
           Wrapper fade karta hai, sirf photo slow zoom (overlay apni jagah rehta hai). */}
       <div className="absolute inset-0 max-md:hidden">
@@ -382,14 +388,15 @@ export default function Hero() {
             >
               {/* Adeco CSS: font-size 120px; font-weight 700; line-height 0.9em; letter-spacing -0.04em; color #FFFFFF
                   (+ mb 70px, halka shadow).
-                  key me cycle -> har slide change pe animation dobara chalti hai */}
-              <h1
+                  key me cycle -> har slide change pe animation dobara chalti hai
+                  NOTE: yeh ab <div> hai (h1 nahi) — asli h1 upar sr-only wala hai */}
+              <div
                 key={active ? `h-${cycle}` : "h"}
-                aria-label={titleLines(s.title, i).join(" ")}
+                aria-hidden="true"
                 className="mb-[clamp(28px,3vw,48px)] text-[clamp(44px,8.6vw,120px)] lg:text-[120px] leading-[0.9em] font-bold tracking-[-0.04em] text-[#FFFFFF] normal-case [text-shadow:0_2px_24px_rgba(0,0,0,0.35)] max-xs:tracking-[-0.03em]"
               >
                 <SplitTitle lines={titleLines(s.title, i)} play={active && ready} />
-              </h1>
+              </div>
               <div key={active ? `b-${cycle}` : "b"} style={active && ready ? moveLeft(0.35) : undefined} className="w-fit">
                 <Button href={s.cta.href} variant="outline-light" tabIndex={active ? 0 : -1}>
                   {s.cta.label}
@@ -459,13 +466,14 @@ export default function Hero() {
       {/* ================= MOBILE (Adeco jaisa): title + button, phir har slide ek card ================= */}
       {firstSlide && (
       <div className="relative z-2 px-(--pad-x) pt-[clamp(24px,7vw,48px)] pb-[clamp(28px,8vw,48px)] md:hidden">
-        <h1
-          aria-label={titleLines(firstSlide.title, 0).join(" ")}
+        {/* NOTE: yeh bhi ab <div> hai (h1 nahi) — asli h1 upar sr-only wala hai */}
+        <div
+          aria-hidden="true"
           className="text-[clamp(36px,10.6vw,60px)] leading-[0.98] font-bold tracking-[-0.055em] text-white normal-case [text-shadow:0_2px_18px_rgba(0,0,0,0.35)]"
         >
           {/* Initial mobile title paints immediately, without per-character animation. */}
           <SplitTitle lines={titleLines(firstSlide.title, 0)} play={false} />
-        </h1>
+        </div>
         <div className="mt-[clamp(20px,6vw,32px)] w-fit">
           <Button href={firstSlide.cta.href} variant="outline-light">
             {firstSlide.cta.label}
