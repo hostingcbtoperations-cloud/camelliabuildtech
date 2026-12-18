@@ -1,7 +1,4 @@
-/* -------------------------------------------------------------------------- */
-/*  app/services/[slug]/page.tsx — YOUR page, connected to the SEO admin.      */
-/*  Changes vs your version are marked  // ★ SEO                               */
-/* -------------------------------------------------------------------------- */
+
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SiteShell from "@/components/layout/SiteShell";
