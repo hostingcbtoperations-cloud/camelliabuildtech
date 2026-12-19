@@ -98,7 +98,7 @@ export default function ChristmasBar() {
         {Array.from({ length: 36 }).map((_, k) => (
           <span
             key={k}
-            className={cn("h-[4px] w-[3px] rounded-b-full motion-safe:animate-pulse", k % 2 && "max-md:hidden")}
+            className={cn("h-[4px] w-[3px] rounded-b-full motion-safe:animate-pulse", k % 2 === 1 && "max-md:hidden")}
             style={{ background: LIGHTS[k % 5], boxShadow: `0 0 7px 1px ${LIGHTS[k % 5]}`, animationDelay: `${(k % 5) * 0.3}s` }}
           />
         ))}

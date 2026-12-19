@@ -694,7 +694,7 @@ function OfferForm({ onBack, onSent }: { onBack: () => void; onSent: (name: stri
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const [subject, setSubject] = useState("");
   const [country, setCountry] = useState("US"); // ISO code: US aur Canada dono +1 hain
-  const c = COUNTRIES.find((x) => x.iso === country) ?? COUNTRIES[0];
+  const c = COUNTRIES.find((x) => x.iso === country) ?? { iso: "US", dial: "+1", name: "United States" };
   const services = megaMenu.map((m) => m.title);
   const F = PROMO.form;
 
@@ -721,7 +721,7 @@ function OfferForm({ onBack, onSent }: { onBack: () => void; onSent: (name: stri
       });
       const json = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(json.error || "Something went wrong. Please try again.");
-      const name = get("name").split(" ")[0];
+      const name = get("name").split(" ")[0] ?? "";
       form.reset();
       setSubject("");
       setCountry("US");

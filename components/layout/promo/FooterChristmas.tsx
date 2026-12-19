@@ -94,7 +94,7 @@ export function FooterSnow() {
     ro.observe(host);
     // sirf tab chale jab footer screen pe ho
     const io = new IntersectionObserver(([e]) => {
-      on = e.isIntersecting;
+      on = e?.isIntersecting ?? false;
       cancelAnimationFrame(raf);
       if (on) draw();
     });

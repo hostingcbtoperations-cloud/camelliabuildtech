@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
 /* ============================================================
-   Cookie Consent — bottom-left popup (BLUE theme, site jaisa)
+   Cookie Consent — bottom-left popup (LIGHT BLUE theme, square corners)
    - Pehli visit pe 1.2s baad left-bottom se slide-in
    - Choice localStorage me save (dobara nahi dikhega)
    - <CookieSettingsButton /> se kabhi bhi dobara khulta hai
@@ -13,8 +13,7 @@ import { createPortal } from "react-dom";
 const STORAGE_KEY = "cb_cookie_consent_v1";
 const OPEN_EVENT = "cb:open-cookie-settings";
 
-/* Blue palette — site ke cards / buttons jaisa */
-const BLUE = "var(--color-brand,#1270ff)";
+/* Light blue palette */
 const BLUE_GRAD = "linear-gradient(135deg,#38bdf8 0%,var(--color-brand,#1270ff) 55%,#0b4fd6 100%)";
 
 export type CookiePrefs = {
@@ -81,7 +80,7 @@ const ArrowIco = () => (
   </svg>
 );
 
-/* ---------- Blue toggle ---------- */
+/* ---------- Square blue toggle ---------- */
 function Toggle({ checked, onChange, disabled, label }: { checked: boolean; onChange?: (v: boolean) => void; disabled?: boolean; label: string }) {
   return (
     <button
@@ -92,13 +91,13 @@ function Toggle({ checked, onChange, disabled, label }: { checked: boolean; onCh
       disabled={disabled}
       onClick={() => onChange?.(!checked)}
       style={checked ? { background: BLUE_GRAD } : undefined}
-      className={`relative h-[24px] w-[44px] shrink-0 rounded-full border transition-all duration-300 ${
-        checked ? "border-transparent" : "border-white/20 bg-white/[0.06]"
+      className={`relative h-[24px] w-[44px] shrink-0 rounded-none border transition-all duration-300 ${
+        checked ? "border-transparent" : "border-[#1270ff]/25 bg-white"
       } ${disabled ? "cursor-not-allowed opacity-70" : "cursor-pointer"}`}
     >
       <span
-        className={`absolute top-[3px] size-[16px] rounded-full bg-white transition-all duration-300 ${
-          checked ? "left-[24px]" : "left-[3px] opacity-70"
+        className={`absolute top-[3px] size-[16px] rounded-none transition-all duration-300 ${
+          checked ? "left-[24px] bg-white" : "left-[3px] bg-[#9fb6d4]"
         }`}
       />
     </button>
@@ -162,18 +161,18 @@ export default function CookieConsent() {
           transition-all duration-[650ms] ease-[cubic-bezier(.22,1,.36,1)]
           ${show ? "translate-x-0 translate-y-0 scale-100 opacity-100" : "-translate-x-8 translate-y-8 scale-95 opacity-0"}`}
       >
-        {/* Simple blue border (no animation, no shadow) */}
-        <div className="relative rounded-[20px] border border-[#38bdf8]/35">
-          <div className="relative overflow-hidden rounded-[19px] bg-[linear-gradient(160deg,#0d1b33_0%,#0a1426_55%,#081020_100%)] text-white">
-            {/* Blue glows */}
-            <span aria-hidden="true" className="pointer-events-none absolute -top-24 -right-20 size-56 rounded-full bg-[#1270ff]/35 blur-3xl" />
-            <span aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 size-48 rounded-full bg-[#38bdf8]/15 blur-3xl" />
+        {/* Square light-blue card */}
+        <div className="relative rounded-none border border-[#38bdf8]/50">
+          <div className="relative overflow-hidden rounded-none bg-[linear-gradient(160deg,#f3f9ff_0%,#e6f2ff_55%,#d9ecff_100%)] text-[#0b1b33]">
+            {/* Soft blue glows */}
+            <span aria-hidden="true" className="pointer-events-none absolute -top-24 -right-20 size-56 rounded-full bg-[#7dd3fc]/40 blur-3xl" />
+            <span aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 size-48 rounded-full bg-[#1270ff]/10 blur-3xl" />
             {/* Blueprint grid (BIM feel) */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-[0.07] [mask-image:linear-gradient(180deg,black,transparent_75%)]"
+              className="pointer-events-none absolute inset-0 opacity-[0.08] [mask-image:linear-gradient(180deg,black,transparent_75%)]"
               style={{
-                backgroundImage: "linear-gradient(#7cc4ff 1px,transparent 1px),linear-gradient(90deg,#7cc4ff 1px,transparent 1px)",
+                backgroundImage: "linear-gradient(#1270ff 1px,transparent 1px),linear-gradient(90deg,#1270ff 1px,transparent 1px)",
                 backgroundSize: "22px 22px",
               }}
             />
@@ -182,7 +181,7 @@ export default function CookieConsent() {
               {/* Header */}
               <div className="flex items-start gap-4">
                 <span
-                  className="relative grid size-12 shrink-0 place-items-center rounded-2xl p-[11px] text-white"
+                  className="relative grid size-12 shrink-0 place-items-center rounded-none p-[11px] text-white"
                   style={{ background: BLUE_GRAD }}
                 >
                   <span className="block size-full">
@@ -191,13 +190,13 @@ export default function CookieConsent() {
                 </span>
 
                 <div className="min-w-0 flex-1">
-                  <span className="mb-1.5 inline-flex items-center gap-1.5 rounded-full border border-[#38bdf8]/30 bg-[#38bdf8]/10 px-2 py-[3px] text-[10px] font-bold tracking-[0.12em] text-[#7dd3fc] uppercase">
-                    <span className="size-1.5 rounded-full bg-[#38bdf8]" />
+                  <span className="mb-1.5 inline-flex items-center gap-1.5 rounded-none border border-[#1270ff]/25 bg-[#38bdf8]/15 px-2 py-[3px] text-[10px] font-bold tracking-[0.12em] text-[#0b4fd6] uppercase">
+                    <span className="size-1.5 rounded-none bg-[#1270ff]" />
                     Cookies
                   </span>
                   <h2 id="cookie-title" className="text-[20px] leading-[1.15] font-bold tracking-[-0.03em]">
                     We value{" "}
-                    <span className="bg-[linear-gradient(90deg,#7dd3fc,#38bdf8,var(--color-brand,#1270ff))] bg-clip-text text-transparent">
+                    <span className="bg-[linear-gradient(90deg,#0ea5e9,var(--color-brand,#1270ff),#0b4fd6)] bg-clip-text text-transparent">
                       your privacy
                     </span>
                   </h2>
@@ -207,15 +206,15 @@ export default function CookieConsent() {
                   type="button"
                   onClick={rejectAll}
                   aria-label="Close and reject optional cookies"
-                  className="-mt-1 -mr-1 grid size-8 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 p-2 text-white/60 transition-all hover:rotate-90 hover:border-[#38bdf8]/50 hover:text-white"
+                  className="-mt-1 -mr-1 grid size-8 shrink-0 place-items-center rounded-none border border-[#1270ff]/20 bg-white/70 p-2 text-[#46607f] transition-all hover:rotate-90 hover:border-[#1270ff]/50 hover:text-[#1270ff]"
                 >
                   <CloseIco />
                 </button>
               </div>
 
-              <p className="mt-3.5 text-[14px] leading-[1.55] tracking-[-0.01em] text-[#b6c6dd]">
+              <p className="mt-3.5 text-[14px] leading-[1.55] tracking-[-0.01em] text-[#46607f]">
                 We use cookies to enhance your browsing experience, analyse site traffic and deliver relevant content. See our{" "}
-                <a href="/privacy-policy" className="font-semibold text-[#7dd3fc] underline decoration-[#38bdf8]/40 underline-offset-4 transition-colors hover:text-white hover:decoration-white">
+                <a href="/privacy-policy" className="font-semibold text-[#1270ff] underline decoration-[#1270ff]/40 underline-offset-4 transition-colors hover:text-[#0b4fd6] hover:decoration-[#0b4fd6]">
                   Privacy Policy
                 </a>
                 .
@@ -228,19 +227,19 @@ export default function CookieConsent() {
                     {rows.map((c) => (
                       <li
                         key={c.key}
-                        className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 transition-colors duration-300 ${
-                          c.checked ? "border-[#38bdf8]/30 bg-[#1270ff]/10" : "border-white/8 bg-white/[0.03]"
+                        className={`flex items-center gap-3 rounded-none border px-3 py-2.5 transition-colors duration-300 ${
+                          c.checked ? "border-[#38bdf8]/50 bg-white/80" : "border-[#1270ff]/12 bg-white/45"
                         }`}
                       >
-                        <span className={`grid size-8 shrink-0 place-items-center rounded-lg p-[7px] transition-colors ${c.checked ? "bg-[#1270ff]/25 text-[#7dd3fc]" : "bg-white/5 text-white/50"}`}>
+                        <span className={`grid size-8 shrink-0 place-items-center rounded-none p-[7px] transition-colors ${c.checked ? "bg-[#1270ff]/12 text-[#1270ff]" : "bg-[#1270ff]/5 text-[#8ea3c2]"}`}>
                           {c.icon}
                         </span>
                         <div className="min-w-0 flex-1">
-                          <p className="flex items-center gap-2 text-[14px] leading-[1.2] font-bold tracking-[-0.02em]">
+                          <p className="flex items-center gap-2 text-[14px] leading-[1.2] font-bold tracking-[-0.02em] text-[#0b1b33]">
                             {c.title}
-                            {c.badge && <span className="rounded-full bg-[#38bdf8]/15 px-1.5 py-[2px] text-[9px] font-bold tracking-[0.06em] text-[#7dd3fc] uppercase">{c.badge}</span>}
+                            {c.badge && <span className="rounded-none bg-[#38bdf8]/20 px-1.5 py-[2px] text-[9px] font-bold tracking-[0.06em] text-[#0b4fd6] uppercase">{c.badge}</span>}
                           </p>
-                          <p className="mt-0.5 text-[12px] leading-[1.35] text-[#8ea3c2]">{c.desc}</p>
+                          <p className="mt-0.5 text-[12px] leading-[1.35] text-[#5b7391]">{c.desc}</p>
                         </div>
                         <Toggle label={c.title} checked={c.checked} disabled={c.disabled} onChange={c.set} />
                       </li>
@@ -255,28 +254,28 @@ export default function CookieConsent() {
                   type="button"
                   onClick={custom ? saveChoice : acceptAll}
                   style={{ background: BLUE_GRAD }}
-                  className="group relative flex flex-[1.4] items-center justify-center gap-2 overflow-hidden rounded-full px-5 py-3 text-[14px] font-bold tracking-[-0.01em] text-white transition-all duration-300 hover:-translate-y-0.5"
+                  className="group relative flex flex-[1.4] items-center justify-center gap-2 overflow-hidden rounded-none px-5 py-3 text-[14px] font-bold tracking-[-0.01em] text-white transition-all duration-300 hover:-translate-y-0.5"
                 >
                   <span className="relative">{custom ? "Save preferences" : "Accept all"}</span>
-                  <span className="relative grid size-5 place-items-center rounded-full bg-white p-[4px] text-[#1270ff] transition-transform duration-300 group-hover:rotate-45">
+                  <span className="relative grid size-5 place-items-center rounded-none bg-white p-[4px] text-[#1270ff] transition-transform duration-300 group-hover:rotate-45">
                     <ArrowIco />
                   </span>
                 </button>
                 <button
                   type="button"
                   onClick={rejectAll}
-                  className="flex-1 rounded-full border border-white/15 bg-white/[0.04] px-4 py-3 text-[14px] font-bold tracking-[-0.01em] text-white transition-all duration-300 hover:border-[#38bdf8]/60 hover:bg-[#1270ff]/15"
+                  className="flex-1 rounded-none border border-[#1270ff]/25 bg-white px-4 py-3 text-[14px] font-bold tracking-[-0.01em] text-[#0b2a5c] transition-all duration-300 hover:border-[#1270ff]/60 hover:bg-[#e0efff]"
                 >
                   Reject
                 </button>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-white/8 pt-3.5">
+              <div className="mt-4 flex items-center justify-between border-t border-[#1270ff]/12 pt-3.5">
                 <button
                   type="button"
                   onClick={() => setCustom((v) => !v)}
                   aria-expanded={custom}
-                  className="group inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#7dd3fc] transition-colors hover:text-white"
+                  className="group inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1270ff] transition-colors hover:text-[#0b4fd6]"
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-[15px] transition-transform duration-500 group-hover:rotate-90">
                     <circle cx="12" cy="12" r="3" />
@@ -284,7 +283,7 @@ export default function CookieConsent() {
                   </svg>
                   {custom ? "Hide settings" : "Customize settings"}
                 </button>
-                <span className="text-[11px] font-medium tracking-[0.02em] text-white/35">Camellia Buildtech</span>
+                <span className="text-[11px] font-medium tracking-[0.02em] text-[#0b1b33]/40">Camellia Buildtech</span>
               </div>
             </div>
           </div>

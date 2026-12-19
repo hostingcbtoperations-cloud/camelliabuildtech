@@ -86,6 +86,7 @@ export default function Snowfall() {
       const n = Math.round(flakes.length * dense);
       for (let i = 0; i < n; i++) {
         const f = flakes[i];
+        if (!f) continue;
         // halki neeli parchhai -> safed flake light background pe bhi dikhe
         ctx.shadowColor = "rgba(40,80,130,0.35)";
         ctx.shadowBlur = f.kind === 0 ? 2 : 4;

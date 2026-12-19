@@ -120,7 +120,7 @@ export default function ChristmasLoader() {
 
   if (gone) return null;
 
-  const msg = [...STEPS].reverse().find(([at]) => pct >= at)?.[1] ?? STEPS[0][1];
+  const msg = [...STEPS].reverse().find(([at]) => pct >= at)?.[1] ?? "Lighting the fireplace…";
 
   return (
     <div

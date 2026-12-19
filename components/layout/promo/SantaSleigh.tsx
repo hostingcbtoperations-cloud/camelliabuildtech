@@ -81,7 +81,7 @@ function Sleigh({ svgRef }: { svgRef: Ref<SVGSVGElement> }) {
           [362, 72, 3],
           [376, 80, 2.4],
           [390, 74, 1.8],
-        ].map(([cx, cy, r], i) => (
+        ].map(([cx = 0, cy = 0, r = 0], i) => (
           <circle key={i} cx={cx} cy={cy} r={r * 2.2} fill="url(#sl-dust)" opacity={1 - i * 0.13} />
         ))}
         <path d="M305 80 Q350 66 400 76" stroke="#ffd166" strokeWidth="1.5" strokeDasharray="2 6" strokeLinecap="round" fill="none" opacity=".8" />
@@ -138,7 +138,8 @@ function Sleigh({ svgRef }: { svgRef: Ref<SVGSVGElement> }) {
 
 /* random number helpers */
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
-const pick = <T,>(arr: T[]) => arr[Math.floor(Math.random() * arr.length)];
+// array kabhi khaali nahi hota, isliye T hi lautata hai (noUncheckedIndexedAccess ke saath bhi)
+const pick = <T,>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)] as T;
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 /* Parachute pe girta gift (click -> offer) */
