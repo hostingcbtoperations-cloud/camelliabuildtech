@@ -2,7 +2,9 @@ import { CONTACT, footerColumns, footerStrips, legalLinks, socials } from "@/lib
 import { EMBLEM } from "@/lib/content/assets";
 import { ArrowUpRight, GoogleIcon, SocialIcon } from "@/components/ui/Icons";
 import CookieConsent, { CookieSettingsButton } from "./CookieConsent";
- 
+import { isPromoLive } from "@/lib/content/promo";
+import { FooterDrift, FooterGreeting, FooterSnow } from "./promo/FooterChristmas";
+
 /* Header/Hero jaisa font: Switzer */
 const footerFont = "font-['Switzer',HelveticaNeue-Light,'Helvetica_Neue_Light','Helvetica_Neue',Helvetica,Arial,sans-serif]";
 
@@ -108,14 +110,23 @@ const MailIco = () => (
 const ico = "mt-[3px] block size-[14px] shrink-0";
 
 export default function Footer() {
+  // Christmas offer chalu ho to footer me lights, barf aur greeting card
+  const xmas = isPromoLive();
+
   // bg #1A1A1A -> white text ka contrast 17.4 (Adeco jaisa)
   return (
-    <footer className={`${footerFont} streaks relative z-2 overflow-hidden border-t border-white/10 bg-[#1A1A1A] px-(--pad-x) pt-20 pb-10 text-white`}>
+    <footer
+      className={`${footerFont} streaks relative z-2 overflow-hidden bg-[#1A1A1A] px-(--pad-x) pt-20 text-white border-t border-white/10 ${xmas ? "pb-[200px] max-md:pb-[165px]" : "pb-10"}`}
+    >
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 w-full">
         <img src={footerStrips} alt="" className="block h-auto w-full opacity-95" />
       </div>
+      {xmas && <FooterSnow />}
 
       <div className="relative px-(--pad-x) pt-[98px] max-md:pt-16">
+        {/* Christmas greeting card (offer khatam hone pe apne aap hat jaata hai) */}
+        {xmas && <FooterGreeting />}
+
         <div className="grid grid-cols-[1fr_443px] max-lg:grid-cols-[1fr_360px] max-md:grid-cols-1">
           {/* ===== Left ===== */}
           <div className="flex flex-col pr-[57px] max-md:pr-0">
@@ -289,6 +300,9 @@ export default function Footer() {
           </ul>
         </div>
       </div>
+
+      {/* Christmas: footer ke neeche barf ka dher, snowman, tree, lantern */}
+      {xmas && <FooterDrift />}
 
       {/* Cookie consent popup (body me portal hota hai, bottom-left) */}
       <CookieConsent />

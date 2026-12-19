@@ -7,6 +7,9 @@ import { CONTACT, megaMenu, navLinks } from "@/lib/content/site";
 import { LOGO } from "@/lib/content/assets";
 import { cn, isDesktop } from "@/lib/utils";
 import { ArrowUpRight, ChevronDown } from "@/components/ui/Icons";
+import { PROMO, isPromoLive } from "@/lib/content/promo";
+import SantaHat from "./promo/SantaHat";
+import ChristmasBar from "./promo/ChristmasBar";
 
 /* Adeco wala font: Switzer (Fontshare se load hota hai, globals.css me @import dekho) */
 const headerFont = "font-['Switzer',HelveticaNeue-Light,'Helvetica_Neue_Light','Helvetica_Neue',Helvetica,Arial,sans-serif]";
@@ -121,6 +124,37 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
   const [stuck, setStuck] = useState(false); // scroll ke baad header fixed
   const [show, setShow] = useState(false); // fixed header dikh raha hai (upar scroll pe)
   const [ready, setReady] = useState(false); // fixed hone ke baad hi transition on (jump na ho)
+  const [festive, setFestive] = useState(false); // Christmas offer chalu -> logo pe Santa topi
+
+  const [barH, setBarH] = useState<number | null>(null); // Christmas bar ki asli height (header iske theek neeche)
+
+  useEffect(() => {
+    setFestive(PROMO.santaHat && isPromoLive());
+  }, []);
+
+  // Christmas bar ko khud naapo: bar jitni bhi oonchi ho, header bina gap ke chipke.
+  // Bar band / height badle / screen resize -> apne aap update.
+  useEffect(() => {
+    let ro: ResizeObserver | null = null;
+    const update = () => {
+      const bar = document.getElementById("promo-bar");
+      setBarH(bar ? bar.offsetTop + bar.offsetHeight : 0);
+      ro?.disconnect();
+      if (bar) {
+        ro = new ResizeObserver(() => setBarH(bar.offsetTop + bar.offsetHeight));
+        ro.observe(bar);
+      }
+    };
+    update();
+    const mo = new MutationObserver(update);
+    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["id"] });
+    window.addEventListener("resize", update);
+    return () => {
+      mo.disconnect();
+      ro?.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, []);
 
   // Smart sticky header:
   //  - Niche scroll  -> header upar chhup jata hai
@@ -216,16 +250,23 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
   };
 
   return (
+    <>
+      {/* Christmas offer bar: header ke theek upar (offer khatam hone pe apne aap hat jaati hai) */}
+      {isPromoLive() && <ChristmasBar />}
+
     <header
       id="header"
+      style={!stuck && barH !== null ? { top: barH } : undefined}
       className={cn(
         headerFont,
         // Upar koi gap nahi (top-0).
-        "inset-x-0 top-0 z-100 flex h-(--header-h) items-center justify-between bg-[#FDFCF9] pl-(--pad-x) max-md:pl-2",
-        // Page top pe: normal (absolute).
-        // Scroll ke baad: fixed -> niche scroll pe hide, upar scroll pe smooth show.
-        !stuck && "absolute shadow-[0_1px_0_rgba(15,23,42,0.06)]",
-        stuck && "fixed shadow-[0_8px_24px_rgba(0,10,30,0.08)]",
+        "inset-x-0 z-100 flex h-(--header-h) items-center justify-between bg-[#FDFCF9] pl-(--pad-x) max-md:pl-2",
+        // Page top pe: normal (absolute). Christmas offer bar ho to uske theek niche (barH, upar naapa).
+        // Bar band hote waqt (#promo-bar-closing) header smooth upar khisakta hai.
+        // Scroll ke baad: fixed top-0 -> niche scroll pe hide, upar scroll pe smooth show.
+        !stuck &&
+          "absolute top-0 shadow-[0_1px_0_rgba(15,23,42,0.06)] [html:has(#promo-bar)_&]:top-[var(--promo-h,48px)] [html:has(#promo-bar-closing)_&]:transition-[top] [html:has(#promo-bar-closing)_&]:duration-500",
+        stuck && "fixed top-0 shadow-[0_8px_24px_rgba(0,10,30,0.08)]",
         stuck && (visible ? "translate-y-0" : "-translate-y-full"),
         stuck && ready &&
           "transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
@@ -246,9 +287,13 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
           <span className={cn("h-0.5 w-5 bg-black transition duration-300", menuOpen && "-translate-y-[7px] -rotate-45")} />
         </button>
 
-        <Link href="/" className="flex shrink-0 items-center">
+        <Link href="/" className="relative flex shrink-0 items-center">
           {/* logo: BADA (pehle 44px, ab 56px; mobile 40px / 34px) */}
           <img src={LOGO} alt="Camellia Buildtech" className="block h-14 w-auto max-w-[270px] max-md:h-10 max-xs:h-[34px]" />
+          {/* Christmas: logo ke left-top kone pe topi (position yahan -top / left se adjust karo) */}
+          {festive && (
+            <SantaHat className="pointer-events-none absolute -top-2.5 -left-2 w-9 -rotate-[20deg] max-md:-top-2 max-md:w-7" />
+          )}
         </Link>
       </div>
 
@@ -258,7 +303,9 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
         className={cn(
           "md:min-w-0 md:shrink",
           "max-md:absolute max-md:inset-x-0 max-md:top-full max-md:overflow-hidden max-md:bg-[#FAF9F6] max-md:shadow-[0_14px_24px_rgba(0,0,0,0.1)] max-md:transition-[max-height] max-md:duration-400",
-          menuOpen ? "max-md:max-h-[calc(100dvh-var(--header-h))] max-md:overflow-y-auto" : "max-md:max-h-0",
+          menuOpen
+            ? "max-md:max-h-[calc(100dvh-var(--header-h))] max-md:overflow-y-auto max-md:[html:has(#promo-bar)_&]:max-h-[calc(100dvh-var(--header-h)-var(--promo-h,48px))]"
+            : "max-md:max-h-0",
         )}
       >
         <ul className="flex flex-nowrap items-center gap-10 max-xl:gap-7 max-lg:gap-5 max-md:flex-col max-md:items-stretch max-md:gap-0 max-md:bg-[#FAF9F6] max-md:px-6 max-md:pt-2 max-md:pb-6">
@@ -586,5 +633,6 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
         </Link>
       </div>
     </header>
+    </>
   );
 }
