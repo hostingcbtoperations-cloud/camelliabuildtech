@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { cn } from "@/lib/utils";
 import CountryCodeSelect from "../shared/CountryCodeSelect";
+import { Button } from "@/components/ui/Button";
  
 /* -------------------------------------------------------------------------- */
 /*  Contact form → POST /api/leads (source: "contact")                         */
@@ -15,7 +16,7 @@ import CountryCodeSelect from "../shared/CountryCodeSelect";
 /*   • fields: label hi placeholder hai — 20px / bold / #000                  */
 /*     input: transparent, sirf neeche 1px black line, padding 10px 0,        */
 /*     har field ke neeche 30px gap                                           */
-/*   • Submit: outline button (black border), hover pe upar se neeche fill    */
+/*   • Submit: global <Button variant="outline-clear"> (black outline)       */
 /* -------------------------------------------------------------------------- */
 
 type Status = { state: "idle" } | { state: "sending" } | { state: "sent" } | { state: "error"; message: string };
@@ -41,105 +42,11 @@ const field = cn(
   "focus:border-brand",
 );
 
-/* Adeco notch pattern: top-right kone me 2x2 white triangles */
+/* Logo watermark: box ke RIGHT-TOP kone me absolute (content ke peeche) */
 function NotchPattern({ className }: { className?: string }) {
-  const cell = "M50 0H100V50Z M0 50V100H50Z";
   return (
-    <svg viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true" className={className}>
-      {[
-        [0, 0],
-        [100, 0],
-        [0, 100],
-        [100, 100],
-      ].map(([x, y]) => (
-        <path key={`${x}-${y}`} d={cell} transform={`translate(${x} ${y})`} fill="#fff" />
-      ))}
-    </svg>
-  );
-}
-
-/* Submit button: Adeco outline (black) — hover pe text side black fill (upar se neeche),
-   arrow box brand fill (left se right), arrow right-upar nikal ke naya aata hai */
-const ease = "duration-300 ease-[ease] motion-reduce:transition-none";
-const fillEase = "before:duration-300 before:ease-[ease] motion-reduce:before:transition-none";
-
-function SubmitButton({ sending }: { sending: boolean }) {
-  return (
-    <button
-      type="submit"
-      disabled={sending}
-      className={cn(
-        formFont,
-        "group/btn relative isolate mt-[10px] inline-flex items-stretch overflow-hidden border border-[#000000] bg-transparent",
-        "text-[16px] leading-[1.5] font-semibold tracking-[-0.02em] text-[#000000] capitalize transition-all",
-        "hover:text-white focus-visible:text-white focus-visible:outline-none disabled:cursor-wait disabled:opacity-70",
-        ease,
-      )}
-    >
-      {/* text side: black fill upar se neeche */}
-      <span
-        className={cn(
-          "relative isolate flex items-center overflow-hidden px-[30px] py-[15px]",
-          "before:absolute before:inset-0 before:-z-1 before:-translate-y-full before:bg-[#000000] before:transition-transform before:content-['']",
-          fillEase,
-          "group-hover/btn:before:translate-y-0 group-focus-visible/btn:before:translate-y-0",
-        )}
-      >
-        {sending ? "Sending…" : "Submit"}
-      </span>
-
-      {/* arrow box: brand fill left se right */}
-      <span
-        className={cn(
-          "relative grid w-[74px] shrink-0 place-items-center overflow-hidden border-l border-[#000000] transition-all",
-          "before:absolute before:inset-0 before:-translate-x-full before:bg-brand before:transition-transform before:content-['']",
-          fillEase,
-          "group-hover/btn:border-brand group-hover/btn:before:translate-x-0 group-focus-visible/btn:before:translate-x-0",
-          ease,
-        )}
-      >
-        <span className="relative z-1 grid size-5 place-items-center overflow-hidden">
-          {sending ? (
-            <span className="size-4 animate-spin rounded-full border-2 border-current/40 border-t-current" />
-          ) : (
-            <>
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                aria-hidden="true"
-                className={cn(
-                  "transition-transform group-hover/btn:translate-x-[150%] group-hover/btn:-translate-y-[150%]",
-                  ease,
-                )}
-              >
-                <path d="M7 17 17 7M8 7h9v9" />
-              </svg>
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                aria-hidden="true"
-                className={cn(
-                  "absolute -translate-x-[150%] translate-y-[150%] transition-transform group-hover/btn:translate-x-0 group-hover/btn:translate-y-0",
-                  ease,
-                )}
-              >
-                <path d="M7 17 17 7M8 7h9v9" />
-              </svg>
-            </>
-          )}
-        </span>
-      </span>
-    </button>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src="/Favicon-White.png" alt="" aria-hidden="true" className={className} />
   );
 }
 
@@ -182,11 +89,11 @@ export default function ContactForm() {
 
   return (
     <div className={cn(formFont, "relative w-full overflow-hidden bg-[#D2DEE4] p-[60px] max-md:p-6")}>
-      {/* top-right white triangle pattern (Adeco jaisa) */}
-      <NotchPattern className="pointer-events-none absolute top-0 right-0 size-[clamp(120px,10vw,195px)]" />
+      {/* Logo watermark: right-top kone me, form ke peeche */}
+      <NotchPattern className="pointer-events-none absolute top-[10px] right-0 z-0 size-[clamp(140px,14vw,240px)] object-contain opacity-60 select-none" />
 
       {status.state === "sent" ? (
-        <div className="relative flex min-h-[420px] flex-col items-center justify-center text-center" role="status">
+        <div className="relative z-1 flex min-h-[420px] flex-col items-center justify-center text-center" role="status">
           <span className="grid size-16 place-items-center rounded-full bg-brand text-white">
             <svg
               width="28"
@@ -217,7 +124,7 @@ export default function ContactForm() {
           </button>
         </div>
       ) : (
-        <form onSubmit={onSubmit} noValidate={false} className="relative">
+        <form onSubmit={onSubmit} noValidate={false} className="relative z-1">
           {/* Title: 35.84px / line-height 1 / #000 (2 line, Adeco jaisa) */}
           <h3 className="max-w-[230px] text-[35.84px] leading-[1] font-bold tracking-[-0.05em] text-[#000000] max-md:text-[28px]">
             Send us a message
@@ -307,7 +214,21 @@ export default function ContactForm() {
             </p>
           )}
 
-          <SubmitButton sending={status.state === "sending"} />
+          {/* Global Button: black outline, transparent bg (#D2DEE4 box ke upar) */}
+          <Button
+            type="submit"
+            variant="outline-clear"
+            disabled={status.state === "sending"}
+            aria-busy={status.state === "sending"}
+            className="mt-[10px]"
+            icon={
+              status.state === "sending" ? (
+                <span className="block size-4 animate-spin rounded-full border-2 border-current/40 border-t-current" />
+              ) : undefined
+            }
+          >
+            {status.state === "sending" ? "Sending…" : "Submit"}
+          </Button>
 
           <p className="mt-4 text-[14px] leading-[1.5] text-[#454545]">
             We never share your details. By sending, you agree to be contacted about your enquiry.

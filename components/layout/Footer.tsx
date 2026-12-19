@@ -1,7 +1,8 @@
 import { CONTACT, footerColumns, footerStrips, legalLinks, socials } from "@/lib/content/site";
 import { EMBLEM } from "@/lib/content/assets";
 import { ArrowUpRight, GoogleIcon, SocialIcon } from "@/components/ui/Icons";
-
+import CookieConsent, { CookieSettingsButton } from "./CookieConsent";
+ 
 /* Header/Hero jaisa font: Switzer */
 const footerFont = "font-['Switzer',HelveticaNeue-Light,'Helvetica_Neue_Light','Helvetica_Neue',Helvetica,Arial,sans-serif]";
 
@@ -281,9 +282,16 @@ export default function Footer() {
                 </a>
               </li>
             ))}
+            {/* Cookie popup dobara kholne ke liye */}
+            <li>
+              <CookieSettingsButton className="cursor-pointer text-[16px] leading-[1.5] font-normal tracking-[-0.02em] text-[#8D8D8D] transition-colors hover:text-white" />
+            </li>
           </ul>
         </div>
       </div>
+
+      {/* Cookie consent popup (body me portal hota hai, bottom-left) */}
+      <CookieConsent />
     </footer>
   );
 }
