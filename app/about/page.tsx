@@ -7,6 +7,7 @@ import AboutTestimonial from "@/components/about/sections/AboutTestimonial";
 import { buildMetadata } from "@/lib/seo"; // ★ SEO
 import SeoJsonLd from "@/components/seo/SeoJsonLd"; // ★ SEO
 
+
 const PATH = "/about"; // ★ SEO
 
 // ★ SEO — admin se edit hoga; admin me khaali ho to ye default use hoga

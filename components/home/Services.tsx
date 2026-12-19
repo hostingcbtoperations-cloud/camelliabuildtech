@@ -206,7 +206,7 @@ export default function Services() {
 
                     {/* Learn More: hamesha dikhta hai (Adeco jaisa) — outline Button component */}
                     <Button href={s.href} variant="outline-light">
-                      Learn More
+                      Explore More
                     </Button>
                   </div>
                 </div>
@@ -226,7 +226,7 @@ export default function Services() {
             variant="outline-light"
             className="mt-[clamp(22px,2.6vw,44px)] max-xs:flex max-xs:w-full max-xs:justify-between"
           >
-            Discover Our Services
+            Explore Our Services
           </Button>
         </div>
       </div>
