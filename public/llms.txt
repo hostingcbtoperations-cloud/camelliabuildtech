@@ -1,0 +1,24 @@
+# Camellia Buildtech
+
+> Camellia Buildtech provides BIM modeling, CAD drafting,
+> Scan to BIM, and architectural rendering services.
+
+## Website
+
+- [Homepage](https://www.camelliabuildtech.com/)
+- [About Us](https://www.camelliabuildtech.com/about)
+- [Blogs](https://www.camelliabuildtech.com/blog)
+
+## Services
+
+- BIM Modeling Services
+- Architectural BIM Services
+- Structural BIM Services
+- MEP BIM Services
+- Scan to BIM Services
+- CAD Drafting Services
+- 3D Rendering Services
+
+## Sitemap
+
+- [XML Sitemap](https://www.camelliabuildtech.com/sitemap.xml)
