@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { MiniTree } from "./ChristmasTree";
 import { play } from "./fx";
 import { ArrowIcon, GiftIcon } from "./icons";
-import { WalkingSanta } from "./SantaSleigh";
+import { WalkingSanta } from "./SantaFlight";
 
 /* ========================================================================== */
 /*  Footer ki Christmas sajawat (Footer.tsx me use hoti hai)                  */

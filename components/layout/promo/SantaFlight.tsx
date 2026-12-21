@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type Ref } from "react";
-import { isPromoLive, openPromo } from "@/lib/content/promo";
+import { PROMO, isPromoLive, openPromo } from "@/lib/content/promo";
 import { play, reducedMotion } from "./fx";
 
 /* ========================================================================== */
 /*  1) SantaSleigh  : Santa sleigh + reindeer RANDOM aate hain: kabhi left,   */
-/*                    kabhi right se; lehar / gota / chadhaai wali udaan;     */
+/*                    kabhi right se; lehar / gota / chadhaai wali udaan       */
+/*                    (sirf halka jhukav, koi 360 chakkar nahi);              */
 /*                    random oonchai, speed aur time. Udte hue parachute pe   */
 /*                    gift giraate hain: gift ya Santa pakdo -> offer popup.  */
 /*  2) WalkingSanta : footer ki barf pe Santa random taraf se chalta aata hai,*/
@@ -197,6 +198,8 @@ export default function SantaSleigh() {
   const [say, setSay] = useState("Ho ho ho! Catch me 🎁");
 
   useEffect(() => {
+    // Browser console (F12) me ye line dikhe to naya code chal raha hai
+    console.info("[SantaFlight] v19 · no 360 loop");
     if (isPromoLive() && !reducedMotion()) setOn(true);
   }, []);
 
@@ -251,9 +254,7 @@ export default function SantaSleigh() {
       const freq = rand(1.5, 3.5);
       const dur = rand(9000, 15000);
       const scale = rand(0.8, 1.1);
-      const loop = Math.random() < 0.4; // kabhi-kabhi hawa me pura chakkar
-      const R = rand(55, 80);
-      const dir = ltr ? 1 : -1;
+      const dir = ltr ? 1 : -1; // chingariyon ki disha ke liye
 
       const yAt = (t: number) => {
         if (path === "swoop") return top + 20 + Math.sin(t * Math.PI) * (bottom - top - 40); // neeche gota, phir upar
@@ -267,22 +268,15 @@ export default function SantaSleigh() {
         const x = ltr ? -sw - 40 + t * (W + sw + 80) : W + 40 - t * (W + sw + 80);
         const y = Math.min(Math.max(yAt(t), top), H - 160);
         const dy = yAt(Math.min(1, t + 0.01)) - yAt(t);
-        let tilt = Math.max(-14, Math.min(14, (dy / 3) * (ltr ? 1 : -1)));
-        let lx = 0;
-        let ly = 0;
-        if (loop && t > 0.42 && t < 0.6) {
-          const th = ((t - 0.42) / 0.18) * Math.PI * 2;
-          lx = -dir * R * Math.sin(th);
-          ly = -R * (1 - Math.cos(th));
-          tilt += -dir * ((th * 180) / Math.PI);
-        }
+        // sirf halka jhukav (upar jaate waqt naak upar), max ±14deg. Koi 360 chakkar nahi.
+        const tilt = Math.max(-14, Math.min(14, (dy / 3) * (ltr ? 1 : -1)));
         frames.push({
-          transform: `translate(${(x + lx).toFixed(1)}px,${(y + ly).toFixed(1)}px) rotate(${tilt.toFixed(2)}deg) scale(${scale.toFixed(2)})`,
+          transform: `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${tilt.toFixed(2)}deg) scale(${scale.toFixed(2)})`,
         });
       }
 
       if (flip.current) flip.current.style.transform = ltr ? "scaleX(-1)" : "none";
-      setSay(loop ? "Watch this! Wheee! 🎢" : pick(["Ho ho ho! Catch me 🎁", "Catch a falling gift! 🎁", "20% off is flying by! ✨", "Merry Christmas! 🎄"]));
+      setSay(pick(["Ho ho ho! Catch me 🎁", "Catch a falling gift! 🎁", `${PROMO.offer.badge} off is flying by! ✨`, "Merry Christmas! 🎄"]));
 
       current = play(el, frames, { duration: dur, easing: "linear", fill: "both" });
       if (!current) return;
@@ -416,7 +410,7 @@ function SantaWalker({ svgRef }: { svgRef: Ref<SVGSVGElement> }) {
   );
 }
 
-const MESSAGES = ["Ho ho ho! 🎅", "Merry Christmas! 🎄", "20% off inside! 🎁", "Got a project? Let's talk! ✨", "Happy New Year! 🎉"];
+const MESSAGES = ["Ho ho ho! 🎅", "Merry Christmas! 🎄", `${PROMO.offer.badge} off inside! 🎁`, "Got a project? Let's talk! ✨", "Happy New Year! 🎉"];
 
 export function WalkingSanta() {
   const wrap = useRef<HTMLDivElement>(null);

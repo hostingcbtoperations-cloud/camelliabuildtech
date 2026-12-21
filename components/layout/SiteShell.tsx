@@ -4,7 +4,7 @@ import Footer from "./Footer";
 import ScrollTop from "./ScrollTop";
 import ChristmasGift from "./promo/ChristmasGift";
 import Snowfall from "./promo/Snowfall";
-import SantaSleigh from "./promo/SantaSleigh";
+import SantaSleigh from "./promo/SantaFlight"; // naya file naam (purani SantaSleigh.tsx delete karo)
 import ChristmasLoader from "./promo/ChristmasLoader";
 import { getServiceSlugMap } from "@/lib/content/service-redirects";
 import { PROMO, isPromoLive } from "@/lib/content/promo";
