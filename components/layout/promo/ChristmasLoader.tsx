@@ -15,9 +15,17 @@ import { EASE, play, reducedMotion } from "./fx";
 /*     upar uthta hai aur site dikhti hai                                      */
 /*  Kam se kam ~2.2 sec dikhta hai, zyada se zyada 5 sec (slow net pe bhi).    */
 /*  JavaScript band ho to bilkul nahi dikhta (noscript).                       */
+/*  SIRF PEHLI BAAR: ek baar dikhne ke baad browser yaad rakhta hai            */
+/*  (localStorage). Reload / dobara aane pe loader ek pal bhi nahi dikhta.     */
+/*  Naya offer (PROMO.id badla) -> sabko ek baar phir dikhega.                 */
 /* ========================================================================== */
 
 const MIN_MS = 2200;
+const SEEN_KEY = `${PROMO.id}:intro-seen`;
+
+/* Page render hote hi (React se pehle) chalta hai: pehle dekh chuka -> loader turant chhupao,
+   taaki dobara aane wale ko ek pal ke liye bhi na dikhe. */
+const HIDE_IF_SEEN = `try{if(localStorage.getItem(${JSON.stringify(SEEN_KEY)})){var l=document.getElementById("xmas-loader");if(l)l.style.display="none"}}catch(e){}`;
 const MAX_MS = 5000;
 
 const STEPS: [number, string][] = [
@@ -39,10 +47,20 @@ export default function ChristmasLoader() {
   const inner = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!isPromoLive()) {
+    let seen = false;
+    try {
+      seen = localStorage.getItem(SEEN_KEY) === "1";
+    } catch {
+      /* storage band ho to har baar dikhega */
+    }
+    if (!isPromoLive() || seen) {
       setGone(true);
       return;
     }
+    // ek baar dikh gaya -> yaad rakho (beech me band kare tab bhi dobara na aaye)
+    try {
+      localStorage.setItem(SEEN_KEY, "1");
+    } catch {}
     const reduce = reducedMotion();
     const t0 = performance.now();
     const min = reduce ? 600 : MIN_MS;
@@ -130,7 +148,10 @@ export default function ChristmasLoader() {
       aria-live="polite"
       aria-label={`Loading ${pct}%`}
       className="fixed inset-0 z-[300] text-slate-900"
+      suppressHydrationWarning
     >
+      {/* dobara aane wale ke liye turant chhupao (React load hone se pehle) */}
+      <script dangerouslySetInnerHTML={{ __html: HIDE_IF_SEEN }} />
       {/* JavaScript band ho to loader na dikhe */}
       <noscript dangerouslySetInnerHTML={{ __html: "<style>#xmas-loader{display:none!important}</style>" }} />
 
