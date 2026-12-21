@@ -28,6 +28,7 @@ function RedirectFields({ value, onChange }: { value: Draft; onChange: (d: Draft
   const dst = normalizeDestination(value.destination);
   const problem = value.source && value.destination ? validateRedirect(src, dst) : null;
 
+  
   return (
     <div className="space-y-3">
       <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr]">
