@@ -14,6 +14,7 @@ import { buildServiceSchema } from "@/lib/seo-schema"; // ★ SEO
 import SeoJsonLd from "@/components/seo/SeoJsonLd"; // ★ SEO
 
 
+
 // placeholder banner — jin services ka content abhi nahi bana
 const HERO = "https://picsum.photos/seed/camellia-services-hero/1920/750";
 
