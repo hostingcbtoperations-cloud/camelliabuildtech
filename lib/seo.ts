@@ -24,12 +24,18 @@ import {
 /*    admin SEO keywords are added to <meta name="keywords"> automatically    */
 /*    const data = await withImageAlts(service, path)  ← admin alt texts      */
 /*                                                                            */
-/*  Everything is cached and refreshed instantly when you save in the admin.  */
+/*  Public SEO is cached; emergency freeze requires a new deployment.  */
 /* -------------------------------------------------------------------------- */
 
 const BLOG_TABLE = "blogs_v2";
 const API_TIMEOUT = 8000;
-const CACHE_TIME = 3600;
+// No scheduled data-cache revalidation; isolate cache entries per deployment.
+const CACHE_TIME = false as const;
+const CACHE_VERSION =
+  process.env.VERCEL_DEPLOYMENT_ID ||
+  process.env.VERCEL_URL ||
+  process.env.PUBLIC_CACHE_VERSION ||
+  "local";
 
 export const SEO_TAGS = {
   pages: "seo-pages",
@@ -40,6 +46,9 @@ export const SEO_TAGS = {
 
 /** Next.js 15 — call only from admin mutations / Server Actions. */
 export function bustSeoCache(tag: (typeof SEO_TAGS)[keyof typeof SEO_TAGS], path?: string) {
+  // Emergency freeze: database saves still run, but public pages update on deploy.
+  if (process.env.DISABLE_PUBLIC_REVALIDATION === "true") return;
+
   revalidateTag(tag);
   if (path) revalidatePath(path);
 }
@@ -81,7 +90,7 @@ const loadPages = unstable_cache(
     }
     return map;
   },
-  ["seo-pages-v2"],
+  ["seo-pages-v2", CACHE_VERSION],
   { tags: [SEO_TAGS.pages], revalidate: CACHE_TIME },
 );
 
@@ -98,7 +107,7 @@ const loadAlts = unstable_cache(
     }
     return map;
   },
-  ["seo-alts-v2"],
+  ["seo-alts-v2", CACHE_VERSION],
   { tags: [SEO_TAGS.alts], revalidate: CACHE_TIME },
 );
 
@@ -108,7 +117,7 @@ const loadSettings = unstable_cache(
     if (error) throw new Error(error.message);
     return Object.fromEntries(((data ?? []) as { key: string; value: string | null }[]).map((r) => [r.key, r.value ?? ""]));
   },
-  ["seo-settings-v2"],
+  ["seo-settings-v2", CACHE_VERSION],
   { tags: [SEO_TAGS.settings], revalidate: CACHE_TIME },
 );
 
@@ -159,7 +168,7 @@ const loadKeywords = unstable_cache(
     }
     return map;
   },
-  ["seo-keywords-blogs-v2"],
+  ["seo-keywords-blogs-v2", CACHE_VERSION],
   { tags: [SEO_TAGS.keywords, "blogs"], revalidate: CACHE_TIME },
 );
 
@@ -239,7 +248,7 @@ type Fallback = { title: string; description: string; image?: string | null; lab
 const done = new Set<string>();
 
 /**
- * IMPORTANT: this reads the row FRESH from the DB (not from the 1-hour cache).
+ * IMPORTANT: this reads the row FRESH from the DB (not from the cached SEO map).
  * Before, a stale cache said "row missing" → it tried an INSERT (ignored / duplicate)
  * instead of an UPDATE, so changed defaults never reached the admin.
  */
