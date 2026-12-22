@@ -226,7 +226,7 @@ export default function AnalyticsView() {
   useEffect(() => {
     setLoading(true);
     void load();
-    const t = setInterval(load, 60_000); // auto refresh every minute
+    const t = setInterval(load, 300_000); // auto refresh every minute
     return () => clearInterval(t);
   }, [load]);
 

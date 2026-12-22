@@ -10,7 +10,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 ========================================================== */
 
 const BLOG_TABLE = "blogs_v2";
-const CACHE_TIME = 3600;
+const CACHE_TIME = false as const;
 const CACHE_TAG = "blogs";
 const API_TIMEOUT = 8000;
 const PAGE_SIZE = 500;

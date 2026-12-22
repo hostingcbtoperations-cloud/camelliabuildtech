@@ -39,7 +39,7 @@ const loadPublished = unstable_cache(
     return Object.fromEntries((data ?? []).map((r) => [(r as ServiceRow).slug, r as ServiceRow]));
   },
   ["services-published-v1"],
-  { tags: [SERVICES_TAG], revalidate: 3600 },
+  { tags: [SERVICES_TAG], revalidate: false },
 );
 
 /** slugs that exist in the DB but are NOT published (archived / draft) — needs the service key */
@@ -51,7 +51,7 @@ const loadHidden = unstable_cache(
     return (data ?? []).map((r) => (r as { slug: string }).slug);
   },
   ["services-hidden-v1"],
-  { tags: [SERVICES_TAG], revalidate: 3600 },
+  { tags: [SERVICES_TAG], revalidate: false },
 );
 
 async function safe<T>(fn: () => Promise<T>, fallback: T): Promise<T> {

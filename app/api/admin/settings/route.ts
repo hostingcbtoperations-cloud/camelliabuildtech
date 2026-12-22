@@ -29,7 +29,32 @@ export async function PUT(req: Request) {
     .map(([key, value]) => ({ key, value: (value as string).trim() || null }));
   if (rows.length === 0) return jsonError("Nothing to save");
 
-  const { error } = await supabaseAdmin().from("site_settings").upsert(rows, { onConflict: "key" });
+  const db = supabaseAdmin();
+
+  const { data: currentData, error: readError } = await db
+    .from("site_settings")
+    .select("key,value")
+    .in("key", rows.map((row) => row.key));
+
+  if (readError) return dbError(readError);
+
+  const currentValues = new Map(
+    ((currentData ?? []) as { key: string; value: string | null }[])
+      .map((row) => [row.key, row.value] as const)
+  );
+
+  const changedRows = rows.filter(
+    (row) => !currentValues.has(row.key) ||
+      currentValues.get(row.key) !== row.value
+  );
+
+  if (changedRows.length === 0) {
+    return NextResponse.json({ ok: true });
+  }
+
+  const { error } = await db
+    .from("site_settings")
+    .upsert(changedRows, { onConflict: "key" });
   if (error) return dbError(error);
 
   bustSeoCache(SEO_TAGS.settings);

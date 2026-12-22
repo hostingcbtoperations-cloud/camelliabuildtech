@@ -42,7 +42,7 @@ const loadVaa = unstable_cache(
     return mergeVaaContent(parse(row?.value));
   },
   ["page-content-vaa-v1"],
-  { tags: [VAA_CACHE_TAG], revalidate: 3600 },
+  { tags: [VAA_CACHE_TAG], revalidate: false },
 );
 
 /** Public page: saved content merged over the defaults. DB down → defaults (page never breaks). */

@@ -16,5 +16,5 @@ export const getServiceSlugMap = unstable_cache(
     return map;
   },
   ["service-slug-map"],
-  { tags: ["services"], revalidate: 300 },
+  { tags: ["services"], revalidate: 86400 },
 );

@@ -7,7 +7,7 @@ import { DEFAULT_ROBOTS_TXT } from "@/lib/seo-shared";
 /*  If you have app/robots.ts or public/robots.txt, delete it (they conflict). */
 /* -------------------------------------------------------------------------- */
 
-export const revalidate = 3600;
+export const revalidate = false;
 
 export async function GET() {
   const [settings, base] = await Promise.all([getSiteSettings(), getSiteUrl()]);

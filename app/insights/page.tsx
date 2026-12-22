@@ -10,7 +10,7 @@ import SeoJsonLd from "@/components/seo/SeoJsonLd"; // ★ SEO
 
 /* ================= CACHE ================= */
 
-export const revalidate = 3600;
+export const revalidate = false;
 
 /* ================= SEO ================= */
 
