@@ -13,7 +13,7 @@ import {
   type SVGProps,
 } from "react";
 import { cn } from "@/lib/utils";
-import { canAccess, ROLE_HOME, ROLE_LABEL, type AdminRole } from "@/lib/admin/roles";
+import { canAccess, homeOf, ROLE_LABEL, type Access } from "@/lib/admin/roles";
 import AdminLayer from "./AdminLayer";
 import { Avatar, brandSurface } from "./ui";
 import {
@@ -96,12 +96,12 @@ const isActivePath = (path: string, href: string) =>
 
 export default function AdminShell({
   email,
-  role,
+  access,
   newLeads,
   children,
 }: {
   email: string;
-  role: AdminRole;
+  access: Access;
   newLeads: number;
   children: ReactNode;
 }) {
@@ -114,7 +114,7 @@ export default function AdminShell({
   const [loggingOut, setLoggingOut] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const home = ROLE_HOME[role];
+  const home = homeOf(access) ?? "/admin";
   const name = email.split("@")[0] || "Admin";
   const title =
     TITLES[path] ??
@@ -205,9 +205,9 @@ export default function AdminShell({
       },
     ]
       // show only what this role can open
-      .map((g) => ({ ...g, items: g.items.filter((it) => canAccess(role, it.href)) }))
+      .map((g) => ({ ...g, items: g.items.filter((it) => canAccess(access, it.href)) }))
       .filter((g) => g.items.length > 0),
-    [newLeads, role],
+    [newLeads, access],
   );
 
   // bottom navigation on phones
@@ -217,7 +217,7 @@ export default function AdminShell({
     { href: "/admin/posts/new", label: "Write", icon: IconPlus },
     { href: "/admin/seo", label: "SEO", icon: IconGlobe },
     { href: "/admin/leads", label: "Leads", icon: IconInbox, badge: newLeads },
-  ].filter((it) => canAccess(role, it.href));
+  ].filter((it) => canAccess(access, it.href));
 
   /* remember collapsed state */
   useEffect(() => {
@@ -404,7 +404,7 @@ export default function AdminShell({
           {!mini && (
             <div className="min-w-0 flex-1 leading-tight">
               <p className="truncate text-sm font-semibold capitalize">{name}</p>
-              <p className="truncate text-xs text-white/50" title={email}>{ROLE_LABEL[role]}</p>
+              <p className="truncate text-xs text-white/50" title={email}>{ROLE_LABEL[access.role]}</p>
             </div>
           )}
           <button
@@ -513,15 +513,17 @@ export default function AdminShell({
           </button>
 
           {/* quick create */}
-          <Link
-            href="/admin/posts/new"
-            className="hidden h-10 shrink-0 items-center gap-2 rounded-xl bg-accent px-3.5 text-sm font-semibold text-white shadow-[0_8px_20px_-8px] shadow-accent/60 transition hover:brightness-110 sm:inline-flex"
-          >
-            <IconPlus width={16} height={16} /> <span className="hidden lg:inline">New post</span>
-          </Link>
+          {canAccess(access, "/admin/posts/new") && (
+            <Link
+              href="/admin/posts/new"
+              className="hidden h-10 shrink-0 items-center gap-2 rounded-xl bg-accent px-3.5 text-sm font-semibold text-white shadow-[0_8px_20px_-8px] shadow-accent/60 transition hover:brightness-110 sm:inline-flex"
+            >
+              <IconPlus width={16} height={16} /> <span className="hidden lg:inline">New post</span>
+            </Link>
+          )}
 
           {/* notifications */}
-          {canAccess(role, "/admin/leads") && (
+          {canAccess(access, "/admin/leads") && (
             <Link
               href="/admin/leads"
               aria-label={`${newLeads} new leads`}
@@ -559,7 +561,7 @@ export default function AdminShell({
                 <div className="min-w-0 leading-tight">
                   <p className="truncate text-sm font-semibold capitalize">{name}</p>
                   <p className="truncate text-xs text-slate-500">{email}</p>
-                  <p className="mt-0.5 truncate text-xs text-slate-500">{ROLE_LABEL[role]}</p>
+                  <p className="mt-0.5 truncate text-xs text-slate-500">{ROLE_LABEL[access.role]}</p>
                 </div>
               </div>
               <div className="p-1.5">
@@ -571,12 +573,14 @@ export default function AdminShell({
                 >
                   <IconExternal width={16} height={16} /> View website
                 </a>
-                <Link
-                  href="/admin/seo/settings"
-                  className="flex h-10 items-center gap-3 rounded-lg px-3 text-sm text-slate-700 transition hover:bg-slate-50"
-                >
-                  <IconCode width={16} height={16} /> Site settings
-                </Link>
+                {canAccess(access, "/admin/seo/settings") && (
+                  <Link
+                    href="/admin/seo/settings"
+                    className="flex h-10 items-center gap-3 rounded-lg px-3 text-sm text-slate-700 transition hover:bg-slate-50"
+                  >
+                    <IconCode width={16} height={16} /> Site settings
+                  </Link>
+                )}
                 <button
                   type="button"
                   onClick={logout}

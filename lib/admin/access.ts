@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { getAdminUser } from "@/lib/auth";
-import { ROLE_HOME, roleOf } from "./roles";
+import { accessOf, homeOf, roleOf } from "./roles";
 
 /** For API routes: the master user, or null. */
 export async function getMaster() {
@@ -11,8 +11,8 @@ export async function getMaster() {
 /** For pages: sends everyone except the master away. */
 export async function requireMasterPage() {
   const user = await getAdminUser();
-  const role = roleOf(user);
-  if (!user || !role) redirect("/admin/login");
-  if (role !== "master") redirect(ROLE_HOME[role]);
+  const access = accessOf(user);
+  if (!user || !access) redirect("/admin/login");
+  if (access.role !== "master") redirect(homeOf(access) ?? "/admin/login");
   return user;
 }

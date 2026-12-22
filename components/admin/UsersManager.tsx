@@ -1,13 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { ROLE_LABEL, type AdminRole } from "@/lib/admin/roles";
+import { DEFAULT_SECTIONS, ROLE_LABEL, SECTIONS, type AdminRole, type SectionKey } from "@/lib/admin/roles";
 
 type Member = {
   id: string;
   email: string;
   name: string;
   role: AdminRole;
+  access: SectionKey[];
   active: boolean;
   last_sign_in_at: string | null;
 };
@@ -30,12 +31,38 @@ async function call(method: string, body?: unknown) {
   return json;
 }
 
+/** Tick boxes for the sections a user can open. */
+function AccessBoxes({ value, onChange }: { value: SectionKey[]; onChange: (v: SectionKey[]) => void }) {
+  return (
+    <fieldset>
+      <legend className="mb-2 text-sm font-medium">What can this user open?</legend>
+      <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+        {SECTIONS.map((s) => (
+          <label key={s.key} className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm">
+            <input
+              type="checkbox"
+              className="size-4 shrink-0 accent-accent"
+              checked={value.includes(s.key)}
+              onChange={(e) => onChange(e.target.checked ? [...value, s.key] : value.filter((k) => k !== s.key))}
+            />
+            {s.label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
 export default function UsersManager({ meId }: { meId: string }) {
   const [users, setUsers] = useState<Member[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [resetId, setResetId] = useState<string | null>(null);
   const [newPass, setNewPass] = useState("");
+  const [newRole, setNewRole] = useState<AdminRole>("seo");
+  const [newAccess, setNewAccess] = useState<SectionKey[]>(DEFAULT_SECTIONS);
+  const [accessId, setAccessId] = useState<string | null>(null);
+  const [editAccess, setEditAccess] = useState<SectionKey[]>([]);
 
   const load = useCallback(
     () =>
@@ -70,7 +97,12 @@ export default function UsersManager({ meId }: { meId: string }) {
   async function add(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    if (await run("POST", Object.fromEntries(new FormData(form)), "User added. They can log in now.")) form.reset();
+    const body = { ...Object.fromEntries(new FormData(form)), role: newRole, access: newRole === "seo" ? newAccess : undefined };
+    if (await run("POST", body, "User added. They can log in now.")) {
+      form.reset();
+      setNewRole("seo");
+      setNewAccess(DEFAULT_SECTIONS);
+    }
   }
 
   async function savePassword(e: FormEvent) {
@@ -105,13 +137,20 @@ export default function UsersManager({ meId }: { meId: string }) {
           </label>
           <label className="space-y-1.5 text-sm">
             <span>Role</span>
-            <select name="role" defaultValue="seo" className={field}>
+            <select value={newRole} onChange={(e) => setNewRole(e.target.value as AdminRole)} className={field}>
               <option value="seo">{ROLE_LABEL.seo}</option>
               <option value="master">{ROLE_LABEL.master}</option>
             </select>
           </label>
         </div>
-        <button disabled={busy} className="mt-4 h-11 rounded-xl bg-accent px-5 text-sm font-semibold text-white disabled:opacity-50">
+        <div className="mt-5">
+          {newRole === "seo" ? (
+            <AccessBoxes value={newAccess} onChange={setNewAccess} />
+          ) : (
+            <p className="text-sm text-slate-500">Master Admin can open everything, including Users and Activity Log.</p>
+          )}
+        </div>
+        <button disabled={busy || (newRole === "seo" && newAccess.length === 0)} className="mt-4 h-11 rounded-xl bg-accent px-5 text-sm font-semibold text-white disabled:opacity-50">
           {busy ? "Saving…" : "Add user"}
         </button>
       </form>
@@ -148,6 +187,11 @@ export default function UsersManager({ meId }: { meId: string }) {
                 <option value="seo">{ROLE_LABEL.seo}</option>
                 <option value="master">{ROLE_LABEL.master}</option>
               </select>
+              {u.role === "seo" && u.id !== meId && (
+                <button type="button" disabled={busy} className={small} onClick={() => { setEditAccess(u.access); setAccessId(accessId === u.id ? null : u.id); }}>
+                  Edit access
+                </button>
+              )}
               <button type="button" disabled={busy} className={small} onClick={() => { setNewPass(""); setResetId(resetId === u.id ? null : u.id); }}>
                 Change password
               </button>
@@ -162,6 +206,21 @@ export default function UsersManager({ meId }: { meId: string }) {
                 </button>
               )}
             </div>
+            {accessId === u.id && u.role === "seo" && (
+              <div className="mt-4">
+                <AccessBoxes value={editAccess} onChange={setEditAccess} />
+                <button
+                  type="button"
+                  disabled={busy || editAccess.length === 0}
+                  className="mt-3 h-11 rounded-xl bg-accent px-4 text-sm font-semibold text-white disabled:opacity-50"
+                  onClick={async () => {
+                    if (await run("PATCH", { id: u.id, access: editAccess }, "Access saved.")) setAccessId(null);
+                  }}
+                >
+                  Save access
+                </button>
+              </div>
+            )}
             {resetId === u.id && (
               <form onSubmit={savePassword} className="mt-4 flex flex-wrap gap-2">
                 <input

@@ -4,7 +4,7 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/env";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import type { RedirectRule } from "@/lib/redirects";
 import { roleGuard } from "@/lib/admin/guard";
-import { ROLE_HOME, roleOf } from "@/lib/admin/roles";
+import { accessOf, homeOf } from "@/lib/admin/roles";
 
 /**
  * 1. Public pages  → redirects from Admin → Redirects (old URL → new URL)
@@ -145,8 +145,8 @@ async function adminAuth(request: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const role = roleOf(user); // "master" | "seo" | null
-  const isAdmin = !!role;
+  const access = accessOf(user); // role + ticked sections, or null
+  const isAdmin = !!access;
 
   const { pathname, search } = request.nextUrl;
   const isLoginPage = pathname === "/admin/login";
@@ -159,14 +159,15 @@ async function adminAuth(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  if (isLoginPage && role) {
+  const home = access && homeOf(access);
+  if (isLoginPage && home) {
     const url = request.nextUrl.clone();
-    url.pathname = ROLE_HOME[role];
+    url.pathname = home;
     url.search = "";
     return NextResponse.redirect(url);
   }
 
-  // SEO team: only the sections listed in lib/admin/roles.ts
+  // team members: only the sections ticked on the Users page
   const blocked = roleGuard(request, user);
   if (blocked) {
     response.cookies.getAll().forEach((c) => blocked.cookies.set(c)); // keep the refreshed session
@@ -180,8 +181,8 @@ async function adminAuth(request: NextRequest) {
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // admin area → only login check
-  if (pathname.startsWith("/admin") || pathname.startsWith("/api/admin")) {
+  // admin area → login + access check
+  if (pathname.startsWith("/admin") || pathname.startsWith("/api/")) {
     return adminAuth(request);
   }
 
@@ -194,6 +195,8 @@ export const config = {
   matcher: [
     "/admin/:path*",
     "/api/admin/:path*",
+    "/api/blogs/:path*",
+    "/api/seo/:path*",
     // all public pages, except other /api routes, Next internals and files (.png, .xml, .txt …)
     "/((?!api|_next|.*\\..*).*)",
   ],

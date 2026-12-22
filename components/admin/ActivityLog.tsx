@@ -24,6 +24,7 @@ const ACTION: Record<string, string> = {
   login: "Logged in",
   user_added: "Added user",
   user_role_changed: "Changed role of",
+  user_access_changed: "Changed access of",
   user_activated: "Activated user",
   user_deactivated: "Deactivated user",
   user_password_reset: "Changed password of",
@@ -31,7 +32,7 @@ const ACTION: Record<string, string> = {
 
 const show = (v: unknown) => {
   if (v === undefined || v === null || v === "") return "(empty)";
-  const s = typeof v === "string" ? v : JSON.stringify(v);
+  const s = typeof v === "string" ? v : Array.isArray(v) && v.every((x) => typeof x === "string") ? v.join(", ") : JSON.stringify(v);
   return s.length > 600 ? `${s.slice(0, 600)}…` : s;
 };
 const btn = "h-9 rounded-lg border border-slate-200 bg-white px-3 text-sm disabled:opacity-40";
