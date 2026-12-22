@@ -32,6 +32,7 @@ import {
   IconSearch,
 } from "../icons";
 
+
 /* types mirror lib/seo-audit.ts (kept local so this client file has no server imports) */
 type Issue = {
   level: "error" | "warning" | "info";
