@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { auditFetch } from "@/lib/admin/audit";
 import { assertEnv, SUPABASE_URL } from "@/lib/env";
 
 let client: SupabaseClient | null = null;
@@ -13,7 +14,10 @@ export function supabaseAdmin(): SupabaseClient {
     client = createClient(
       assertEnv("NEXT_PUBLIC_SUPABASE_URL", SUPABASE_URL),
       assertEnv("SUPABASE_SERVICE_ROLE_KEY", process.env.SUPABASE_SERVICE_ROLE_KEY),
-      { auth: { persistSession: false, autoRefreshToken: false } },
+      {
+        auth: { persistSession: false, autoRefreshToken: false },
+        global: { fetch: auditFetch }, // Activity Log: who changed it + IP
+      },
     );
   }
   return client;

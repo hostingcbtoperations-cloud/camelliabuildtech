@@ -1,12 +1,14 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { isAllowedAdmin, SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/env";
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/env";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import type { RedirectRule } from "@/lib/redirects";
+import { roleGuard } from "@/lib/admin/guard";
+import { ROLE_HOME, roleOf } from "@/lib/admin/roles";
 
 /**
  * 1. Public pages  → redirects from Admin → Redirects (old URL → new URL)
- * 2. /admin/*, /api/admin/* → Supabase session refresh + admin login check
+ * 2. /admin/*, /api/admin/* → Supabase session refresh + admin login check + role check (master / seo)
  */
 
 /* ========================================================================== */
@@ -120,7 +122,7 @@ async function applyRedirects(request: NextRequest): Promise<NextResponse | null
 }
 
 /* ========================================================================== */
-/*  2. Admin auth (your original logic, unchanged)                            */
+/*  2. Admin auth + roles                                                     */
 /* ========================================================================== */
 async function adminAuth(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -143,7 +145,8 @@ async function adminAuth(request: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const isAdmin = !!user && isAllowedAdmin(user.email);
+  const role = roleOf(user); // "master" | "seo" | null
+  const isAdmin = !!role;
 
   const { pathname, search } = request.nextUrl;
   const isLoginPage = pathname === "/admin/login";
@@ -156,11 +159,18 @@ async function adminAuth(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  if (isLoginPage && isAdmin) {
+  if (isLoginPage && role) {
     const url = request.nextUrl.clone();
-    url.pathname = "/admin";
+    url.pathname = ROLE_HOME[role];
     url.search = "";
     return NextResponse.redirect(url);
+  }
+
+  // SEO team: only the sections listed in lib/admin/roles.ts
+  const blocked = roleGuard(request, user);
+  if (blocked) {
+    response.cookies.getAll().forEach((c) => blocked.cookies.set(c)); // keep the refreshed session
+    return blocked;
   }
 
   return response;

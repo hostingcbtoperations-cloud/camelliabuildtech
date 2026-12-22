@@ -2,15 +2,15 @@ import "server-only";
 import { NextResponse } from "next/server";
 import type { User } from "@supabase/supabase-js";
 import { createSupabaseServer } from "@/lib/supabase/server";
-import { isAllowedAdmin } from "@/lib/env";
+import { roleOf } from "@/lib/admin/roles";
 
-/** Returns the logged-in admin, or null if not logged in / not in ADMIN_EMAILS. */
+/** Returns the logged-in admin, or null if not logged in / no role in the database (master or seo). */
 export async function getAdminUser(): Promise<User | null> {
   const supabase = await createSupabaseServer();
   const {
     data: { user },
   } = await supabase.auth.getUser(); // verifies the token with Supabase (safer than getSession)
-  if (!user || !isAllowedAdmin(user.email)) return null;
+  if (!user || !roleOf(user)) return null;
   return user;
 }
 

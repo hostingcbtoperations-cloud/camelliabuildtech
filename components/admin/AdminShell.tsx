@@ -13,6 +13,7 @@ import {
   type SVGProps,
 } from "react";
 import { cn } from "@/lib/utils";
+import { canAccess, ROLE_HOME, ROLE_LABEL, type AdminRole } from "@/lib/admin/roles";
 import AdminLayer from "./AdminLayer";
 import { Avatar, brandSurface } from "./ui";
 import {
@@ -48,6 +49,18 @@ const COLLAPSE_KEY = "admin-sidebar-collapsed";
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 type NavItem = { href: string; label: string; icon: Icon; badge?: number; keywords?: string };
 
+const IconUsers: Icon = (props) => (
+  <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <circle cx="9" cy="8" r="3.5" />
+    <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5" />
+  </svg>
+);
+const IconHistory: Icon = (props) => (
+  <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2" />
+  </svg>
+);
+
 const TITLES: Record<string, string> = {
   "/admin": "Dashboard",
   "/admin/posts": "Blog Posts",
@@ -65,6 +78,8 @@ const TITLES: Record<string, string> = {
   "/admin/analytics": "Website Analytics",
   "/admin/virtual-architect-assistants": "Virtual Architect Assistants",
   "/admin/virtual-architect-assistants/new": "New Assistant",
+  "/admin/users": "Users",
+  "/admin/activity": "Activity Log",
 };
 
 const EXACT = [
@@ -81,10 +96,12 @@ const isActivePath = (path: string, href: string) =>
 
 export default function AdminShell({
   email,
+  role,
   newLeads,
   children,
 }: {
   email: string;
+  role: AdminRole;
   newLeads: number;
   children: ReactNode;
 }) {
@@ -97,6 +114,7 @@ export default function AdminShell({
   const [loggingOut, setLoggingOut] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
+  const home = ROLE_HOME[role];
   const name = email.split("@")[0] || "Admin";
   const title =
     TITLES[path] ??
@@ -178,8 +196,18 @@ export default function AdminShell({
           { href: "/admin/leads", label: "Leads", icon: IconInbox, badge: newLeads, keywords: "contact inquiry form" },
         ],
       },
-    ],
-    [newLeads],
+      {
+        group: "Team",
+        items: [
+          { href: "/admin/users", label: "Users", icon: IconUsers, keywords: "team member role add password seo master" },
+          { href: "/admin/activity", label: "Activity Log", icon: IconHistory, keywords: "history changes ip track who" },
+        ],
+      },
+    ]
+      // show only what this role can open
+      .map((g) => ({ ...g, items: g.items.filter((it) => canAccess(role, it.href)) }))
+      .filter((g) => g.items.length > 0),
+    [newLeads, role],
   );
 
   // bottom navigation on phones
@@ -189,7 +217,7 @@ export default function AdminShell({
     { href: "/admin/posts/new", label: "Write", icon: IconPlus },
     { href: "/admin/seo", label: "SEO", icon: IconGlobe },
     { href: "/admin/leads", label: "Leads", icon: IconInbox, badge: newLeads },
-  ];
+  ].filter((it) => canAccess(role, it.href));
 
   /* remember collapsed state */
   useEffect(() => {
@@ -263,7 +291,7 @@ export default function AdminShell({
         )}
       >
         <Link
-          href="/admin"
+          href={home}
           aria-label="Dashboard"
           className={cn(
             "inline-flex items-center overflow-hidden rounded-xl bg-[#FAF9F6] shadow-lg shadow-black/20 transition-all",
@@ -376,7 +404,7 @@ export default function AdminShell({
           {!mini && (
             <div className="min-w-0 flex-1 leading-tight">
               <p className="truncate text-sm font-semibold capitalize">{name}</p>
-              <p className="truncate text-xs text-white/50">{email}</p>
+              <p className="truncate text-xs text-white/50" title={email}>{ROLE_LABEL[role]}</p>
             </div>
           )}
           <button
@@ -456,7 +484,7 @@ export default function AdminShell({
 
           {/* breadcrumb / title */}
           <div className="flex min-w-0 flex-1 items-center gap-1.5">
-            <Link href="/admin" className="hidden text-sm text-slate-400 transition hover:text-slate-700 sm:inline">
+            <Link href={home} className="hidden text-sm text-slate-400 transition hover:text-slate-700 sm:inline">
               Admin
             </Link>
             <IconChevronRight width={14} height={14} className="hidden shrink-0 text-slate-300 sm:block" />
@@ -493,18 +521,20 @@ export default function AdminShell({
           </Link>
 
           {/* notifications */}
-          <Link
-            href="/admin/leads"
-            aria-label={`${newLeads} new leads`}
-            className="relative grid size-10 shrink-0 place-items-center rounded-xl text-slate-600 transition hover:bg-slate-100"
-          >
-            <IconBell />
-            {newLeads > 0 && (
-              <span className="absolute top-1.5 right-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] font-bold text-white ring-2 ring-white">
-                {newLeads > 99 ? "99+" : newLeads}
-              </span>
-            )}
-          </Link>
+          {canAccess(role, "/admin/leads") && (
+            <Link
+              href="/admin/leads"
+              aria-label={`${newLeads} new leads`}
+              className="relative grid size-10 shrink-0 place-items-center rounded-xl text-slate-600 transition hover:bg-slate-100"
+            >
+              <IconBell />
+              {newLeads > 0 && (
+                <span className="absolute top-1.5 right-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] font-bold text-white ring-2 ring-white">
+                  {newLeads > 99 ? "99+" : newLeads}
+                </span>
+              )}
+            </Link>
+          )}
 
           {/* profile dropdown */}
           <div ref={menuRef} className="relative shrink-0">
@@ -529,6 +559,7 @@ export default function AdminShell({
                 <div className="min-w-0 leading-tight">
                   <p className="truncate text-sm font-semibold capitalize">{name}</p>
                   <p className="truncate text-xs text-slate-500">{email}</p>
+                  <p className="mt-0.5 truncate text-xs text-slate-500">{ROLE_LABEL[role]}</p>
                 </div>
               </div>
               <div className="p-1.5">
