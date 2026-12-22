@@ -60,10 +60,12 @@ export function canAccess(access: Access | null, path: string, method = "GET"): 
   // APIs
   const api = path.match(/^\/api\/(?:admin\/)?([^/]+)(\/.+)?$/);
   if (api) {
-    const [, folder, rest] = api;
+    const folder = api[1] ?? "";
+    const rest = api[2] ?? "";
     if (/^(image|media|upload)/.test(folder)) return services || has("seo") || has("posts") || has("architects");
+    if (/^page-content/.test(folder)) return services || has("seo") || has("architects");
     if (/^service/.test(folder)) {
-      const addOrDelete = method === "DELETE" || (method === "POST" && !rest);
+      const addOrDelete = method === "DELETE" || (method === "POST" && !rest) || rest.startsWith("/import");
       return addOrDelete ? has("services_manage") : services;
     }
     return SECTIONS.some((s) => s.api.test(folder) && has(s.key));
