@@ -19,7 +19,6 @@ const HERO = "https://picsum.photos/seed/camellia-services-hero/1920/750";
 type Props = { params: Promise<{ slug: string }> };
 
 const findLink = (slug: string) => allServiceLinks.find((s) => s.href === `/services/${slug}`);
-
 /** Menu ke saare service URLs build time pe ban jaate hain */
 export function generateStaticParams() {
   return [...new Set(allServiceLinks.map((s) => s.href.replace("/services/", "")))].map((slug) => ({ slug }));
