@@ -7,6 +7,7 @@ export function useInView<T extends Element>(threshold = 0.25) {
   const ref = useRef<T>(null);
   const [inView, setInView] = useState(false);
 
+  
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
