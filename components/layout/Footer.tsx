@@ -41,7 +41,8 @@ const legalHref = (label: string, fallback: string) =>
 
 /* site.ts me Privacy / Terms link na ho to yahin se add ho jata hai */
 const ALL_LEGAL_LINKS = [
-  ...legalLinks.map((l) => ({ label: l.label, href: legalHref(l.label, l.href) })),
+  // site.ts ka "Cookie Preferences" (#) link hataya: asli popup neeche wala CookieSettingsButton kholta hai
+  ...legalLinks.filter((l) => l.label.trim().toLowerCase() !== "cookie preferences").map((l) => ({ label: l.label, href: legalHref(l.label, l.href) })),
   ...(legalLinks.some((l) => l.label.toLowerCase().includes("privacy"))
     ? []
     : [{ label: "Privacy Policy", href: "/privacy-policy" }]),

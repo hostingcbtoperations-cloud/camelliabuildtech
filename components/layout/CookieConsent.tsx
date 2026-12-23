@@ -232,7 +232,7 @@ export default function CookieConsent() {
 export function CookieSettingsButton({ className = "" }: { className?: string }) {
   return (
     <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))} className={className}>
-      Cookie Settings
+   Cookie Preferences
     </button>
   );
 }
