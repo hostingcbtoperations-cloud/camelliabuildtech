@@ -7,7 +7,7 @@ import SectionLabel from "@/components/ui/SectionLabel";
 import { MultiLine } from "@/components/ui/MultiLine";
 
 /* -------------------------------------------------------------------------- */
-/*  Home FAQ — Adeco "The most common questions" jaisa (1920px screenshot se  */
+/*  Home FAQ - Adeco "The most common questions" jaisa (1920px screenshot se  */
 /*  naap, sab vw me → har screen pe same ratio)                               */
 /*  tag + bada title (center) → FAQ accordion (center)                        */
 /*  Rakho: components/home/HomeFaq.tsx  ·  content neeche FAQ me badlo        */
@@ -25,19 +25,19 @@ export const FAQ: HomeFaqData = {
   items: [
     {
       q: "What exactly can you take off my team's plate?",
-      a: "Everything between the idea and the build: BIM modeling, Scan to BIM, CAD drafting, PDF/sketch-to-CAD conversion and photoreal 3D rendering. Think of us as your extended production team — you design, we document.",
+      a: "Everything between the idea and the build: BIM modeling, Scan to BIM, CAD drafting, PDF/sketch-to-CAD conversion and photoreal 3D rendering. Think of us as your extended production team - you design, we document.",
     },
     {
       q: "How fast can you deliver?",
-      a: "Most drawing sets and models are delivered in 1–3 weeks, and urgent revisions often within 24–48 hours. You get a clear schedule before we start — and we stick to it.",
+      a: "Most drawing sets and models are delivered in 1–3 weeks, and urgent revisions often within 24–48 hours. You get a clear schedule before we start - and we stick to it.",
     },
     {
       q: "Will your files fit straight into our workflow?",
-      a: "Yes. We work in Revit, AutoCAD, Navisworks and 3ds Max and deliver RVT, DWG, DXF, IFC, NWD or PDF — built on your templates, layers and standards, so your team can pick them up instantly.",
+      a: "Yes. We work in Revit, AutoCAD, Navisworks and 3ds Max and deliver RVT, DWG, DXF, IFC, NWD or PDF - built on your templates, layers and standards, so your team can pick them up instantly.",
     },
     {
       q: "How do you guarantee accuracy?",
-      a: "Every deliverable passes a multi-step QA check — dimensions, clash detection, code compliance and a senior review — before it reaches you. Fewer RFIs, less rework on site.",
+      a: "Every deliverable passes a multi-step QA check - dimensions, clash detection, code compliance and a senior review - before it reaches you. Fewer RFIs, less rework on site.",
     },
     {
       q: "Is my project data safe with you?",
@@ -45,7 +45,7 @@ export const FAQ: HomeFaqData = {
     },
     {
       q: "How do we get started?",
-      a: "Send us your drawings, scans or a short brief. Within 24 hours you'll get a fixed quote and timeline — no hidden fees, no obligation.",
+      a: "Send us your drawings, scans or a short brief. Within 24 hours you'll get a fixed quote and timeline - no hidden fees, no obligation.",
     },
   ],
 };

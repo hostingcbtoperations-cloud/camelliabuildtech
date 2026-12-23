@@ -12,20 +12,20 @@ import { buildMetadata } from "@/lib/seo"; // ★ SEO
 import SeoJsonLd from "@/components/seo/SeoJsonLd"; // ★ SEO
 
 /* ==========================================================================
-   /services — Adeco "Services" page jaisa:
+   /services - Adeco "Services" page jaisa:
    Banner → What We Do (image + stats) → Our Focus (6 cards) → CTA
    Rakho: app/services/page.tsx
-   Content neeche hai (intro, focus, cta) — text / slug / images yahin badlo.
+   Content neeche hai (intro, focus, cta) - text / slug / images yahin badlo.
    ========================================================================== */
 
 const PATH = "/services"; // ★ SEO
 
-// ★ SEO — admin se edit hoga; admin me khaali ho to ye default use hoga
+// ★ SEO - admin se edit hoga; admin me khaali ho to ye default use hoga
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata(PATH, {
     title: "Services | CAD Drafting Services (CDS)",
     description:
-      "BIM, Scan to BIM, CAD drafting & conversion and 3D rendering services for architects, engineers and builders — all in one place.",
+      "BIM, Scan to BIM, CAD drafting & conversion and 3D rendering services for architects, engineers and builders - all in one place.",
     label: "Services",
   });
 }
@@ -39,7 +39,7 @@ const dummy = (seed: string, w: number, h: number) => `https://picsum.photos/see
 const intro: CategoryService["intro"] = {
   tag: "What We Do",
   title: "Leading BIM & CAD\nservices partner",
-  text: "We are your partners in turning design ideas into accurate, buildable documentation — dedicated to superior quality and exceptional service every step of the way.",
+  text: "We are your partners in turning design ideas into accurate, buildable documentation - dedicated to superior quality and exceptional service every step of the way.",
   button: { label: "Get In Touch", href: "/contact" },
   image: "/2151003670.webp",
   note: "We believe every model and drawing should be accurate, coordinated, and built around our clients' needs.",
@@ -49,7 +49,7 @@ const intro: CategoryService["intro"] = {
   ],
 };
 
-/* ---------- Our Focus (Capabilities) — 6 cards ---------- */
+/* ---------- Our Focus (Capabilities) - 6 cards ---------- */
 const focus: CategoryService["capabilities"] = {
   tag: "Our Focus",
   title: "We offer the best BIM & CAD solutions",
@@ -85,7 +85,7 @@ const focus: CategoryService["capabilities"] = {
     {
       icon: "compass",
       title: "CAD Drafting Services",
-      text: "Plans, elevations, sections and construction drawings — from concept to construction-ready sets.",
+      text: "Plans, elevations, sections and construction drawings - from concept to construction-ready sets.",
       href: href("cad-drafting-services"),
       image: "/1762604172144.webp",
     },
@@ -107,7 +107,7 @@ const cta = {
 };
 
 /** Adeco CTA (screenshot se naap, 1536px): 550px uncha, black-white image (halka shade),
- *  left 94px heading (2 lines), right outline button — dono vertically center.
+ *  left 94px heading (2 lines), right outline button - dono vertically center.
  *
  *  Scroll performance:
  *   • CSS `grayscale` filter hataya – 1920px image pe filter har scroll frame repaint karata tha.
@@ -161,7 +161,7 @@ function ServicesCta() {
 export default function ServicesPage() {
   return (
     <SiteShell>
-      <SeoJsonLd path={PATH} /> {/* ★ SEO — admin ka Schema (khaali ho to kuch nahi) */}
+      <SeoJsonLd path={PATH} /> {/* ★ SEO - admin ka Schema (khaali ho to kuch nahi) */}
       <PageHero
         title="Services"
         image={"/33964.webp"}

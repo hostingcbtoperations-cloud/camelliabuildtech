@@ -190,24 +190,33 @@ export default function Testimonials() {
                 </span>
               </div>
 
-              <blockquote
-                aria-live="polite"
-                title={`${t.pre}${t.mark}${t.post}`}
-                className={cn(
-                  // HAR testimonial MAX 2 LINE: line-clamp-2 (zyada ho to "..." aata hai);
-                  // min-h = 2 line, taaki chhota quote aane pe card ki height na badle
-                  "mt-[clamp(24px,2.6vw,44px)] w-full max-w-none line-clamp-2 min-h-[2.5em] text-[clamp(18px,1.85vw,30px)] lg:mb-[clamp(28px,3vw,52px)] leading-[1.25] font-semibold tracking-[-0.04em] text-[#000]",
-                  "transition-[opacity,transform,filter] duration-300",
-                  EASE,
-                  fading ? "translate-y-3 opacity-0 blur-[2px]" : "translate-y-0 opacity-100 blur-0",
-                )}
-              >
-                “{t.pre}
-                <span className="bg-[linear-gradient(transparent_62%,color-mix(in_srgb,var(--color-brand)_28%,transparent)_62%)] font-bold">
-                  {t.mark}
-                </span>
-                {t.post}”
-              </blockquote>
+              {/* Poora quote dikhta hai. Saare quotes invisible stack hain, taaki card ki height
+                  sabse lambe quote jitni fix rahe */}
+              <div className="mt-[clamp(24px,2.6vw,44px)] grid w-full text-[clamp(18px,1.85vw,30px)] leading-[1.25] font-semibold tracking-[-0.04em] text-[#000] lg:mb-[clamp(28px,3vw,52px)]">
+                {items.map((q, i) => (
+                  <p key={i} aria-hidden="true" className="invisible col-start-1 row-start-1">
+                    “{q.pre}
+                    <span className="font-bold">{q.mark}</span>
+                    {q.post}”
+                  </p>
+                ))}
+
+                <blockquote
+                  aria-live="polite"
+                  className={cn(
+                    "col-start-1 row-start-1",
+                    "transition-[opacity,transform,filter] duration-300",
+                    EASE,
+                    fading ? "translate-y-3 opacity-0 blur-[2px]" : "translate-y-0 opacity-100 blur-0",
+                  )}
+                >
+                  “{t.pre}
+                  <span className="bg-[linear-gradient(transparent_62%,color-mix(in_srgb,var(--color-brand)_28%,transparent)_62%)] font-bold">
+                    {t.mark}
+                  </span>
+                  {t.post}”
+                </blockquote>
+              </div>
 
               {/* author */}
               <div

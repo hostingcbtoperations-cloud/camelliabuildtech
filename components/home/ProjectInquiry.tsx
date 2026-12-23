@@ -7,10 +7,10 @@ import { Button } from "@/components/ui/Button";
 import CountryCodeSelect from "../shared/CountryCodeSelect";
  
 /* -------------------------------------------------------------------------- */
-/*  "Let's Discuss Your Project" — Adeco style section                        */
-/*  Left: dark navy panel (brand fade + glass strips) — heading, 3 promises,  */
+/*  "Let's Discuss Your Project" - Adeco style section                        */
+/*  Left: dark navy panel (brand fade + glass strips) - heading, 3 promises,  */
 /*        contact.  Right: form (Adeco jaise sirf neeche line wale inputs).   */
-/*  Rakho: components/shared/ProjectInquiry.tsx — kisi bhi page pe <ProjectInquiry /> */
+/*  Rakho: components/shared/ProjectInquiry.tsx - kisi bhi page pe <ProjectInquiry /> */
 /*  Submit -> POST /api/leads (source: "project") -> Supabase lead + Brevo   */
 /*  emails + WhatsApp alert (contact form wala hi route).                     */
 /* -------------------------------------------------------------------------- */
@@ -28,7 +28,7 @@ const SERVICES = [
 ];
 
 const PROMISES = [
-  { icon: "clock", title: "Reply within 24 hours", text: "A BIM / CAD specialist reviews your scope — not a bot." },
+  { icon: "clock", title: "Reply within 24 hours", text: "A BIM / CAD specialist reviews your scope - not a bot." },
   { icon: "quote", title: "Fixed, transparent quote", text: "Clear price and timeline up front. No hidden fees." },
   { icon: "shield", title: "Your data stays private", text: "NDA on request, secure file transfer, zero reuse." },
 ] as const;
@@ -84,7 +84,7 @@ const IconMail = () => (
   </Ico>
 );
 
-/* Icon box: brand fill, kata kona, halka glow — BADA: box ~68px, icon ~34px */
+/* Icon box: brand fill, kata kona, halka glow - BADA: box ~68px, icon ~34px */
 const iconBox =
   "grid size-[clamp(52px,3.8vw,68px)] shrink-0 place-items-center bg-brand text-white shadow-[0_10px_30px_-8px_rgba(2,149,244,0.7)] " +
   "[clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,0_100%)] [&_svg]:size-[clamp(26px,1.8vw,34px)] " +
@@ -94,7 +94,7 @@ export default function ProjectInquiry({
   title = "Let's discuss\nyour project",
   text = "Share your project requirements and our team will get back to you with the right BIM and CAD solution within 24 hours.",
   phone = { label: "+1 (689) 999 0047", href: "tel:+16899990047" },
-  email = { label: "info@camelliabuildtech.com", href: "mailto:info@camelliabuildtech.com" },
+  email = { label: "support@camelliabuildtech.com", href: "mailto:support@camelliabuildtech.com" },
   defaultService,
 }: {
   title?: string;
@@ -111,7 +111,7 @@ export default function ProjectInquiry({
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    // await ke baad e.currentTarget null ho jata hai — form pehle hi pakad lo
+    // await ke baad e.currentTarget null ho jata hai - form pehle hi pakad lo
     const form = e.currentTarget;
     const f = new FormData(form);
     const get = (k: string) => String(f.get(k) ?? "").trim();
@@ -197,7 +197,7 @@ export default function ProjectInquiry({
             ))}
           </ul>
 
-          <div className="mt-[clamp(28px,3vw,56px)] grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          <div className="mt-[clamp(28px,3vw,56px)] grid grid-cols-1 gap-5">
             <a href={phone.href} className="group flex items-center gap-4">
               <span className={cn(iconBox, "bg-[#FAF9F6]/10 shadow-none group-hover:bg-brand")}>
                 <IconPhone />
@@ -215,7 +215,7 @@ export default function ProjectInquiry({
               </span>
               <span className="min-w-0">
                 <span className="block text-[13px] tracking-[0.08em] text-white/50 uppercase">Email us</span>
-                <span className="mt-1 block truncate text-[clamp(17px,1.35vw,24px)] font-semibold tracking-[-0.03em] transition-colors group-hover:text-brand">
+                <span className="mt-1 block [overflow-wrap:anywhere] text-[clamp(17px,1.35vw,24px)] font-semibold tracking-[-0.03em] transition-colors group-hover:text-brand">
                   {email.label}
                 </span>
               </span>
@@ -287,7 +287,7 @@ export default function ProjectInquiry({
             </label>
           </div>
 
-          {/* honeypot — logon ko nahi dikhta, bots bharte hain */}
+          {/* honeypot - logon ko nahi dikhta, bots bharte hain */}
           <input
             type="text"
             name="website"
@@ -298,7 +298,7 @@ export default function ProjectInquiry({
           />
 
           <div className="mt-[clamp(28px,3vw,52px)] flex flex-wrap items-center gap-x-6 gap-y-4">
-            {/* common Button (outline: black border + black text, white form pe) — href nahi diya, isliye asli submit <button> banta hai */}
+            {/* common Button (outline: black border + black text, white form pe) - href nahi diya, isliye asli submit <button> banta hai */}
             <Button type="submit" variant="outline" disabled={status === "sending"}>
               {status === "sending" ? "Sending…" : "Send Project Inquiry"}
             </Button>
