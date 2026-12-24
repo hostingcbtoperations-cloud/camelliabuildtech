@@ -20,8 +20,9 @@ const OPEN_EVENT = "cb:open-cookie-settings";
 /* Solid light blue (site ka brand blue) */
 const BAR_BG = "var(--color-brand,#0395f4)";
 
-const MOBILE_BTN =
-  "flex min-h-[48px] items-center justify-center rounded-none border border-white px-2 text-center text-[14px] leading-[1.2] font-semibold text-white transition-colors active:bg-white/15";
+/* Global <Button> hi use hota hai — mobile (<640px) pe full width, ek row me ek button */
+const BTN_FIT =
+  "sm:shrink-0 max-sm:w-full max-sm:[&>span:first-child]:flex-1 max-sm:[&>span:first-child]:justify-center max-sm:[&>span:first-child]:py-[11px]";
 
 export type CookiePrefs = {
   necessary: true;
@@ -154,7 +155,7 @@ export default function CookieConsent() {
           }}
         />
 
-        <div className="relative px-5 py-4 sm:px-6 lg:py-3.5">
+        <div className="relative max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain px-5 py-4 sm:max-h-[calc(100dvh-3rem)] sm:px-6 lg:py-3.5">
           {/* Customize panel (expands above main row) */}
           <div className={`grid transition-[grid-template-rows,opacity,margin] duration-500 ${custom ? "mb-4 grid-rows-[1fr] opacity-100" : "mb-0 grid-rows-[0fr] opacity-0"}`}>
             <div className="overflow-hidden">
@@ -208,22 +209,11 @@ export default function CookieConsent() {
                 {custom ? "Hide settings" : "Customize"}
               </button>
 
-              {/* Mobile: 2 equal-width buttons, ek hi row me (no arrow) */}
-              <div className="grid w-full grid-cols-2 gap-3 sm:hidden">
-                <button type="button" onClick={rejectAll} className={MOBILE_BTN}>
-                  Reject
-                </button>
-                <button type="button" onClick={custom ? saveChoice : acceptAll} className={MOBILE_BTN}>
-                  {custom ? "Save preferences" : "Accept all"}
-                </button>
-              </div>
-
-              {/* sm+ : original Button component */}
-              <div className="hidden items-center gap-3 sm:flex">
-                <Button variant="outline-light" onClick={rejectAll} className="shrink-0">
+              <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
+                <Button variant="outline-light" onClick={rejectAll} className={BTN_FIT}>
                   Reject
                 </Button>
-                <Button variant="outline-light" onClick={custom ? saveChoice : acceptAll} className="shrink-0">
+                <Button variant="outline-light" onClick={custom ? saveChoice : acceptAll} className={BTN_FIT}>
                   {custom ? "Save preferences" : "Accept all"}
                 </Button>
               </div>
