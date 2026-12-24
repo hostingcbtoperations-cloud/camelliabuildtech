@@ -1,0 +1,208 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { fill, sectionsFor, type Content, type Field, type PageKind, type Tokens } from "@/app/locations/_data/page-content";
+
+const BTN = "px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0295f6]";
+const INPUT = "mt-1.5 block w-full border border-black/25 bg-white px-3 py-2.5 text-[15px] text-black focus:border-[#0295f6] focus:outline-none focus:ring-1 focus:ring-[#0295f6]";
+
+/** Edits every text and photo of one page, or of all pages of one kind. */
+export default function ContentEditor({
+  kind,
+  base,
+  saved,
+  tokens,
+  tokenHelp,
+  single,
+  path,
+  busy,
+  viewUrl,
+  upload,
+  onSave,
+  onDirty,
+}: {
+  kind: PageKind;
+  /** What shows when nothing is changed. */
+  base: Content;
+  /** Changes made earlier. */
+  saved: Content;
+  /** Set for a single page, so its real names show instead of {place}. */
+  tokens?: Tokens;
+  tokenHelp?: string;
+  /** One page, not all pages of a kind. */
+  single: boolean;
+  /** Address shown in the Google preview. */
+  path: string;
+  busy: boolean;
+  viewUrl?: string;
+  upload: (file: File, name: string) => Promise<string>;
+  /** Gets only the texts that differ from the base. */
+  onSave: (changes: Content) => Promise<boolean>;
+  onDirty: (dirty: boolean) => void;
+}) {
+  const start = (key: string) => (tokens ? fill(base[key] ?? "", tokens) : (base[key] ?? ""));
+  const [values, setValues] = useState<Content>(saved);
+  const [dirty, setDirty] = useState(false);
+  const mark = (on: boolean) => {
+    setDirty(on);
+    onDirty(on);
+  };
+
+  const set = (key: string, value: string) => {
+    setValues((all) => {
+      const next = { ...all, [key]: value };
+      if (value === start(key)) delete next[key];
+      return next;
+    });
+    mark(true);
+  };
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    const changes = Object.fromEntries(Object.entries(values).filter(([, v]) => v.trim()));
+    if (await onSave(changes)) {
+      setValues(changes);
+      mark(false);
+    }
+  }
+
+  return (
+    <form onSubmit={submit}>
+      {tokenHelp && (
+        <p className="mb-5 border-l-4 border-[#0295f6] bg-white px-4 py-3 text-sm leading-relaxed">
+          Words in curly brackets change on each page. Keep them as they are. {tokenHelp}
+        </p>
+      )}
+      <div className="space-y-3">
+        {sectionsFor(kind, single).map((section, i) => {
+          const changed = section.fields.filter((f) => values[f.key] !== undefined).length;
+          return (
+            <details key={section.title} open={i === 0} className="group border border-black/10 bg-white">
+              <summary className="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-[17px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0295f6]">
+                {section.title}
+                <span className="text-sm font-normal text-black/60">{changed ? `${changed} changed` : "Default"}</span>
+              </summary>
+              <div className="grid gap-5 border-t border-black/10 p-5 sm:grid-cols-2">
+                {section.title === "SEO" && (
+                  <div className="border border-black/10 bg-[#ffffff] p-5 sm:col-span-2">
+                    <p className="mb-2 text-[13px] text-black/60">Google preview</p>
+                    <p className="text-sm break-all text-[#4d5156]">camelliabuildtech.com{path.replace(/\//g, " › ")}</p>
+                    <p className="mt-1 text-xl leading-snug text-[#1a0dab]">{cut(values["seo.title"] ?? start("seo.title"), 60)}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-[#4d5156]">{cut(values["seo.description"] ?? start("seo.description"), 160)}</p>
+                  </div>
+                )}
+                {section.fields.map((field) => (
+                  <FieldRow
+                    key={field.key}
+                    field={field}
+                    value={values[field.key] ?? start(field.key)}
+                    changed={values[field.key] !== undefined}
+                    onChange={(v) => set(field.key, v)}
+                    onReset={() => set(field.key, start(field.key))}
+                    upload={upload}
+                  />
+                ))}
+              </div>
+            </details>
+          );
+        })}
+      </div>
+      <div className="sticky bottom-0 mt-4 flex flex-wrap items-center gap-4 border-t border-black/15 bg-[#eef2f5] py-4">
+        <button disabled={busy || !dirty} className={`${BTN} bg-[#0295f6] text-white hover:bg-black`}>{busy ? "Saving…" : "Save Changes"}</button>
+        {viewUrl && <a href={viewUrl} target="_blank" rel="noreferrer" className="text-sm font-medium text-[#0069b4] hover:underline">View page</a>}
+        {dirty && <span className="text-sm text-black/65">You have unsaved changes.</span>}
+      </div>
+    </form>
+  );
+}
+
+const cut = (text: string, max: number) => (text.length > max ? `${text.slice(0, max).trimEnd()}…` : text);
+
+function FieldRow({
+  field,
+  value,
+  changed,
+  onChange,
+  onReset,
+  upload,
+}: {
+  field: Field;
+  value: string;
+  changed: boolean;
+  onChange: (value: string) => void;
+  onReset: () => void;
+  upload: (file: File, name: string) => Promise<string>;
+}) {
+  const [note, setNote] = useState("");
+  const id = `content-${field.key}`;
+  const reset = changed && (
+    <button type="button" onClick={onReset} className="text-[13px] font-medium text-[#0069b4] hover:underline">Use default</button>
+  );
+
+  if (field.type === "image")
+    return (
+      <div className="sm:col-span-2">
+        <p className="text-sm font-semibold">{field.label}</p>
+        <div className="mt-1.5 flex flex-wrap items-center gap-3">
+          <span className="flex h-[76px] w-[108px] items-center justify-center overflow-hidden bg-[#e3eef7] text-[13px] text-black/60">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {note === "Uploading…" ? note : value ? <img src={value} alt="" className="h-full w-full object-cover" /> : "Drawing"}
+          </span>
+          <label className={`${BTN} cursor-pointer border border-black/25 bg-white hover:border-black focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#0295f6]`}>
+            {value ? "Change" : "Upload"}
+            <span className="sr-only"> {field.label}</span>
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              className="sr-only"
+              onChange={async (e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (!file) return;
+                setNote("Uploading…");
+                try {
+                  onChange(await upload(file, field.key.replace(/\./g, "-")));
+                  setNote("");
+                } catch (err) {
+                  setNote((err as Error).message);
+                }
+              }}
+            />
+          </label>
+          {reset}
+        </div>
+        {note && note !== "Uploading…" && <p role="alert" className="mt-1.5 text-sm text-red-800">{note}</p>}
+      </div>
+    );
+
+  if (field.type === "choice")
+    return (
+      <div>
+        <label htmlFor={id} className="text-sm font-semibold">{field.label}</label>
+        <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className={INPUT}>
+          {Object.entries(field.options ?? {}).map(([k, name]) => <option key={k} value={k}>{name}</option>)}
+        </select>
+      </div>
+    );
+
+  const long = field.type === "long" || (field.max ?? 0) > 100;
+  return (
+    <div className={long || field.type === "count" ? "sm:col-span-2" : ""}>
+      <span className="flex items-baseline justify-between gap-3">
+        <label htmlFor={id} className="text-sm font-semibold">{field.label}</label>
+        <span className="flex gap-4">
+          {reset}
+          {field.max && (
+            <span className={`text-[13px] font-medium ${value.length > field.max ? "text-red-700" : "text-[#0a6b3d]"}`}>{value.length} / {field.max}</span>
+          )}
+        </span>
+      </span>
+      {long ? (
+        <textarea id={id} rows={Math.min(6, Math.max(2, value.split("\n").length + 1))} maxLength={field.key === "seo.schema" ? 10000 : 2000} value={value} onChange={(e) => onChange(e.target.value)} className={INPUT} />
+      ) : (
+        <input id={id} maxLength={500} value={value} onChange={(e) => onChange(e.target.value)} className={INPUT} />
+      )}
+      {field.hint && <span className="mt-1.5 block text-[13px] text-black/60">{field.hint}</span>}
+    </div>
+  );
+}

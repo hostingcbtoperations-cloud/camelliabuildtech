@@ -691,6 +691,17 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
               </Collapse>
             </li>
 
+            {/* Locations: simple link */}
+            <li className="relative max-md:w-full max-md:border-b max-md:border-slate-100">
+              <Link
+                href="/locations"
+                aria-current={pathname === "/locations" ? "page" : undefined}
+                className={cn(topLink, "text-black")}
+              >
+                <RollText className="leading-[1.5]">Locations</RollText>
+              </Link>
+            </li>
+
             {navLinks.map((link) => (
               <li
                 key={link.label}

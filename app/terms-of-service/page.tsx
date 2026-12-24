@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/legal/LegalPage";
 import type { LegalDoc } from "@/components/legal/types";
+import SeoJsonLd from "@/components/seo/SeoJsonLd"; // SEO
+import { buildMetadata } from "@/lib/seo"; // SEO
 
-export const metadata: Metadata = {
-  title: "Terms of Service | Camellia Buildtech",
-  description:
-    "Terms governing the use of camelliabuildtech.com and Camellia Buildtech's BIM, CAD and construction-related services.",
-};
+const PATH = "/terms-of-service"; // SEO: must be the same as this page's URL
+
+// SEO: edited in the admin (Pages SEO). These defaults are used while the admin fields are empty
+export async function generateMetadata(): Promise<Metadata> {
+  return buildMetadata(PATH, {
+    title: "Terms of Service | Camellia Buildtech",
+    description:
+      "Terms governing the use of camelliabuildtech.com and Camellia Buildtech's BIM, CAD and construction-related services.",
+    label: "Terms of Service",
+  });
+}
 
 const terms: LegalDoc = {
   eyebrow: "Legal",
@@ -260,5 +268,10 @@ const terms: LegalDoc = {
 };
 
 export default function TermsOfServicePage() {
-  return <LegalPage doc={terms} />;
+  return (
+    <>
+      <SeoJsonLd path={PATH} /> {/* SEO: schema from the admin, prints nothing while empty */}
+      <LegalPage doc={terms} />
+    </>
+  );
 }

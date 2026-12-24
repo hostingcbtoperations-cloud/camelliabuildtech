@@ -61,6 +61,13 @@ const IconHistory: Icon = (props) => (
   </svg>
 );
 
+const IconMapPin: Icon = (props) => (
+  <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <path d="M12 21.5s7-6.2 7-11.5a7 7 0 1 0-14 0c0 5.300 7 11.500 7 11.500z" />
+    <circle cx="12" cy="10" r="2.6" />
+  </svg>
+);
+
 const TITLES: Record<string, string> = {
   "/admin": "Dashboard",
   "/admin/posts": "Blog Posts",
@@ -78,6 +85,7 @@ const TITLES: Record<string, string> = {
   "/admin/analytics": "Website Analytics",
   "/admin/virtual-architect-assistants": "Virtual Architect Assistants",
   "/admin/virtual-architect-assistants/new": "New Assistant",
+  "/admin/locations": "Locations",
   "/admin/users": "Users",
   "/admin/activity": "Activity Log",
 };
@@ -124,7 +132,9 @@ export default function AdminShell({
         ? "Edit Service"
         : path.startsWith("/admin/virtual-architect-assistants/")
           ? "Edit Assistant"
-          : "Admin");
+          : path.startsWith("/admin/locations/")
+            ? "Edit Location"
+            : "Admin");
 
   const NAV: { group: string; items: NavItem[] }[] = useMemo(
     () => [
@@ -149,6 +159,12 @@ export default function AdminShell({
             label: "Virtual Architects",
             icon: IconLayers,
             keywords: "virtual architect assistant team hire staffing",
+          },
+          {
+            href: "/admin/locations",
+            label: "Locations",
+            icon: IconMapPin,
+            keywords: "location country state city pages office map",
           },
           { href: "/admin/posts", label: "Blog Posts", icon: IconFile, keywords: "articles insights" },
           { href: "/admin/posts/new", label: "New Post", icon: IconPlus, keywords: "write create add" },

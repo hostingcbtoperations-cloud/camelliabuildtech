@@ -1,0 +1,35 @@
+import type { Country } from "./types";
+import { region } from "./helpers";
+
+export const saudiArabia: Country = {
+  name: "Saudi Arabia",
+  slug: "saudi-arabia",
+  inSentence: "Saudi Arabia",
+  adjective: "Saudi",
+  regionLabel: "Region",
+  regionLabelPlural: "Regions",
+  placeLabel: "City",
+  summary: "BIM and design support for KSA's growing infrastructure.",
+  codes: "SBC, ASHRAE, NFPA and more",
+  featuredCount: 20,
+  states: [
+    region("Riyadh Region", "KSA", ["Riyadh", "Diriyah", "Al Kharj", "Al Majmaah"],
+      "Large mixed-use, transport and cultural projects around Riyadh run on tight programs that need steady BIM production and coordination."),
+    region("Makkah Region", "KSA", ["Jeddah", "Makkah", "Taif", "Rabigh"],
+      "Hospitality and high-rise work in Jeddah and Makkah brings dense services, large occupancies and demanding MEP coordination."),
+    region("Eastern Province", "KSA", ["Dammam", "Al Khobar", "Dhahran", "Jubail", "Al Ahsa"],
+      "Industrial and energy facilities in the Eastern Province depend on accurate structural steel, piping and as-built models."),
+    region("Madinah Region", "KSA", ["Madinah", "Yanbu", "AlUla"],
+      "Hospitality in Madinah, industry in Yanbu and heritage-led development in AlUla each call for a different kind of model."),
+    region("Tabuk Region", "KSA", ["Tabuk", "Duba", "Umluj"],
+      "Major coastal and tourism developments in the northwest need remote teams that can produce coordinated packages at scale."),
+    region("Asir Region", "KSA", ["Abha", "Khamis Mushait"]),
+    region("Qassim Region", "KSA", ["Buraydah", "Unaizah"]),
+    region("Hail Region", "KSA", ["Hail"]),
+    region("Jazan Region", "KSA", ["Jazan"]),
+    region("Najran Region", "KSA", ["Najran"]),
+    region("Al Bahah Region", "KSA", ["Al Bahah"]),
+    region("Al Jouf Region", "KSA", ["Sakaka"]),
+    region("Northern Borders Region", "KSA", ["Arar"]),
+  ],
+};

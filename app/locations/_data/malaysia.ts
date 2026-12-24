@@ -1,0 +1,37 @@
+import type { Country } from "./types";
+import { region } from "./helpers";
+
+export const malaysia: Country = {
+  name: "Malaysia",
+  slug: "malaysia",
+  inSentence: "Malaysia",
+  adjective: "Malaysian",
+  regionLabel: "State",
+  regionLabelPlural: "States & Territories",
+  placeLabel: "Area",
+  summary: "Cost-effective BIM and drafting services for Malaysian AEC firms.",
+  codes: "UBBL, MS standards, Eurocodes and more",
+  featuredCount: 20,
+  states: [
+    region("Kuala Lumpur", "Malaysia", ["KLCC", "Bukit Bintang", "Bangsar", "Mont Kiara", "Cheras"],
+      "High-rise and mixed-use towers in Kuala Lumpur bring tight cores and dense services, where clash detection saves time on site."),
+    region("Selangor", "Malaysia", ["Shah Alam", "Petaling Jaya", "Subang Jaya", "Klang", "Cyberjaya"],
+      "Selangor combines residential growth with logistics, industrial and data center work that depends on MEP coordination."),
+    region("Penang", "Malaysia", ["George Town", "Bayan Lepas", "Butterworth"],
+      "Electronics manufacturing in Bayan Lepas and the heritage buildings of George Town need very different models, from process services to as-built surveys."),
+    region("Johor", "Malaysia", ["Johor Bahru", "Iskandar Puteri", "Batu Pahat", "Muar"],
+      "Industrial, data center and residential projects near the Singapore border often run on fast schedules."),
+    region("Perak", "Malaysia", ["Ipoh", "Taiping"]),
+    region("Melaka", "Malaysia", ["Melaka City", "Ayer Keroh"]),
+    region("Negeri Sembilan", "Malaysia", ["Seremban", "Nilai"]),
+    region("Pahang", "Malaysia", ["Kuantan", "Genting Highlands"]),
+    region("Kedah", "Malaysia", ["Alor Setar", "Kulim", "Langkawi"]),
+    region("Kelantan", "Malaysia", ["Kota Bharu"]),
+    region("Terengganu", "Malaysia", ["Kuala Terengganu"]),
+    region("Perlis", "Malaysia", ["Kangar"]),
+    region("Sabah", "Malaysia", ["Kota Kinabalu", "Sandakan"]),
+    region("Sarawak", "Malaysia", ["Kuching", "Miri", "Sibu"]),
+    region("Putrajaya", "Malaysia", []),
+    region("Labuan", "Malaysia", []),
+  ],
+};
