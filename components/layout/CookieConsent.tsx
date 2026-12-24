@@ -20,6 +20,9 @@ const OPEN_EVENT = "cb:open-cookie-settings";
 /* Dark blue → light blue */
 const BAR_GRAD = "linear-gradient(90deg,#06173f 0%,#0b3a9e 35%,var(--color-brand,#1270ff) 70%,#3d9bff 100%)";
 
+const MOBILE_BTN =
+  "flex min-h-[48px] items-center justify-center rounded-none border border-white px-2 text-center text-[14px] leading-[1.2] font-semibold text-white transition-colors active:bg-white/15";
+
 export type CookiePrefs = {
   necessary: true;
   analytics: boolean;
@@ -155,7 +158,9 @@ export default function CookieConsent() {
           {/* Customize panel (expands above main row) */}
           <div className={`grid transition-[grid-template-rows,opacity,margin] duration-500 ${custom ? "mb-4 grid-rows-[1fr] opacity-100" : "mb-0 grid-rows-[0fr] opacity-0"}`}>
             <div className="overflow-hidden">
-              <ul className="grid gap-2 pr-10 md:grid-cols-3">
+              {/* Mobile: heading X button ke saath same line me */}
+              <p className="mb-3 text-[15px] leading-6 font-bold md:hidden">Cookie settings</p>
+              <ul className="grid gap-2 md:grid-cols-3 md:pr-10">
                 {rows.map((c) => (
                   <li key={c.key} className="flex items-center gap-3 rounded-none border border-white/25 bg-white/[0.06] px-3 py-2.5">
                     <div className="min-w-0 flex-1">
@@ -173,10 +178,10 @@ export default function CookieConsent() {
           </div>
 
           {/* Main row */}
-          <div className="flex flex-col gap-4 pr-10 lg:flex-row lg:items-center lg:gap-6">
+          <div className="flex flex-col gap-4 sm:pr-10 lg:flex-row lg:items-center lg:gap-6">
             {/* Badge + text */}
-            <div className="flex min-w-0 flex-1 items-start gap-3 lg:items-center">
-              <span className="mt-0.5 shrink-0 rounded-full bg-[#38bdf8] px-3 py-[3px] text-[12px] font-semibold text-[#06173f] lg:mt-0">
+            <div className="flex min-w-0 flex-1 flex-col items-start gap-3 sm:flex-row lg:items-center">
+              <span className="shrink-0 rounded-full bg-[#38bdf8] px-3 py-[3px] text-[12px] font-semibold text-[#06173f] sm:mt-0.5 lg:mt-0">
                 Cookies
               </span>
               <p className="text-[14px] leading-[1.5] text-white/95">
@@ -190,7 +195,7 @@ export default function CookieConsent() {
             </div>
 
             {/* Actions */}
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <button
                 type="button"
                 onClick={() => setCustom((v) => !v)}
@@ -203,12 +208,25 @@ export default function CookieConsent() {
                 {custom ? "Hide settings" : "Customize"}
               </button>
 
-              <Button variant="outline-light" onClick={rejectAll} className="shrink-0">
-                Reject
-              </Button>
-              <Button variant="outline-light" onClick={custom ? saveChoice : acceptAll} className="shrink-0">
-                {custom ? "Save preferences" : "Accept all"}
-              </Button>
+              {/* Mobile: 2 equal-width buttons, ek hi row me (no arrow) */}
+              <div className="grid w-full grid-cols-2 gap-3 sm:hidden">
+                <button type="button" onClick={rejectAll} className={MOBILE_BTN}>
+                  Reject
+                </button>
+                <button type="button" onClick={custom ? saveChoice : acceptAll} className={MOBILE_BTN}>
+                  {custom ? "Save preferences" : "Accept all"}
+                </button>
+              </div>
+
+              {/* sm+ : original Button component */}
+              <div className="hidden items-center gap-3 sm:flex">
+                <Button variant="outline-light" onClick={rejectAll} className="shrink-0">
+                  Reject
+                </Button>
+                <Button variant="outline-light" onClick={custom ? saveChoice : acceptAll} className="shrink-0">
+                  {custom ? "Save preferences" : "Accept all"}
+                </Button>
+              </div>
             </div>
           </div>
 
