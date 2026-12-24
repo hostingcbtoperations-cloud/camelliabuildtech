@@ -6,7 +6,7 @@ import Button from "../ui/Button";
  
 /* ============================================================
    Cookie Consent — bottom BAR (Getty-style banner)
-   - Dark blue → light blue gradient
+   - Solid light blue background
    - 2 white outline buttons (transparent bg + white border),
      Button component ka "outline-light" variant
    - Pehli visit pe 1.2s baad neeche se slide-up
@@ -17,8 +17,8 @@ import Button from "../ui/Button";
 const STORAGE_KEY = "cb_cookie_consent_v1";
 const OPEN_EVENT = "cb:open-cookie-settings";
 
-/* Dark blue → light blue */
-const BAR_GRAD = "linear-gradient(90deg,#06173f 0%,#0b3a9e 35%,var(--color-brand,#1270ff) 70%,#3d9bff 100%)";
+/* Solid light blue (site ka brand blue) */
+const BAR_BG = "var(--color-brand,#0395f4)";
 
 const MOBILE_BTN =
   "flex min-h-[48px] items-center justify-center rounded-none border border-white px-2 text-center text-[14px] leading-[1.2] font-semibold text-white transition-colors active:bg-white/15";
@@ -72,12 +72,12 @@ function Toggle({ checked, onChange, disabled, label }: { checked: boolean; onCh
       disabled={disabled}
       onClick={() => onChange?.(!checked)}
       className={`relative h-[22px] w-[40px] shrink-0 rounded-none border-2 transition-all duration-300 ${
-        checked ? "border-white bg-white" : "border-white/60 bg-transparent"
+        checked ? "border-white bg-white" : "border-white bg-transparent"
       } ${disabled ? "cursor-not-allowed opacity-70" : "cursor-pointer"}`}
     >
       <span
         className={`absolute top-[2px] size-[14px] rounded-none transition-all duration-300 ${
-          checked ? "left-[20px] bg-[#0b3a9e]" : "left-[2px] bg-white/70"
+          checked ? "left-[20px] bg-[#0b3a9e]" : "left-[2px] bg-white"
         }`}
       />
     </button>
@@ -142,7 +142,7 @@ export default function CookieConsent() {
     >
       <div
         className="relative overflow-hidden rounded-none text-white shadow-[0_18px_50px_-12px_rgba(6,23,63,0.55)]"
-        style={{ background: BAR_GRAD }}
+        style={{ background: BAR_BG }}
       >
         {/* Subtle blueprint grid (BIM feel) */}
         <span
@@ -162,13 +162,13 @@ export default function CookieConsent() {
               <p className="mb-3 text-[15px] leading-6 font-bold md:hidden">Cookie settings</p>
               <ul className="grid gap-2 md:grid-cols-3 md:pr-10">
                 {rows.map((c) => (
-                  <li key={c.key} className="flex items-center gap-3 rounded-none border border-white/25 bg-white/[0.06] px-3 py-2.5">
+                  <li key={c.key} className="flex items-center gap-3 rounded-none border border-white/50 bg-white/[0.08] px-3 py-2.5">
                     <div className="min-w-0 flex-1">
                       <p className="flex items-center gap-2 text-[14px] leading-[1.2] font-bold">
                         {c.title}
-                        {c.badge && <span className="rounded-none bg-white/15 px-1.5 py-[2px] text-[9px] font-bold tracking-[0.06em] uppercase">{c.badge}</span>}
+                        {c.badge && <span className="rounded-none bg-white px-1.5 py-[2px] text-[9px] text-[#06173f] font-bold tracking-[0.06em] uppercase">{c.badge}</span>}
                       </p>
-                      <p className="mt-0.5 text-[12px] leading-[1.35] text-white/75">{c.desc}</p>
+                      <p className="mt-0.5 text-[12px] leading-[1.35] text-white">{c.desc}</p>
                     </div>
                     <Toggle label={c.title} checked={c.checked} disabled={c.disabled} onChange={c.set} />
                   </li>
@@ -181,10 +181,10 @@ export default function CookieConsent() {
           <div className="flex flex-col gap-4 sm:pr-10 lg:flex-row lg:items-center lg:gap-6">
             {/* Badge + text */}
             <div className="flex min-w-0 flex-1 flex-col items-start gap-3 sm:flex-row lg:items-center">
-              <span className="shrink-0 rounded-full bg-[#38bdf8] px-3 py-[3px] text-[12px] font-semibold text-[#06173f] sm:mt-0.5 lg:mt-0">
+              <span className="shrink-0 rounded-full bg-white px-3 py-[3px] text-[12px] font-semibold text-[#06173f] sm:mt-0.5 lg:mt-0">
                 Cookies
               </span>
-              <p className="text-[14px] leading-[1.5] text-white/95">
+              <p className="text-[14px] leading-[1.5] text-white">
                 <span id="cookie-title" className="font-semibold text-white">We value your privacy.</span>{" "}
                 We use cookies to enhance your browsing experience, analyse site traffic and deliver relevant content. See our{" "}
                 <a href="/privacy-policy" className="font-semibold underline decoration-white/50 underline-offset-4 transition-colors hover:decoration-white">
@@ -200,7 +200,7 @@ export default function CookieConsent() {
                 type="button"
                 onClick={() => setCustom((v) => !v)}
                 aria-expanded={custom}
-                className="group inline-flex items-center gap-1.5 text-[13px] font-semibold text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline"
+                className="group inline-flex items-center gap-1.5 text-[13px] font-semibold text-white underline-offset-4 transition-colors hover:text-white hover:underline"
               >
                 <span className="block size-[15px] transition-transform duration-500 group-hover:rotate-90">
                   <GearIco />
@@ -235,7 +235,7 @@ export default function CookieConsent() {
             type="button"
             onClick={rejectAll}
             aria-label="Close and reject optional cookies"
-            className="absolute top-3 right-3 grid size-8 place-items-center rounded-none p-2 text-white/80 transition-all hover:rotate-90 hover:text-white lg:top-1/2 lg:-translate-y-1/2 lg:hover:-translate-y-1/2"
+            className="absolute top-3 right-3 grid size-8 place-items-center rounded-none p-2 text-white transition-all hover:rotate-90 hover:text-white lg:top-1/2 lg:-translate-y-1/2 lg:hover:-translate-y-1/2"
           >
             <CloseIco />
           </button>
