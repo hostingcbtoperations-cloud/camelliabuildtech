@@ -72,7 +72,7 @@ export async function db<Row = LocationRow>(
 
 /** Live site: remember for an hour (saving in the admin clears it). While developing: always read again. */
 const reading = (fresh: boolean) =>
-  fresh || process.env.NODE_ENV === "development" ? ({ cache: "no-store" } as const) : { next: { revalidate: 86400 } };
+  fresh || process.env.NODE_ENV === "development" ? ({ cache: "no-store" } as const) : ({ cache: "force-cache" } as const);
 
 /** Saved page texts by kind of page. Null when the table has not been created yet. */
 export async function fetchContent(fresh = false) {
