@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import Button from "@/components/ui/Button";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { getCountries, pageContent, seoMetadata } from "./_data";
 import InView from "./_components/InView";
 import { Backdrop, CallToAction, ExtraSchema, Features, Hero, Inquiry, PlacesMarquee, SectionHead, Services } from "./_components/LocationPage";
-import Skyline from "./_components/Skyline";
 import { WorldSkyline } from "./_components/landmarks";
-import { PLACE_CARD, PlaceCard, SECTION, WRAP } from "./_components/ui";
+import { SECTION, WRAP } from "./_components/ui";
+import LocationShowcase from "./_components/LocationShowcase";
 
 export async function generateMetadata(): Promise<Metadata> {
   const c = await pageContent("index");
@@ -42,29 +41,7 @@ export default async function LocationsIndex() {
         <Backdrop src={c["places.bg"]} color="var(--cb-bg-alt)" />
         <SectionHead label={c["places.label"]} title={c["places.title"]} text={c["places.text"]} />
         <InView className={WRAP}>
-          <div className="flex flex-wrap justify-center gap-4">
-            {countries.map((x, i) => (
-              <div
-                key={x.slug}
-                style={{ "--d": `${(i % 4) * 120}ms` } as CSSProperties}
-                className={`cb-up ${PLACE_CARD} !h-[clamp(440px,33vw,620px)] w-full sm:w-[calc(50%-8px)] lg:w-[calc(25%-12px)]`}
-              >
-                <PlaceCard
-                  href={`/locations/${x.slug}`}
-                  name={x.name}
-                  // text={x.summary}
-                  picture={
-                    x.image ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={x.image} alt="" loading="lazy" className="h-full w-full object-cover" />
-                    ) : (
-                      <Skyline seed={x.slug} className="cb-draw absolute inset-x-0 bottom-[22%] h-[70%] w-full" />
-                    )
-                  }
-                />
-              </div>
-            ))}
-          </div>
+          <LocationShowcase items={countries.map((x) => ({ name: x.name, href: `/locations/${x.slug}` }))} />
         </InView>
       </section>
 

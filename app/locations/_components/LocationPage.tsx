@@ -11,8 +11,10 @@ import Hook from "./Hook";
 import InquiryForm from "./InquiryForm";
 import InView from "./InView";
 import LocationGrid, { type GridItem } from "./LocationGrid";
+import LocationShowcase, { hasMaps } from "./LocationShowcase";
 import Skyline, { placeArt } from "./Skyline";
 import { ArrowUpRight, BODY, H2, SECTION, WRAP, cut, twoLines } from "./ui";
+import CountryEmblem, { findFlag, FlagIcon } from "./CountryEmblem";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
@@ -75,6 +77,9 @@ export default function LocationPage({ content: c, seed, crumbs, note, office, i
   let next = 0;
   const cards = places.map((x) => (x.image ? x : { ...x, artId: art.ids[next++] }));
 
+  // The country and state of this page, used to pick the right maps
+  const within = crumbs.map((x) => x.name);
+
   return (
     <main>
       <JsonLd data={breadcrumbs} />
@@ -90,6 +95,7 @@ export default function LocationPage({ content: c, seed, crumbs, note, office, i
                 return (
                   <li key={x.href} className="flex items-center gap-2.5">
                     {i > 0 && <span className="text-black/35" aria-hidden="true">/</span>}
+                    <FlagIcon name={x.name} />
                     {last ? (
                       <span aria-current="page" className="text-[color:var(--cb-blue-text)]">{x.name}</span>
                     ) : (
@@ -111,6 +117,7 @@ export default function LocationPage({ content: c, seed, crumbs, note, office, i
         }
         photo={image}
         alt={c["seo.alt"]}
+        within={within}
         art={
           <>
             <Skyline seed={seed} className="cb-draw h-full w-full md:hidden" />
@@ -148,8 +155,15 @@ export default function LocationPage({ content: c, seed, crumbs, note, office, i
           <Backdrop src={c["places.bg"]} color="var(--cb-bg-alt)" />
           <SectionHead label={c["places.label"]} title={c["places.title"]} text={c["places.text"]} />
           <InView className={WRAP}>
-            {art.symbols}
-            <LocationGrid items={cards} featuredCount={featuredCount} allLabel={c["places.button"]} />
+            {/* Map strip, as on the main locations page. The photo grid shows only when most places have no map. */}
+            {hasMaps(places, within) ? (
+              <LocationShowcase items={places} within={within} featuredCount={featuredCount} allLabel={c["places.button"]} />
+            ) : (
+              <>
+                {art.symbols}
+                <LocationGrid items={cards} featuredCount={featuredCount} allLabel={c["places.button"]} />
+              </>
+            )}
           </InView>
         </section>
       )}
@@ -200,6 +214,7 @@ export function Hero({
   photo,
   alt = "",
   veil,
+  within = [],
 }: {
   top: ReactNode;
   /** One line of text per line on the page. */
@@ -211,7 +226,10 @@ export function Hero({
   alt?: string;
   /** Width of the white overlay over the drawing. Slanted when not set. */
   veil?: string;
+  /** Names in the breadcrumb. With a country in it, its flag and map show on the right. */
+  within?: string[];
 }) {
+  const flag = findFlag(within);
   return (
     <section
       className="cb-now relative flex min-h-svh flex-col overflow-hidden [html:has(#promo-bar)_&]:min-h-[calc(100svh-var(--promo-h,48px))]"
@@ -223,12 +241,12 @@ export function Hero({
           <img src={photo} alt={alt} fetchPriority="high" className="cb-zoom h-full w-full object-cover" />
           {/* White overlay: light over the whole photo, strong behind the text */}
           <div className="absolute inset-0 bg-[var(--hero)] opacity-85 md:opacity-10" />
-          <div className="cb-sheet absolute inset-0 hidden bg-[var(--hero)] opacity-95 [clip-path:polygon(0_0,80%_0,64%_100%,0_100%)] md:block" />
+          <div className={`cb-sheet absolute inset-0 hidden bg-[var(--hero)] md:block ${flag ? "opacity-[0.97] [clip-path:polygon(0_0,70%_0,54%_100%,0_100%)]" : "opacity-95 [clip-path:polygon(0_0,80%_0,64%_100%,0_100%)]"}`} />
         </div>
       ) : (
         <>
         {/* Slanted light blue panel behind the buildings */}
-        <div aria-hidden="true" className="absolute inset-0 hidden bg-[#dcecf9] [clip-path:polygon(82%_0,100%_0,100%_100%,60%_100%)] md:block" />
+        <div aria-hidden="true" className={`absolute inset-0 hidden bg-[#dcecf9] md:block ${flag ? "[clip-path:polygon(71%_0,100%_0,100%_100%,55%_100%)]" : "[clip-path:polygon(82%_0,100%_0,100%_100%,60%_100%)]"}`} />
         <div
           aria-hidden="true"
           className="cb-leave pointer-events-none absolute inset-x-0 bottom-0 flex h-[34%] items-end md:h-[82%]"
@@ -242,9 +260,27 @@ export function Hero({
         </div>
         </>
       )}
+      {flag && (
+        <>
+          {/* Three stripes in the colours of the flag, along the slanted edge */}
+          <div aria-hidden="true" className="absolute inset-0 hidden md:block">
+            {flag.colors.map((color, i) => (
+              <span
+                key={i}
+                className="absolute inset-0"
+                style={{ background: color, clipPath: `polygon(${70 + i * 0.7}% 0,${70.7 + i * 0.7}% 0,${54.7 + i * 0.7}% 100%,${54 + i * 0.7}% 100%)` }}
+              />
+            ))}
+          </div>
+          {/* Phones: below the buttons. Larger screens: in the sky of the photo. */}
+          <div aria-hidden="true" className="cb-up pointer-events-none absolute inset-x-5 bottom-[3svh] h-[27svh] md:inset-x-auto md:top-[calc(var(--cb-header)+7%)] md:right-[3.5%] md:bottom-auto md:h-[46%] md:w-[28%]" style={delay(500)}>
+            <CountryEmblem within={within} className="h-full w-full" />
+          </div>
+        </>
+      )}
       <div className={`${WRAP} flex flex-1 flex-col justify-center pt-[calc(var(--cb-header)+clamp(12px,2.6vh,28px))] pb-[34svh] md:pb-[clamp(20px,5vh,72px)]`}>
         <div className="cb-up mb-[clamp(16px,3vh,32px)]">{top}</div>
-        <h1 className="m-0 text-[clamp(40px,10.6vw,60px)] leading-[0.98] font-bold tracking-[-0.055em] text-black md:text-[clamp(48px,min(8.6vw,18.4vh-48px),132px)] md:leading-[0.92] md:tracking-[-0.045em]">
+        <h1 className={`m-0 text-[clamp(40px,10.6vw,60px)] leading-[0.98] font-bold tracking-[-0.055em] text-black md:leading-[0.92] md:tracking-[-0.045em] ${flag ? "md:text-[clamp(44px,min(6.3vw,18.4vh-48px),132px)]" : "md:text-[clamp(48px,min(8.6vw,18.4vh-48px),132px)]"}`}>
           {title.split("\n").filter((l) => l.trim()).map((l, i) => (
             <Line key={i} ms={i * 150}><Rich text={l} /> </Line>
           ))}
