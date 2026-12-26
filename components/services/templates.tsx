@@ -21,6 +21,7 @@ import DetailFaq from "./detail/DetailFaq";
 import RenderingHero from "./rendering/RenderingHero";
 import StatsRow from "./rendering/StatsRow";
 import Showcase from "./rendering/Showcase";
+import RenderCompare from "./rendering/RenderCompare";
 import WhyWork from "./rendering/WhyWork";
 import RenderTestimonials from "./rendering/RenderTestimonials";
 import CenteredFaq from "./rendering/CenteredFaq";
@@ -126,6 +127,7 @@ function RenderingTemplate({
       <StatsRow stats={page.stats} />
       <Showcase data={page.showcase} />
       <WhyWork data={page.why} />
+      <RenderCompare />
       <RenderTestimonials data={page.testimonials} />
       <CenteredFaq faq={page.faq} />
       <ServiceInsights {...page.insights} category={page.slug || slug} />

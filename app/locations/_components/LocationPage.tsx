@@ -13,6 +13,7 @@ import InView from "./InView";
 import LocationGrid, { type GridItem } from "./LocationGrid";
 import Skyline, { placeArt } from "./Skyline";
 import { ArrowUpRight, BODY, H2, SECTION, WRAP, cut, twoLines } from "./ui";
+import LocationShowcase, { hasMaps } from "./LocationShowcase";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
@@ -148,8 +149,15 @@ export default function LocationPage({ content: c, seed, crumbs, note, office, i
           <Backdrop src={c["places.bg"]} color="var(--cb-bg-alt)" />
           <SectionHead label={c["places.label"]} title={c["places.title"]} text={c["places.text"]} />
           <InView className={WRAP}>
-            {art.symbols}
-            <LocationGrid items={cards} featuredCount={featuredCount} allLabel={c["places.button"]} />
+            {/* Countries show as the map strip; states and cities keep the grid */}
+            {hasMaps(places) ? (
+              <LocationShowcase items={places} />
+            ) : (
+              <>
+                {art.symbols}
+                <LocationGrid items={cards} featuredCount={featuredCount} allLabel={c["places.button"]} />
+              </>
+            )}
           </InView>
         </section>
       )}
