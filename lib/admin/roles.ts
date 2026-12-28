@@ -14,6 +14,7 @@ export const SECTIONS = [
   { key: "services", label: "Services (view, edit)", page: "/admin/services", api: /^service/ },
   { key: "services_manage", label: "Services (add, delete)", page: "/admin/services", api: /^service/ },
   { key: "architects", label: "Virtual Architects", page: "/admin/virtual-architect-assistants", api: /^(virtual-architect|assistant)/ },
+  { key: "locations", label: "Locations (add, edit, delete)", page: "/admin/locations", api: /^location/ },
   { key: "google", label: "Google Index & Rank", page: "/admin/google-index", api: /^(google|index|rank)/ },
   { key: "redirects", label: "Redirects", page: "/admin/redirects", api: /^redirect/ },
   { key: "analytics", label: "Analytics", page: "/admin/analytics", api: /^analytics/ },
@@ -62,7 +63,7 @@ export function canAccess(access: Access | null, path: string, method = "GET"): 
   if (api) {
     const folder = api[1] ?? "";
     const rest = api[2] ?? "";
-    if (/^(image|media|upload)/.test(folder)) return services || has("seo") || has("posts") || has("architects");
+    if (/^(image|media|upload)/.test(folder)) return services || has("seo") || has("posts") || has("architects") || has("locations");
     if (/^page-content/.test(folder)) return services || has("seo") || has("architects");
     if (/^service/.test(folder)) {
       const addOrDelete = method === "DELETE" || (method === "POST" && !rest) || rest.startsWith("/import");
