@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { COUNTRY_MAPS, type PlaceMap } from "./place-maps";
 import { ArrowUpRight } from "./ui";
+import { locationMapAsset } from "./location-art";
 
 type Place = { name: string; href: string };
 /** `pin` is missing when the position of a city is not known. */
@@ -172,11 +173,11 @@ function Strip({ boxes, columns, id, moving = false }: { boxes: Box[]; columns: 
                       className={`absolute top-[20px] right-[84px] h-[92px] w-auto overflow-visible text-[color:var(--cb-blue)] transition-[color] sm:top-[8%] sm:right-[6.09%] sm:h-[67.67%] ${EASE} group-hover:text-white group-focus-visible:text-white`}
                     >
                       <defs>
-                        <pattern id={dots} width="5" height="5" patternUnits="userSpaceOnUse">
-                          <circle cx="2.5" cy="2.5" r="1.5" fill="currentColor" />
-                        </pattern>
+                        <mask id={dots} x={-1} y={-1} width={map.width + 2} height={142} maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+                          <image href={locationMapAsset(map)} x={-1} y={-1} width={map.width + 2} height={142} />
+                        </mask>
                       </defs>
-                      <path d={map.path} fill={`url(#${dots})`} stroke="currentColor" strokeWidth="0.8" strokeLinejoin="round" />
+                      <rect x={-1} y={-1} width={map.width + 2} height={142} fill="currentColor" mask={`url(#${dots})`} />
                       {map.pin && (
                         <>
                           {moving && (
