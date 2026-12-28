@@ -47,3 +47,5 @@ export default async function CityPage({ params }: Props) {
     />
   );
 }
+
+export const dynamicParams = false;

@@ -41,3 +41,5 @@ export default async function CountryPage({ params }: Props) {
     />
   );
 }
+
+export const dynamicParams = false;
