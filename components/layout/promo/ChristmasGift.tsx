@@ -1026,7 +1026,7 @@ function Sent({ name, onClose }: { name: string; onClose: () => void }) {
         >
           Done
         </button>
-        <Link
+        <Link prefetch={false}
           href="/services"
           onClick={onClose}
           className="inline-flex h-12 items-center gap-2 px-6 text-[15px] font-bold text-slate-700 ring-1 ring-slate-300 transition-colors hover:bg-white hover:text-slate-950"

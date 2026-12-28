@@ -72,7 +72,7 @@ export function Portfolio({ data }: { data: P["portfolio"] }) {
             return (
               <Reveal key={i} delay={(i % 3) * 110} className="col-span-12 sm:col-span-6 lg:[grid-column:span_var(--span)/span_var(--span)]" style={{ "--span": item.span } as CSSProperties}>
                 {item.href
-                  ? <Link href={item.href} className="group relative m-0 block h-80 overflow-hidden text-white lg:h-[420px]">{inner}</Link>
+                  ? <Link prefetch={false} href={item.href} className="group relative m-0 block h-80 overflow-hidden text-white lg:h-[420px]">{inner}</Link>
                   : <figure className="group relative m-0 block h-80 overflow-hidden text-white lg:h-[420px]">{inner}</figure>}
               </Reveal>
             );
@@ -157,7 +157,7 @@ export function RelatedServices({ data }: { data: P["related"] }) {
         <div className="mt-14 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {data && data.items.map((item, i) => (
             <Reveal key={item.title} delay={(i % 3) * 120} className="h-full">
-              <Link href={item.href} className="group flex h-full flex-col text-inherit no-underline transition duration-300 hover:-translate-y-2 hover:shadow-[0_18px_40px_rgba(0,0,0,0.18)] bg-[#1b273c]">
+              <Link prefetch={false} href={item.href} className="group flex h-full flex-col text-inherit no-underline transition duration-300 hover:-translate-y-2 hover:shadow-[0_18px_40px_rgba(0,0,0,0.18)] bg-[#1b273c]">
                 <span className="relative block h-[220px] overflow-hidden"><img src={item.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.07]" /></span>
                 <span className="flex flex-1 flex-col p-6">
                   <h3 className="m-0 mb-3 text-[17px] font-extrabold leading-snug">{item.title} <em className="not-italic text-[#8090a8]">↗</em></h3>
@@ -214,7 +214,7 @@ export function Latest({ data }: { data: P["latest"] }) {
         <div className="mt-14 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {data.items.map((item, i) => (
             <Reveal key={item.title} delay={i * 120} className="h-full">
-              <Link href={item.href} className="group flex h-full flex-col text-inherit no-underline transition duration-300 hover:-translate-y-2 hover:shadow-[0_18px_40px_rgba(0,0,0,0.18)] border border-[#e8ecf2] bg-[#FAF9F6] hover:border-[#8ed0ff]">
+              <Link prefetch={false} href={item.href} className="group flex h-full flex-col text-inherit no-underline transition duration-300 hover:-translate-y-2 hover:shadow-[0_18px_40px_rgba(0,0,0,0.18)] border border-[#e8ecf2] bg-[#FAF9F6] hover:border-[#8ed0ff]">
                 <span className="relative block h-[220px] overflow-hidden">
                   <img src={item.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.07]" />
                   <span className="absolute right-3 top-3 bg-[#FAF9F6] px-2.5 py-1 text-[10px] font-extrabold uppercase text-[#10182b]">{item.tag}</span>

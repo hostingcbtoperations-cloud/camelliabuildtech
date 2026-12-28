@@ -155,7 +155,7 @@ function Strip({ boxes, columns, id, moving = false }: { boxes: Box[]; columns: 
           const dots = `cb-map-dots-${id}${i}`;
           return (
             <li key={href} className="min-w-0 shadow-[-1px_-1px_0_rgba(11,58,99,.15)]">
-              <Link
+              <Link prefetch={false}
                 href={href}
                 className="group relative isolate block h-[132px] overflow-hidden text-black no-underline transition-colors duration-300 hover:text-white focus-visible:text-white focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-black sm:aspect-[460/300] sm:h-auto"
               >

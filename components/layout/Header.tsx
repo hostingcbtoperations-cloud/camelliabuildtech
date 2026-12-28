@@ -353,7 +353,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
             />
           </button>
 
-          <Link href="/" className="relative flex shrink-0 items-center">
+          <Link prefetch={false} href="/" className="relative flex shrink-0 items-center">
             {/* logo: BADA (pehle 44px, ab 56px; mobile 40px / 34px) */}
             {/* <img src={LOGO} alt="Camellia Buildtech" className="block h-14 w-auto max-w-[270px] max-md:h-10 max-xs:h-[34px]" /> */}
             <img
@@ -385,7 +385,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
               className="group/dd max-md:w-full max-md:border-b max-md:border-slate-100"
               onMouseLeave={() => setMegaClosed(false)}
             >
-              <Link
+              <Link prefetch={false}
                 href="/services"
                 aria-expanded={servicesOpen}
                 onClick={(e) =>
@@ -439,7 +439,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
                           const on = (l1 ?? 0) === i;
                           return (
                             <li key={c.title}>
-                              <Link
+                              <Link prefetch={false}
                                 href={fix(c.href)}
                                 onMouseEnter={() => {
                                   setL1(i);
@@ -476,7 +476,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
                         })}
                         {/* sab services ka page */}
                         <li className="mx-6 mt-auto border-t border-slate-200 pt-4">
-                          <Link
+                          <Link prefetch={false}
                             href="/services"
                             onClick={closeMega}
                             className={cn(
@@ -498,7 +498,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
 
                       {/* ---- 2) groups ---- */}
                       <div className="overflow-y-auto border-r border-slate-100 px-8 py-7">
-                        <Link
+                        <Link prefetch={false}
                           href={fix(cat.href)}
                           onClick={closeMega}
                           className={cn(
@@ -514,7 +514,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
                             const on = (l2 ?? 0) === j;
                             return (
                               <li key={g.title}>
-                                <Link
+                                <Link prefetch={false}
                                   href={fix(g.href)}
                                   onMouseEnter={() => setL2(j)}
                                   onFocus={() => setL2(j)}
@@ -543,7 +543,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
                       <div className="overflow-y-auto px-8 py-7">
                         {grp && (
                           <>
-                            <Link
+                            <Link prefetch={false}
                               href={fix(grp.href)}
                               onClick={closeMega}
                               className="mb-5 block border-b border-slate-100 pb-5 text-[18px] leading-[1.3] font-semibold tracking-[-0.02em] text-brand transition-opacity hover:opacity-80"
@@ -556,7 +556,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
                                 const current = pathname === href;
                                 return (
                                   <li key={link.label}>
-                                    <Link
+                                    <Link prefetch={false}
                                       href={href}
                                       onClick={closeMega}
                                       aria-current={
@@ -592,7 +592,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
               <Collapse open={servicesOpen}>
                 <ul className="pb-2 pl-3.5 md:hidden">
                   <li>
-                    <Link
+                    <Link prefetch={false}
                       href="/services"
                       aria-current={
                         pathname === "/services" ? "page" : undefined
@@ -613,7 +613,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
                     const on1 = l1 === i;
                     return (
                       <li key={cat.title}>
-                        <Link
+                        <Link prefetch={false}
                           href={fix(cat.href)}
                           aria-expanded={on1}
                           onClick={(e) =>
@@ -636,7 +636,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
                               const on2 = on1 && l2 === j;
                               return (
                                 <li key={g.title}>
-                                  <Link
+                                  <Link prefetch={false}
                                     href={fix(g.href)}
                                     aria-expanded={on2}
                                     onClick={(e) =>
@@ -657,7 +657,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
                                     <ul className="pl-3.5">
                                       {g.links.map((link) => (
                                         <li key={link.label}>
-                                          <Link
+                                          <Link prefetch={false}
                                             href={fix(link.href)}
                                             aria-current={
                                               pathname === fix(link.href)
@@ -693,7 +693,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
 
             {/* Locations: simple link */}
             <li className="relative max-md:w-full max-md:border-b max-md:border-slate-100">
-              <Link
+              <Link prefetch={false}
                 href="/locations"
                 aria-current={pathname === "/locations" ? "page" : undefined}
                 className={cn(topLink, "text-black")}
@@ -707,7 +707,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
                 key={link.label}
                 className="relative max-md:w-full max-md:border-b max-md:border-slate-100"
               >
-                <Link
+                <Link prefetch={false}
                   href={fix(link.href)}
                   aria-current={
                     pathname === fix(link.href) ? "page" : undefined
@@ -722,7 +722,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
 
             {/* Mobile only: quote + call */}
             <li className="mt-4 flex flex-col gap-3 md:hidden">
-              <Link
+              <Link prefetch={false}
                 href="/contact"
                 className="flex h-12 items-center justify-center gap-2 bg-brand text-[15px] font-bold tracking-[-0.02em] text-white transition-colors active:bg-brand-dark"
               >
@@ -763,7 +763,7 @@ export default function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
           {/* GET A QUOTE: arrow box ~60px chauda.
             Default: BLUE box (button jaisa same rang) + white arrow, beech me patli white line.
             Hover: white fill + blue (brand) arrow */}
-          <Link
+          <Link prefetch={false}
             href="/contact"
             className="group/roll flex h-full shrink-0 items-stretch bg-brand text-white"
           >

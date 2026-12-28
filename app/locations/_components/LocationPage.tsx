@@ -99,7 +99,7 @@ export default function LocationPage({ content: c, seed, crumbs, note, office, i
                     {last ? (
                       <span aria-current="page" className="text-[color:var(--cb-blue-text)]">{x.name}</span>
                     ) : (
-                      <Link href={x.href} className="text-black/65 hover:text-black hover:underline">{x.name}</Link>
+                      <Link prefetch={false} href={x.href} className="text-black/65 hover:text-black hover:underline">{x.name}</Link>
                     )}
                   </li>
                 );
@@ -529,7 +529,7 @@ export function Services({ content: c, tint = false }: { content: Content; tint?
                     {parseItems(get("items")).map((x) => (
                       <li key={x.label} className="border-b border-white/18">
                         {x.href ? (
-                          <Link href={x.href} className="group/row flex items-center justify-between gap-3 py-3.5 text-white/85 transition-[color,padding] duration-300 hover:pl-2 hover:text-white focus-visible:pl-2 focus-visible:text-white motion-reduce:transition-none">
+                          <Link prefetch={false} href={x.href} className="group/row flex items-center justify-between gap-3 py-3.5 text-white/85 transition-[color,padding] duration-300 hover:pl-2 hover:text-white focus-visible:pl-2 focus-visible:text-white motion-reduce:transition-none">
                             <span>{x.label}</span>
                             <ArrowUpRight className={SERVICE_ARROW} />
                           </Link>

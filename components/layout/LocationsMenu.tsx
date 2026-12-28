@@ -89,7 +89,7 @@ export default function LocationsMenu() {
       className="group/loc max-md:w-full max-md:border-b max-md:border-slate-100"
       onMouseLeave={() => setClosed(false)}
     >
-      <Link
+      <Link prefetch={false}
         href="/locations"
         aria-expanded={open}
         aria-current={pathname === "/locations" ? "page" : undefined}
@@ -126,7 +126,7 @@ export default function LocationsMenu() {
                 const on = c === country;
                 return (
                   <li key={c.href}>
-                    <Link
+                    <Link prefetch={false}
                       href={c.href}
                       onMouseEnter={() => setActive(i)}
                       onFocus={() => setActive(i)}
@@ -152,7 +152,7 @@ export default function LocationsMenu() {
                 );
               })}
               <li className="mx-6 mt-auto border-t border-slate-200 pt-4">
-                <Link
+                <Link prefetch={false}
                   href="/locations"
                   onClick={close}
                   className={cn(
@@ -167,7 +167,7 @@ export default function LocationsMenu() {
             </ul>
 
             <div className="overflow-y-auto px-8 py-7">
-              <Link
+              <Link prefetch={false}
                 href={country.href}
                 onClick={close}
                 className="mb-5 flex items-center gap-2 border-b border-slate-100 pb-5 text-[22px] leading-[1.2] font-semibold tracking-[-0.03em] text-brand transition-opacity hover:opacity-80 [&_svg]:!size-5 [&_svg]:shrink-0"
@@ -178,7 +178,7 @@ export default function LocationsMenu() {
               <ul className="grid grid-cols-2 gap-x-3 gap-y-1 lg:grid-cols-3">
                 {country.states.map((s) => (
                   <li key={s.href}>
-                    <Link
+                    <Link prefetch={false}
                       href={s.href}
                       onClick={close}
                       aria-current={pathname === s.href ? "page" : undefined}
@@ -196,7 +196,7 @@ export default function LocationsMenu() {
                 ))}
               </ul>
               {country.total > country.states.length && (
-                <Link
+                <Link prefetch={false}
                   href={country.href}
                   onClick={close}
                   className={cn(
@@ -217,7 +217,7 @@ export default function LocationsMenu() {
       <Collapse open={open}>
         <ul className="pb-2 pl-3.5">
           <li>
-            <Link href="/locations" className={mobileLink}>
+            <Link prefetch={false} href="/locations" className={mobileLink}>
               All Locations
               <ArrowUpRight size={14} />
             </Link>
@@ -238,14 +238,14 @@ export default function LocationsMenu() {
                 <Collapse open={on}>
                   <ul className="pl-3.5">
                     <li>
-                      <Link href={c.href} className={mobileLink}>
+                      <Link prefetch={false} href={c.href} className={mobileLink}>
                         {`All ${c.name}`}
                         <ArrowUpRight size={14} />
                       </Link>
                     </li>
                     {c.states.map((s) => (
                       <li key={s.href}>
-                        <Link
+                        <Link prefetch={false}
                           href={s.href}
                           aria-current={pathname === s.href ? "page" : undefined}
                           className={cn(mobileLink, pathname === s.href && "text-brand")}

@@ -120,7 +120,7 @@ export default function LegalPage({ doc }: { doc: LegalDoc }) {
         />
         <div className="relative mx-auto w-full max-w-[1240px] px-6">
           <nav aria-label="Breadcrumb" className="mb-7 flex gap-2.5 text-sm text-white/60">
-            <Link href="/" className="text-white/85 transition hover:text-white">
+            <Link prefetch={false} href="/" className="text-white/85 transition hover:text-white">
               Home
             </Link>
             <span>/</span>

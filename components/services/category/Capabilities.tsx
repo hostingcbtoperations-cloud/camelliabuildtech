@@ -173,7 +173,7 @@ export default function Capabilities({ data }: Props) {
                     "lg:text-[35.84px] lg:leading-[35.84px] lg:tracking-[-1.4336px]",
                   )}
                 >
-                  <Link href={item.href} className="outline-none after:absolute after:inset-0 after:z-0 focus-visible:underline">
+                  <Link prefetch={false} href={item.href} className="outline-none after:absolute after:inset-0 after:z-0 focus-visible:underline">
                     {item.title}
                   </Link>
                 </h3>

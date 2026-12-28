@@ -82,7 +82,7 @@ export default function MoreServices({
               key={s.href}
               className={cn(line && "border-b border-white/15")}
             >
-              <Link
+              <Link prefetch={false}
                 href={s.href}
                 aria-current={on ? "page" : undefined}
                 className={cn(

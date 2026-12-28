@@ -87,7 +87,7 @@ export default function Pipeline({ data }: { data: ArchRenderingService["pipelin
           {data.steps.map((item, i) => (
             <img key={item.label} src={item.image} alt={item.heading} className={`absolute inset-0 h-full w-full object-cover transition duration-700 ${i === active ? "scale-100 opacity-100" : "scale-[1.08] opacity-0"}`} />
           ))}
-          <Link href={data.button.href} className="group/btn flex items-stretch bg-[#0096f5] text-[13px] font-extrabold text-white no-underline transition-colors hover:bg-[#007dd1] absolute bottom-8 right-6">
+          <Link prefetch={false} href={data.button.href} className="group/btn flex items-stretch bg-[#0096f5] text-[13px] font-extrabold text-white no-underline transition-colors hover:bg-[#007dd1] absolute bottom-8 right-6">
             <span className="px-8 py-[17px]">{data.button.label}</span><i className="grid w-[52px] place-items-center border-l border-white/30 not-italic transition-transform group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5">↗</i>
           </Link>
         </div>
