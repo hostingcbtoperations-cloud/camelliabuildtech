@@ -404,6 +404,11 @@ export default function LocationsAdmin() {
           className={`${INPUT} !mt-0 sm:!w-72`}
         />
         <div className="flex flex-wrap gap-3">
+          {parent && (
+            <button type="button" className={PLAIN} disabled={busy} onClick={() => { go(path.slice(0, -1)); setPageRow(parent.id); }}>
+              Edit {parent.name} Page
+            </button>
+          )}
           <label className={`${PLAIN} cursor-pointer focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#0295f6] ${busy ? "pointer-events-none opacity-50" : ""}`}>
             Upload Many Photos
             <input
@@ -469,7 +474,7 @@ export default function LocationsAdmin() {
                   <a href={urlOf(row)} target="_blank" rel="noreferrer" className="hover:underline">View</a>
                 )}
                 <button type="button" disabled={busy} onClick={() => { setEditing({ row, level }); window.scrollTo({ top: 0 }); }} className="hover:underline">Edit</button>
-                <button type="button" disabled={busy} onClick={() => { setPageRow(row.id); setEditing(null); setMessage(null); window.scrollTo({ top: 0 }); }} className="hover:underline">Page &amp; SEO</button>
+                <button type="button" disabled={busy} onClick={() => { setPageRow(row.id); setEditing(null); setMessage(null); window.scrollTo({ top: 0 }); }} className="hover:underline">Edit Page Sections</button>
                 <button type="button" disabled={busy} onClick={() => toggle(row)} className="hover:underline">{row.published ? "Hide" : "Show"}</button>
                 <button type="button" disabled={busy} onClick={() => remove(row)} className="text-red-700 hover:underline">Delete</button>
               </div>

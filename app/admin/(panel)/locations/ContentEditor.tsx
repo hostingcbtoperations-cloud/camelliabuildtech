@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { fill, sectionsFor, type Content, type Field, type PageKind, type Tokens } from "@/app/locations/_data/page-content";
 
 const BTN = "px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0295f6]";
 const INPUT = "mt-1.5 block w-full border border-black/25 bg-white px-3 py-2.5 text-[15px] text-black focus:border-[#0295f6] focus:outline-none focus:ring-1 focus:ring-[#0295f6]";
 
-/** Edits every text and photo of one page, or of all pages of one kind. */
+/** Edits one page, or all pages of one kind. Every section opens and saves on its own. */
 export default function ContentEditor({
   kind,
   base,
@@ -41,78 +41,129 @@ export default function ContentEditor({
   onDirty: (dirty: boolean) => void;
 }) {
   const start = (key: string) => (tokens ? fill(base[key] ?? "", tokens) : (base[key] ?? ""));
+  const sections = sectionsFor(kind, single);
   const [values, setValues] = useState<Content>(saved);
-  const [dirty, setDirty] = useState(false);
-  const mark = (on: boolean) => {
-    setDirty(on);
-    onDirty(on);
-  };
+  const [stored, setStored] = useState<Content>(saved); // what the server has now
+  const [results, setResults] = useState<Record<string, "saved" | "failed">>({}); // by section title
 
-  const set = (key: string, value: string) => {
+  /** An empty text means the default, so it counts as no change. */
+  const own = (from: Content, key: string) => (from[key]?.trim() ? from[key] : undefined);
+  const isDirty = (fields: Field[]) => fields.some((f) => own(values, f.key) !== own(stored, f.key));
+  const dirtyCount = sections.filter((s) => isDirty(s.fields)).length;
+  const dirty = dirtyCount > 0;
+
+  const report = useRef(onDirty);
+  useEffect(() => {
+    report.current = onDirty;
+  });
+  useEffect(() => {
+    report.current(dirty);
+  }, [dirty]);
+
+  const set = (key: string, value: string) =>
     setValues((all) => {
       const next = { ...all, [key]: value };
       if (value === start(key)) delete next[key];
       return next;
     });
-    mark(true);
+
+  /** Copies the given fields from one set of texts into another. */
+  const merge = (into: Content, from: Content, fields: Field[]) => {
+    const next = { ...into };
+    for (const { key } of fields) {
+      const text = own(from, key);
+      if (text === undefined) delete next[key];
+      else next[key] = text;
+    }
+    return next;
   };
 
-  async function submit(e: FormEvent) {
-    e.preventDefault();
-    const changes = Object.fromEntries(Object.entries(values).filter(([, v]) => v.trim()));
-    if (await onSave(changes)) {
-      setValues(changes);
-      mark(false);
+  /** Saves only the given sections. Unsaved texts in the others stay unsaved. */
+  async function save(chosen: typeof sections) {
+    const fields = chosen.flatMap((s) => s.fields);
+    const next = merge(stored, values, fields);
+    const ok = await onSave(next);
+    if (ok) {
+      setStored(next);
+      setValues((all) => merge(all, next, fields));
     }
+    setResults((all) => ({ ...all, ...Object.fromEntries(chosen.map((s) => [s.title, ok ? "saved" : "failed"] as const)) }));
   }
 
   return (
-    <form onSubmit={submit}>
+    <div>
       {tokenHelp && (
         <p className="mb-5 border-l-4 border-[#0295f6] bg-white px-4 py-3 text-sm leading-relaxed">
           Words in curly brackets change on each page. Keep them as they are. {tokenHelp}
         </p>
       )}
       <div className="space-y-3">
-        {sectionsFor(kind, single).map((section, i) => {
-          const changed = section.fields.filter((f) => values[f.key] !== undefined).length;
+        {sections.map((section, i) => {
+          const changed = section.fields.filter((f) => own(values, f.key) !== undefined).length;
+          const unsaved = isDirty(section.fields);
+          const result = results[section.title];
           return (
             <details key={section.title} open={i === 0} className="group border border-black/10 bg-white">
-              <summary className="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-[17px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0295f6]">
+              <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-4 text-[17px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0295f6] [&::-webkit-details-marker]:hidden">
                 {section.title}
-                <span className="text-sm font-normal text-black/60">{changed ? `${changed} changed` : "Default"}</span>
+                <span className="flex items-center gap-4 text-sm font-normal text-black/60">
+                  {unsaved ? <span className="font-medium text-[#8a4b00]">Unsaved</span> : changed ? `${changed} changed` : "Default"}
+                  <span className="border border-black/25 px-3 py-1.5 font-semibold text-black group-open:hidden">Edit Section</span>
+                  <span className="hidden border border-black/25 px-3 py-1.5 font-semibold text-black group-open:inline">Close</span>
+                </span>
               </summary>
-              <div className="grid gap-5 border-t border-black/10 p-5 sm:grid-cols-2">
-                {section.title === "SEO" && (
-                  <div className="border border-black/10 bg-[#ffffff] p-5 sm:col-span-2">
-                    <p className="mb-2 text-[13px] text-black/60">Google preview</p>
-                    <p className="text-sm break-all text-[#4d5156]">camelliabuildtech.com{path.replace(/\//g, " › ")}</p>
-                    <p className="mt-1 text-xl leading-snug text-[#1a0dab]">{cut(values["seo.title"] ?? start("seo.title"), 60)}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-[#4d5156]">{cut(values["seo.description"] ?? start("seo.description"), 160)}</p>
-                  </div>
-                )}
-                {section.fields.map((field) => (
-                  <FieldRow
-                    key={field.key}
-                    field={field}
-                    value={values[field.key] ?? start(field.key)}
-                    changed={values[field.key] !== undefined}
-                    onChange={(v) => set(field.key, v)}
-                    onReset={() => set(field.key, start(field.key))}
-                    upload={upload}
-                  />
-                ))}
-              </div>
+              <form
+                className="border-t border-black/10"
+                onSubmit={(e: FormEvent) => {
+                  e.preventDefault();
+                  if (!busy && unsaved) save([section]);
+                }}
+              >
+                {/* Locked while saving, so nothing typed meanwhile is lost. */}
+                <fieldset disabled={busy} className="grid min-w-0 gap-5 p-5 sm:grid-cols-2">
+                  {section.title === "SEO" && (
+                    <div className="border border-black/10 bg-[#ffffff] p-5 sm:col-span-2">
+                      <p className="mb-2 text-[13px] text-black/60">Google preview</p>
+                      <p className="text-sm break-all text-[#4d5156]">camelliabuildtech.com{path.replace(/\//g, " › ")}</p>
+                      <p className="mt-1 text-xl leading-snug text-[#1a0dab]">{cut(values["seo.title"] ?? start("seo.title"), 60)}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-[#4d5156]">{cut(values["seo.description"] ?? start("seo.description"), 160)}</p>
+                    </div>
+                  )}
+                  {section.fields.map((field) => (
+                    <FieldRow
+                      key={field.key}
+                      field={field}
+                      value={values[field.key] ?? start(field.key)}
+                      changed={values[field.key] !== undefined}
+                      onChange={(v) => set(field.key, v)}
+                      onReset={() => set(field.key, start(field.key))}
+                      upload={upload}
+                    />
+                  ))}
+                </fieldset>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-black/10 px-5 py-4">
+                  <button disabled={busy || !unsaved} className={`${BTN} bg-[#0295f6] text-white hover:bg-black`}>{busy ? "Saving…" : "Save Section"}</button>
+                  {unsaved && (
+                    <button type="button" disabled={busy} onClick={() => setValues((all) => merge(all, stored, section.fields))} className="text-sm font-medium text-[#0069b4] hover:underline">Undo changes</button>
+                  )}
+                  {changed > 0 && (
+                    <button type="button" disabled={busy} onClick={() => setValues((all) => merge(all, {}, section.fields))} className="text-sm font-medium text-[#0069b4] hover:underline">Use default for all</button>
+                  )}
+                  <span role="status" className="text-sm text-black/65">
+                    {busy ? "" : result === "failed" && unsaved ? "Not saved. The reason is at the top of the page." : unsaved ? "Not saved yet." : result === "saved" ? "Section saved." : ""}
+                  </span>
+                </div>
+              </form>
             </details>
           );
         })}
       </div>
       <div className="sticky bottom-0 mt-4 flex flex-wrap items-center gap-4 border-t border-black/15 bg-[#eef2f5] py-4">
-        <button disabled={busy || !dirty} className={`${BTN} bg-[#0295f6] text-white hover:bg-black`}>{busy ? "Saving…" : "Save Changes"}</button>
+        <button type="button" disabled={busy || !dirty} onClick={() => save(sections.filter((s) => isDirty(s.fields)))} className={`${BTN} bg-[#0295f6] text-white hover:bg-black`}>{busy ? "Saving…" : "Save All Sections"}</button>
         {viewUrl && <a href={viewUrl} target="_blank" rel="noreferrer" className="text-sm font-medium text-[#0069b4] hover:underline">View page</a>}
-        {dirty && <span className="text-sm text-black/65">You have unsaved changes.</span>}
+        {dirty && <span className="text-sm text-black/65">{dirtyCount} section{dirtyCount === 1 ? " has" : "s have"} unsaved changes.</span>}
       </div>
-    </form>
+    </div>
   );
 }
 
