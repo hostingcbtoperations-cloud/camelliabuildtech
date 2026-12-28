@@ -61,7 +61,7 @@ async function main() {
   if (step === "token") {
     if (!existsSync("public")) throw new Error("public folder nahi mila. Script ko project ke root (package.json wale folder) se chalao");
     writeFileSync(`public/${token}`, content);
-    console.log(`Ban gayi: public/${token}\nAb site deploy karo, phir ye link khol kar dekho: ${SITE}${token}`);
+    
     return;
   }
 
@@ -73,7 +73,7 @@ async function main() {
   const { siteEntry = [] } = await request("https://www.googleapis.com/webmasters/v3/sites", { headers });
   const found = siteEntry.find((s) => s.siteUrl === SITE);
   if (!found) throw new Error("Verify ho gaya, par property list me abhi nahi dikhi. 5 minute baad dobara chalao");
-  console.log(`Ho gaya: ${SITE} -> ${found.permissionLevel}`);
+ 
 }
 
 main().catch((e) => {

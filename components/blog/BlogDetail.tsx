@@ -90,8 +90,7 @@ export default function BlogDetail({
     { label: "Blog", href: "/insights" },
      
   ];
-console.log(post,"post")
-  return (
+   return (
     <article>
       {/* ================= Banner: image + brand fade + strips + breadcrumb ================= */}
       <section className="relative h-[clamp(220px,22vw,340px)] overflow-hidden bg-navy pt-(--header-h)">

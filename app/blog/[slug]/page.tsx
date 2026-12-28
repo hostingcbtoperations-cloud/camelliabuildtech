@@ -101,15 +101,7 @@ export default async function BlogPostPage({ params }: Props) {
   const { post } = data;
   const extra = post as Blog & BlogExtra;
 
-  if (process.env.NODE_ENV === "development") {
-    console.log("[BLOG DETAIL]", {
-      slug: post.slug,
-      title: post.title,
-      contentLength: post.content?.length ?? 0,
-      hasContent: Boolean(post.content?.trim()),
-      relatedArticles: data.related.length,
-    });
-  }
+ 
 
   const siteUrl = await getSiteUrl();
   const url = `${siteUrl}/blog/${slug}`;

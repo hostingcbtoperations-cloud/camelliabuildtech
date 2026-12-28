@@ -36,10 +36,8 @@ export default async function InsightsPage() {
     // Server-side cached fetching from blogs_v2
     blogs = await getBlogs();
 
-    console.log("[INSIGHTS] Total blogs:", blogs.length);
-  } catch (err) {
-    console.error("[INSIGHTS] Blog fetch failed:", err);
-
+   } catch (err) {
+ 
     error = "Unable to load articles. Please try again.";
   }
 

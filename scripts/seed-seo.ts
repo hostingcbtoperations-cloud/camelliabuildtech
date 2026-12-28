@@ -114,8 +114,7 @@ async function main() {
   }
 
   const withContent = list.filter((r) => r.default_description).length;
-  console.log(`✔ ${list.length} pages registered (${withContent} with SEO content from .ts files)`);
-  console.log(`✔ ${images.length} images registered for alt text`);
+   
 }
 
 main().catch((e) => {

@@ -124,14 +124,10 @@ async function loadArticles(
       const use = exact.length ? exact : scored;
 
       if (isDev) {
-        console.log(
-          `[SERVICE INSIGHTS] page="${category ?? ""}" key="${category ? baseKey(category) : ""}" ` +
-            `blogs=${blogs.length} exact=${exact.length} related=${scored.length - exact.length} showing=${Math.min(use.length, limit)}`,
-        );
+        
         if (scored.length === 0) {
           const cats = [...new Set(blogs.map((b) => b.category || "(none)"))];
-          console.log(`[SERVICE INSIGHTS] no match. Blog categories in API: ${cats.join(" | ")}`);
-        }
+         }
       }
       return use.slice(0, limit).map((x) => fromBlog(x.b));
     }

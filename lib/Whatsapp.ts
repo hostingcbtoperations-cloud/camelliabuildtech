@@ -115,14 +115,7 @@ export async function sendLeadWhatsApp(
           },
         };
 
-        console.log("[whatsapp] Sending:", {
-          to,
-          template,
-          lang,
-          phoneId,
-          parameterCount: parameters.length,
-        });
-
+      
         const res = await fetch(
           `https://graph.facebook.com/${version}/${phoneId}/messages`,
           {
@@ -147,10 +140,7 @@ export async function sendLeadWhatsApp(
           );
         }
 
-        console.log(
-          `[whatsapp] ✅ Lead notification accepted for ${to}`
-        );
-
+        
         return data;
       } finally {
         clearTimeout(timer);
