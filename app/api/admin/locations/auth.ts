@@ -1,16 +1,14 @@
-import { createHash, timingSafeEqual } from "crypto";
+import "server-only";
+import { getAdminUser } from "@/lib/auth";
+import { accessOf, canAccess } from "@/lib/admin/roles";
 
 /**
- * Decides who may change locations. Every request to this API goes through here.
- *
- * By default it checks a secret key (LOCATIONS_ADMIN_KEY in .env), which the admin
- * screen asks for. If the site's admin area already has a login check for API
- * routes, call that here instead and return true only for allowed admins.
+ * Who may use the Locations API: the master admin, and users with "Locations" ticked on the Users page.
+ * Customer enquiries hold phone numbers and emails, so they also need "Leads" ticked.
  */
 export async function isAdmin(req: Request): Promise<boolean> {
-  const expected = process.env.LOCATIONS_ADMIN_KEY;
-  if (!expected || expected.length < 20) return false; // not set up: nobody gets in
-  const given = req.headers.get("x-locations-key") ?? "";
-  const hash = (v: string) => createHash("sha256").update(v).digest();
-  return timingSafeEqual(hash(given), hash(expected));
+  const access = accessOf(await getAdminUser());
+  if (!canAccess(access, "/api/admin/locations", req.method)) return false;
+  if (new URL(req.url).searchParams.get("view") === "inquiries") return canAccess(access, "/api/admin/leads");
+  return true;
 }
