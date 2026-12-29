@@ -15,7 +15,7 @@ import SeoJsonLd from "@/components/seo/SeoJsonLd";
 // All published slugs are built at deployment time.
 export const revalidate = false;
 export const dynamic = "force-static";
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 type Props = { params: Promise<{ slug: string }> };
 
